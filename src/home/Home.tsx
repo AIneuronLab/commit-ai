@@ -86,8 +86,12 @@ export function Header({ onStart, base = '' }: Start & { base?: string }) {
         </a>
         <nav aria-label={t.a11y.menu} className="mr-auto max-lg:hidden">
           <ul className="flex items-center">
-            {chapters.map(([id, label]) => (
-              <li key={id}><a href={href(id)} className="rounded-full px-2.5 py-1.5 text-[14px] font-medium whitespace-nowrap text-muted transition-colors hover:text-fg">{label}</a></li>
+            {chapters.map(([id, label, Icon]) => (
+              <li key={id}>
+                <a href={href(id)} className="group inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[14px] font-medium whitespace-nowrap text-muted transition-colors hover:bg-card-alt hover:text-fg">
+                  <Icon className="size-[17px] transition-colors group-hover:text-[var(--c-primary)]" strokeWidth={1.8} aria-hidden="true" />{label}
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
