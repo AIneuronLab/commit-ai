@@ -6,7 +6,6 @@ import { useSmoothScroll } from './lib/useSmoothScroll';
 import { Home } from './home/Home';
 import { ContactSheet } from './sections/Contact';
 import { Footer } from './sections/Footer';
-import { WhatsAppFab } from './components/WhatsAppFab';
 import { LegalPage } from './sections/LegalPage';
 import { ServicePage } from './home/ServicePage';
 import { pageFor, serviceFor } from './lib/route';
@@ -35,7 +34,6 @@ function Shell() {
           <Footer base="/" />
         </>
       )}
-      <WhatsAppFab />
       <ContactSheet open={sheet} onClose={close} />
     </>
   );
