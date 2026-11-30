@@ -1,22 +1,23 @@
 /*
- * The home page's look: white pages, a solid navy header, one blue for every action and amber for highlights,
- * flat cards with a thin border, sentence-case titles in the logo's typeface. Loaded by src/home/Home.tsx.
- * Everything is scoped to `.clean`, so the service and legal pages keep their own colours.
+ * The home page's look, after shadcn/ui: neutral zinc greys, white pages, cards with a soft 1px ring and a small
+ * shadow instead of a hard border, pill buttons, grey "secondary" fills, small pill badges, tight semibold titles.
+ * The brand blue is kept for the main action, links and icons; amber only for the one highlighted phrase.
+ * Loaded by src/home/Home.tsx. Everything is scoped to `.clean`, so the legal pages keep their own colours.
  */
 .clean {
-  /* the site's theme colours, re-pointed to a white palette (same trick as .force-dark in index.css) */
+  /* the site's theme colours, re-pointed to a neutral (zinc) palette (same trick as .force-dark in index.css) */
   --ca-bg: #ffffff;
-  --ca-bg-alt: #f4f7fb;
+  --ca-bg-alt: #fafafa;
   --ca-card: #ffffff;
-  --ca-card-alt: #eaeff6;
-  --ca-line: #e1e7f0;
-  --ca-line-strong: #c9d2e0;
-  --ca-fg: #0b1526;
-  --ca-soft: #47546b;
-  --ca-muted: #5f6c83;
+  --ca-card-alt: #f4f4f5;
+  --ca-line: #e4e4e7;
+  --ca-line-strong: #d4d4d8;
+  --ca-fg: #09090b;
+  --ca-soft: #3f3f46;
+  --ca-muted: #71717a;
   --ca-accent: #1654bd;
-  --ca-accent-soft: #e8f0fd;
-  --ca-ok: #0e7a47;
+  --ca-accent-soft: #eef4fe;
+  --ca-ok: var(--c-status-ink);
   --ca-warn: #b54708;
   --color-bg: var(--ca-bg);
   --color-bg-alt: var(--ca-bg-alt);
@@ -33,20 +34,31 @@
   --color-warn: var(--ca-warn);
 
   /* only in this variant */
-  --c-nav: #0a1730;
-  --c-on-nav-2: #c3cde0;
-  --c-ok-soft: #e3f5ec;
-  /* the second colour: a warm amber (#fbbf24), used as it is. Too light for text on white (1.7:1),
-     so on white it is only used for bars and fills, with navy text on it (10.7:1). */
-  --c-amber: #fbbf24;
+  /*
+   * The palette around the logo's blue and white: a neutral (dark blocks and text), a warm accent (one highlight
+   * per screen) and a status colour (availability, "live" badges, checks). About 60% neutral, 30% blue, 10% the rest.
+   * Ink, Amber, Emerald.
+   */
+  --c-nav: #09090b;
+  --c-on-nav-2: #a1a1aa;
+  --c-accent: #f5a524;          /* fills, and text on dark */
+  --c-accent-ink: #b45309;      /* text on white */
+  --c-status: #10b981;          /* dots and icons */
+  --c-status-ink: #047857;      /* text on white */
+  --c-status-soft: #ecfdf5;     /* badge background */
+  /* older names, kept so every use follows the palette */
+  --c-amber: var(--c-accent);
+  --c-amber-ink: var(--c-accent-ink);
+  --c-ok-soft: var(--c-status-soft);
   /* the action colour: buttons, links, icons, selected states */
   --c-primary: var(--color-brand);
   --c-primary-hover: var(--color-brand-deep);
   --c-on-primary: #ffffff;
-  --c-primary-glow: rgb(29 99 216 / 0.8);
-  --c-sh-1: 0 1px 2px rgb(11 21 38 / 0.06);
-  --c-sh-2: 0 14px 34px -14px rgb(11 21 38 / 0.2);
-  --c-sh-3: 0 30px 70px -24px rgb(11 21 38 / 0.34);
+  --c-ring: rgb(29 99 216 / 0.35);
+  /* shadcn's shadows: a 1px ring at 5–8% plus a small drop */
+  --c-sh-1: 0 0 0 1px rgb(9 9 11 / 0.06), 0 1px 2px rgb(9 9 11 / 0.05);
+  --c-sh-2: 0 0 0 1px rgb(9 9 11 / 0.06), 0 1px 3px rgb(9 9 11 / 0.08), 0 8px 24px -12px rgb(9 9 11 / 0.14);
+  --c-sh-3: 0 0 0 1px rgb(9 9 11 / 0.06), 0 24px 60px -24px rgb(9 9 11 / 0.3);
 
   color-scheme: light;
   background: var(--ca-bg);
@@ -55,43 +67,98 @@
   line-height: 1.55;
 }
 
-/* in-page links land below the sticky header: the navy bar on phones (the links row folds away once scrolled),
-   the bar and the links row on computers */
+/* in-page links land below the single sticky header */
 .clean [id] { scroll-margin-top: 80px; }
-@media (min-width: 768px) { .clean [id] { scroll-margin-top: 136px; } }
 
 /* phones: a long list becomes one row you swipe from right to left, the next card peeking in */
 @media (max-width: 767px) {
-  .c-swipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .c-swipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: -16px; padding: 4px 16px 10px; scroll-padding-inline: 16px; scrollbar-width: none; }
   .c-swipe::-webkit-scrollbar { display: none; }
   .c-swipe > * { flex: 0 0 85%; scroll-snap-align: start; }
 }
 
 @layer components {
-  .clean :is(h1, h2, h3) { font-family: var(--font-logo); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
-  .clean :focus-visible { outline-color: var(--c-primary); }
+  .clean :is(h1, h2, h3) { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+  .clean :focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
   .clean ::selection { background: var(--c-primary); color: var(--c-on-primary); }
 
   /* page width */
   .c-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
   @media (min-width: 720px) { .c-wrap { padding-inline: 28px; } }
 
-  .c-card { background: var(--ca-card); border: 1px solid var(--ca-line); border-radius: 16px; }
+  /* card: no hard border, a soft ring and a small shadow, large radius */
+  .c-card { background: var(--ca-card); border-radius: 20px; box-shadow: var(--c-sh-1); }
+  /* a grey inner panel, as in shadcn's cards */
+  .c-panel { background: var(--ca-card-alt); border-radius: 14px; }
 
-  .c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, transform .1s; }
-  .c-btn:active { transform: translateY(1px); }
-  .c-btn-primary { background: var(--c-primary); color: var(--c-on-primary); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 8px 18px -10px var(--c-primary-glow); }
+  /* buttons: pills, 14px medium */
+  .c-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+  .c-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--c-ring); }
+  .c-btn svg { flex: none; transition: transform .2s var(--ease-out-soft); }
+  .c-btn:hover svg.lucide-arrow-right { transform: translateX(2px); }
+  .c-btn-primary { background: var(--c-primary); color: var(--c-on-primary); }
   .c-btn-primary:hover { background: var(--c-primary-hover); }
-  /* the hero's second button: an amber outline next to the blue one */
-  .c-btn-alt { border-color: var(--c-amber); color: var(--c-amber); }
-  .c-btn-alt:hover { background: var(--c-amber); color: #0a1730; }
-  .c-btn-secondary { background: var(--ca-bg); border-color: var(--ca-line-strong); color: var(--ca-fg); }
-  .c-btn-secondary:hover { background: var(--ca-bg-alt); }
-  .c-btn-onnav { border-color: rgb(255 255 255 / 0.4); color: #fff; }
-  .c-btn-onnav:hover { background: rgb(255 255 255 / 0.1); }
-  .c-btn-lg { min-height: 52px; padding: 0 22px; font-size: 16px; }
-  .c-btn-sm { min-height: 40px; padding: 0 14px; font-size: 14px; box-shadow: none; }
+  /* shadcn's "secondary": a grey fill */
+  .c-btn-secondary { background: var(--ca-card-alt); color: var(--ca-fg); }
+  .c-btn-secondary:hover { background: var(--ca-line); }
+  /* shadcn's "outline" */
+  .c-btn-outline { background: var(--ca-bg); border-color: var(--ca-line); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.05); }
+  .c-btn-outline:hover { background: var(--ca-card-alt); }
+  .c-btn-ghost { color: var(--ca-soft); }
+  .c-btn-ghost:hover { background: var(--ca-card-alt); color: var(--ca-fg); }
+  /* on the dark blocks */
+  .c-btn-onnav { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.12); color: #fff; }
+  .c-btn-onnav:hover { background: rgb(255 255 255 / 0.14); }
+  .c-btn-lg { min-height: 44px; padding: 0 20px; font-size: 15px; }
+  .c-btn-sm { min-height: 34px; padding: 0 12px; font-size: 13.5px; }
 
-  .c-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
-  .c-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ca-fg); }
+  /* badges: small pills */
+  .c-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+  .c-badge-muted { background: var(--ca-card-alt); color: var(--ca-fg); }
+  .c-badge-outline { box-shadow: inset 0 0 0 1px var(--ca-line); color: var(--ca-fg); }
+  .c-badge-ok { background: var(--c-ok-soft); color: var(--ca-ok); }
+  .c-badge-dark { background: var(--ca-fg); color: var(--ca-bg); }
+
+  /* section label: an outlined pill, as shadcn's announcement badge */
+  .c-kicker { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--ca-fg); background: var(--ca-bg); box-shadow: inset 0 0 0 1px var(--ca-line); }
+  .c-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: var(--c-primary); }
+
+  /* form fields, as shadcn's Input */
+  .c-input { min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--ca-line); background: var(--ca-bg); padding: 0 12px; font-size: 15px; color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.04); outline: none; transition: border-color .15s, box-shadow .15s; }
+  .c-input::placeholder { color: var(--ca-muted); }
+  .c-input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-ring); }
+
+  /* segmented tabs, as shadcn's Tabs */
+  .c-tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--ca-card-alt); }
+  .c-tab { cursor: pointer; border-radius: 9px; padding: 6px 12px; font-size: 13.5px; font-weight: 500; color: var(--ca-muted); transition: color .15s, background-color .15s, box-shadow .15s; }
+  .c-tab:hover { color: var(--ca-fg); }
+  .c-tab[aria-pressed='true'] { background: var(--ca-bg); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.08), 0 0 0 1px rgb(9 9 11 / 0.04); }
+
+  /* the numbers on steps and service rows: a small grey square */
+  .c-num { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; background: var(--ca-card-alt); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ca-fg); }
 }
+
+/* the dark veil over the hero photo, in the palette's neutral */
+.c-hero-veil { background: linear-gradient(90deg, color-mix(in srgb, var(--c-nav) 94%, transparent) 0%, color-mix(in srgb, var(--c-nav) 80%, transparent) 45%, color-mix(in srgb, var(--c-nav) 50%, transparent) 100%); }
+@media (max-width: 1023px) { .c-hero-veil { background: linear-gradient(180deg, color-mix(in srgb, var(--c-nav) 90%, transparent), color-mix(in srgb, var(--c-nav) 84%, transparent)); } }
+
+/* the hero's backdrop: shadcn-style dotted grid fading out, and one faint blue glow from the logo */
+.c-hero-bg {
+  background: radial-gradient(ellipse 50% 55% at 80% 30%, rgb(29 99 216 / 0.10), transparent 70%);
+}
+.c-hero-bg::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgb(9 9 11 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000, transparent 75%);
+}
+
+/* the notes floating on the hero portrait drift gently; still when the visitor asks for less motion */
+@keyframes c-float { 50% { transform: translateY(-6px); } }
+.c-float { animation: c-float 6s ease-in-out infinite; }
+.c-float-2 { animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) { .c-float { animation: none; } }
+
+/* the header: white, translucent and blurred once the page scrolls under it */
+.c-header { background: rgb(255 255 255 / 0.8); -webkit-backdrop-filter: saturate(1.8) blur(12px); backdrop-filter: saturate(1.8) blur(12px); }

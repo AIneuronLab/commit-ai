@@ -8,12 +8,48 @@ import { useApp } from '../i18n';
 /** New copy variant C needs, kept here until it replaces today's page. */
 export const COPY = {
   fr: {
-    work: { kicker: 'Réalisations', title: 'Ce que nous avons déjà construit.', lead: 'Des projets réels, pour des entreprises et des organisations au Sénégal.' },
+    work: { kicker: 'Réalisations', title: 'Ce que j’ai déjà construit.', lead: 'Des projets réels, pour des entreprises et des organisations au Sénégal.' },
     consent: 'J’accepte que mes coordonnées (nom et e-mail) soient utilisées pour me recontacter au sujet de ma demande. Voir la',
+    hero: {
+      hello: 'Bonjour, je suis',
+      commit: 'livré en production',
+      portraitAlt: 'Anthony Mboumba Ikapi, ingénieur IA et développeur, fondateur de Commit·AI',
+      place: 'Dakar · GMT',
+      github: 'contributions GitHub',
+    },
+    why: {
+      kicker: 'Pourquoi travailler avec moi',
+      title: 'Une seule personne, pas une agence. C’est un avantage.',
+      lead: 'Pas de chef de projet entre vous et le code : vous parlez à la personne qui construit, du premier message à la mise en production.',
+      items: [
+        { t: 'Un seul interlocuteur', d: 'La personne avec qui vous parlez est celle qui écrit, déploie et maintient votre outil.' },
+        { t: 'Un prix fixé à l’avance', d: 'Devis ferme sous 48 h, paiement par étapes : à la signature, à la maquette et à la livraison.' },
+        { t: 'Vous suivez chaque semaine', d: 'Un point hebdomadaire et un lien de test : vous voyez le projet avancer, pas seulement le résultat.' },
+        { t: 'Tout vous appartient', d: 'Le code, les contenus et le nom de domaine sont à votre nom à la livraison. Et je reste joignable ensuite.' },
+      ],
+    },
   },
   en: {
-    work: { kicker: 'Work', title: 'What we have already built.', lead: 'Real projects, for companies and organisations in Senegal.' },
+    work: { kicker: 'Work', title: 'What I have already built.', lead: 'Real projects, for companies and organisations in Senegal.' },
     consent: 'I agree that my contact details (name and email) will be used to get back to me about my request. See the',
+    hero: {
+      hello: 'Hi, I’m',
+      commit: 'shipped to production',
+      portraitAlt: 'Anthony Mboumba Ikapi, AI and software engineer, founder of Commit·AI',
+      place: 'Dakar · GMT',
+      github: 'GitHub contributions',
+    },
+    why: {
+      kicker: 'Why work with me',
+      title: 'One person, not an agency. That’s the point.',
+      lead: 'No project manager between you and the code: you talk to the person who builds it, from the first message to production.',
+      items: [
+        { t: 'One point of contact', d: 'The person you talk to is the one who writes, deploys and maintains your tool.' },
+        { t: 'A price fixed up front', d: 'A firm quote within 48 hours, paid in stages: at signing, at the mock-up and at delivery.' },
+        { t: 'You follow every week', d: 'A weekly check-in and a test link: you see the project move, not just the end result.' },
+        { t: 'Everything is yours', d: 'The code, content and domain name are in your name at delivery. And I stay reachable afterwards.' },
+      ],
+    },
   },
 } as const;
 

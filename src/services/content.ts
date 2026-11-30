@@ -26,7 +26,7 @@ export const SERVICE_ORDER: ServiceId[] = ['web', 'automation', 'mobile', 'api']
 export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> = {
   fr: {
     automation: {
-      intro: 'Nous supprimons les tâches répétitives : collecter des données, les trier, les résumer, les envoyer à la bonne personne. Et nous construisons des assistants IA qui répondent à partir de vos propres documents, en citant la source pour que chaque réponse puisse être vérifiée.',
+      intro: 'Je supprime les tâches répétitives : collecter des données, les trier, les résumer, les envoyer à la bonne personne. Et je construis des assistants IA qui répondent à partir de vos propres documents, en citant la source pour que chaque réponse puisse être vérifiée.',
       builds: [
         { t: 'Collecte et tri de données', d: 'Portails publics, sites, fichiers et boîtes mail lus automatiquement, dédoublonnés et classés.' },
         { t: 'Workflows planifiés', d: 'Des tâches qui tournent seules chaque matin ou à chaque événement, et vous préviennent par e-mail.' },
@@ -35,7 +35,6 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Service de ticketing', d: 'Les demandes de vos clients arrivent par e-mail ou formulaire, sont classées par l’IA selon le sujet et la priorité, assignées à la bonne équipe et suivies jusqu’à la réponse.' },
       ],
       examples: [
-        { title: 'Bras robotique de tri par couleur', client: 'Projet de licence · Mécatronique', result: 'Les objets triés par couleur, sans intervention', desc: 'Un bras robotique qui trie des objets selon leur couleur. Un capteur de proximité détecte l’objet, la caméra reconnaît sa couleur par vision par ordinateur, puis le bras le dépose dans le bon bac.' },
       ],
     },
     web: {
@@ -75,7 +74,7 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
   },
   en: {
     automation: {
-      intro: 'We remove repetitive tasks: collecting data, sorting it, summarising it, sending it to the right person. And we build AI assistants that answer from your own documents, citing the source so every answer can be checked.',
+      intro: 'I remove repetitive tasks: collecting data, sorting it, summarising it, sending it to the right person. And I build AI assistants that answer from your own documents, citing the source so every answer can be checked.',
       builds: [
         { t: 'Data collection and sorting', d: 'Public portals, websites, files and mailboxes read automatically, de-duplicated and classified.' },
         { t: 'Scheduled workflows', d: 'Tasks that run on their own every morning or on every event, and notify you by email.' },
@@ -84,7 +83,6 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Ticketing service', d: 'Customer requests come in by email or form, are classified by AI by topic and priority, assigned to the right team and tracked until they are answered.' },
       ],
       examples: [
-        { title: 'Colour-sorting robotic arm', client: 'Bachelor project · Mechatronics', result: 'Objects sorted by colour, hands-free', desc: 'A robotic arm that sorts objects by colour. A proximity sensor detects the object, the camera recognises its colour with computer vision, then the arm drops it in the right bin.' },
       ],
     },
     web: {
