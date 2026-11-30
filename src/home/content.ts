@@ -23,7 +23,7 @@ export const COPY = {
       lead: 'Pas de chef de projet entre vous et le code : vous parlez à la personne qui construit, du premier message à la mise en production.',
       items: [
         { t: 'Un seul interlocuteur', d: 'La personne avec qui vous parlez est celle qui écrit, déploie et maintient votre outil.' },
-        { t: 'Un prix fixé à l’avance', d: 'Devis ferme sous 48 h, paiement par étapes : à la signature, à la maquette et à la livraison.' },
+        { t: 'Un cadre clair dès le départ', d: 'Le périmètre et le planning sont écrits avant de commencer : vous savez ce qui sera livré, et quand.' },
         { t: 'Vous suivez chaque semaine', d: 'Un point hebdomadaire et un lien de test : vous voyez le projet avancer, pas seulement le résultat.' },
         { t: 'Tout vous appartient', d: 'Le code, les contenus et le nom de domaine sont à votre nom à la livraison. Et je reste joignable ensuite.' },
       ],
@@ -45,7 +45,7 @@ export const COPY = {
       lead: 'No project manager between you and the code: you talk to the person who builds it, from the first message to production.',
       items: [
         { t: 'One point of contact', d: 'The person you talk to is the one who writes, deploys and maintains your tool.' },
-        { t: 'A price fixed up front', d: 'A firm quote within 48 hours, paid in stages: at signing, at the mock-up and at delivery.' },
+        { t: 'A clear plan from day one', d: 'Scope and schedule are written down before we start: you know what will be delivered, and when.' },
         { t: 'You follow every week', d: 'A weekly check-in and a test link: you see the project move, not just the end result.' },
         { t: 'Everything is yours', d: 'The code, content and domain name are in your name at delivery. And I stay reachable afterwards.' },
       ],

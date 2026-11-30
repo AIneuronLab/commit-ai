@@ -68,8 +68,8 @@ export const en: Dict = {
     title: 'A simple, transparent process.',
     titleB: 'At every step you know what is done and what comes next.',
     steps: [
-      { tag: 'Step 1 · Free', t: 'First conversation', d: 'You describe, by message or on WhatsApp, what costs you time. I tell you honestly whether I can help, and how.' },
-      { tag: 'Step 2 · 48 h', t: 'Fixed quote', d: 'Scope, schedule and price in writing. Payment is split in stages: at signing, at the mock-up and at delivery.' },
+      { tag: 'Step 1 · Listen', t: 'First conversation', d: 'You describe, by message or on WhatsApp, what costs you time. I tell you honestly whether I can help, and how.' },
+      { tag: 'Step 2 · 48 h', t: 'A written plan', d: 'Scope, milestones and schedule in writing, so we both know what will be delivered, and when.' },
       { tag: 'Step 3 · every week', t: 'Tracked delivery', d: 'A weekly check-in and a test link. At go-live, I measure the time saved with you.' },
     ],
   },
@@ -109,7 +109,7 @@ export const en: Dict = {
     lead: 'Can’t find the answer?',
     items: [
       ['Where do we start?', 'With a first conversation, by message or on WhatsApp. You tell me what costs you time, and I tell you honestly whether I can help.'],
-      ['How long does a project take?', 'It depends on its size. The quote sets the schedule in writing, and you follow progress every week with a test link.'],
+      ['How long does a project take?', 'It depends on its size. The written plan sets the schedule, and you follow progress every week with a test link.'],
       ['Do I own the website or app?', 'Yes. The code, the content and the domain name are in your name at delivery.'],
       ['How does the AI use my documents?', 'The chatbot answers only from the documents you give it, and cites the source page so every answer can be checked.'],
       ['Do you work remotely?', 'Yes. I am based in Dakar and work with teams elsewhere: calls, WhatsApp and a weekly check-in.'],
@@ -143,7 +143,7 @@ export const en: Dict = {
     how: 'How it works',
     tools: 'Tools',
     get: 'What you get',
-    getItems: ['A free first conversation to understand your need.', 'A firm quote within 48 hours, with staged payments.', 'A check-in every week and a test link.', 'The code, content and domain name in your name at delivery.', 'Maintenance if you want it, or a solution you run yourself.'],
+    getItems: ['A first conversation to understand your need.', 'A written plan within 48 hours: scope, milestones and schedule.', 'A check-in every week and a test link.', 'The code, content and domain name in your name at delivery.', 'Maintenance if you want it, or a solution you run yourself.'],
     next: 'Next service',
     more: 'Learn more',
     visit: 'Visit the live site',

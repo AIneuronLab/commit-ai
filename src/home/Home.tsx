@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { sendMessage, type Status } from '../sections/Contact';
-import { Menu, X, ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Check, ChevronDown, KeyRound, Mail, MapPin, MonitorSmartphone, PhoneCall, ReceiptText, Rocket, ServerCog, Smartphone, UserRound, Workflow } from 'lucide-react';
+import { Menu, X, ArrowRight, ArrowUpRight, BadgeCheck, CalendarCheck, Check, ChevronDown, KeyRound, Mail, MapPin, MonitorSmartphone, PhoneCall, ListChecks, Rocket, ServerCog, Smartphone, UserRound, Workflow } from 'lucide-react';
 import { Logo } from '../brand/Logo';
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../components/BrandIcons';
 import { SITE, waLink } from '../data/site';
@@ -222,7 +222,7 @@ function Metrics() {
 function Why() {
   const { lang } = useApp();
   const w = COPY[lang].why;
-  const icons = [UserRound, ReceiptText, CalendarCheck, KeyRound];
+  const icons = [UserRound, ListChecks, CalendarCheck, KeyRound];
   return (
     <section id="why" className="scroll-mt-20 border-y border-line bg-bg-alt">
       <div className="c-wrap grid gap-6 py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-16 lg:py-24">

@@ -66,8 +66,8 @@ export const fr = {
     title: 'Un processus simple et transparent.',
     titleB: 'Vous savez à chaque étape ce qui est fait et ce qui vient ensuite.',
     steps: [
-      { tag: 'Étape 1 · Gratuit', t: 'Premier échange', d: 'Vous décrivez par message ou sur WhatsApp ce qui vous fait perdre du temps. Je vous dis franchement si je peux aider, et comment.' },
-      { tag: 'Étape 2 · 48 h', t: 'Devis ferme', d: 'Périmètre, planning et prix par écrit. Le paiement se fait par étapes, à la signature, à la maquette et à la livraison.' },
+      { tag: 'Étape 1 · Écoute', t: 'Premier échange', d: 'Vous décrivez par message ou sur WhatsApp ce qui vous fait perdre du temps. Je vous dis franchement si je peux aider, et comment.' },
+      { tag: 'Étape 2 · 48 h', t: 'Un plan écrit', d: 'Périmètre, étapes et planning par écrit, pour que nous sachions tous les deux ce qui sera livré, et quand.' },
       { tag: 'Étape 3 · chaque semaine', t: 'Livraison suivie', d: 'Un point chaque semaine et un lien de test. À la mise en ligne, je mesure avec vous le temps gagné.' },
     ],
   },
@@ -107,7 +107,7 @@ export const fr = {
     lead: 'Vous ne trouvez pas la réponse ?',
     items: [
       ['Par où commence-t-on ?', 'Par un premier échange, par message ou sur WhatsApp. Vous me décrivez ce qui vous fait perdre du temps, et je vous dis franchement si je peux aider.'],
-      ['Combien de temps dure un projet ?', 'Cela dépend de son ampleur. Le devis fixe le planning par écrit, et vous suivez l’avancement chaque semaine avec un lien de test.'],
+      ['Combien de temps dure un projet ?', 'Cela dépend de son ampleur. Le plan écrit fixe le planning, et vous suivez l’avancement chaque semaine avec un lien de test.'],
       ['Le site ou l’application m’appartient-il ?', 'Oui. Le code, les contenus et le nom de domaine sont à votre nom à la livraison.'],
       ['Comment l’IA utilise-t-elle mes documents ?', 'Le chatbot répond uniquement à partir des documents que vous lui confiez, et cite la page source pour que chaque réponse puisse être vérifiée.'],
       ['Travaillez-vous à distance ?', 'Oui. Je suis basé à Dakar et je travaille avec des équipes ailleurs : appels, WhatsApp et un point chaque semaine.'],
@@ -141,7 +141,7 @@ export const fr = {
     how: 'Comment ça se passe',
     tools: 'Outils',
     get: 'Ce que vous obtenez',
-    getItems: ['Un premier échange gratuit pour comprendre votre besoin.', 'Un devis ferme sous 48 h, avec un paiement par étapes.', 'Un point chaque semaine et un lien de test.', 'Le code, les contenus et le nom de domaine à votre nom à la livraison.', 'La maintenance si vous le souhaitez, ou une solution que vous gérez vous-même.'],
+    getItems: ['Un premier échange pour comprendre votre besoin.', 'Un plan écrit sous 48 h : périmètre, étapes et planning.', 'Un point chaque semaine et un lien de test.', 'Le code, les contenus et le nom de domaine à votre nom à la livraison.', 'La maintenance si vous le souhaitez, ou une solution que vous gérez vous-même.'],
     next: 'Service suivant',
     more: 'En savoir plus',
     visit: 'Voir le site en ligne',
