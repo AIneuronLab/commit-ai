@@ -1,6 +1,6 @@
 /**
  * The opening scene: the logo's blocks fly in from all sides, collide into the "C" mark with a flash and a burst,
- * then "Commit·AI" assembles letter by letter in 3D. Afterwards the logo tilts toward the pointer, its blocks are
+ * then "Commit AI" assembles letter by letter in 3D. Afterwards the logo tilts toward the pointer, its blocks are
  * pushed by the cursor, a click makes it implode and re-form, and scrolling scatters everything.
  * Ported from the standalone hero (three.js); started by <LogoScene>, which passes the elements and gets back a
  * function that stops everything.
@@ -12,23 +12,24 @@ import { LITE_3D } from '../lib/useMedia';
 export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hint: HTMLElement, opts: { transparent?: boolean } = {}): () => void {
   const T = 2.4, INTRO_END = 4.6, LOOP_AT = 5.8, FOV = 32;
   const FONT = 'Inter, "Helvetica Neue", Helvetica, Arial, sans-serif';
-  const BG = 0x070b12, WORD = [0xffffff, 0x7f97b5], BLUE = [0x2196f3, 0x0f5da8];
+  const BG = 0x0b1f3f, WORD = [0xffffff, 0x7f97b5], BLUE = [0x4a8af0, 0x1d63d8]; // 2026 palette: night blue, mid / brand blue
   const CORE = [323, 300];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lite = matchMedia(LITE_3D).matches; // fewer particles, thinner letters, lower resolution
 
-  // the blocks of the mark: x, y, size, colour, ring (0 outer, 2 inner), in the logo's own pixel space
+  // the blocks of the "C" (traced from the original logo): x, y, size, colour, band (0 big, 1 medium, 2 small), in the logo's own pixel space
   const RAW: [number, number, number, string, number][] = [
-    [276, 160, 34, '#4AA8EC', 0], [327, 150, 32, '#4BA9DE', 0], [378, 161, 23, '#4AA3D3', 0], [427, 185, 19, '#4A9CC5', 0],
-    [228, 183, 34, '#3FA6F2', 0], [190, 220, 34, '#3DA3F2', 0], [176, 273, 32, '#3BA0F0', 0], [171, 327, 34, '#3999EC', 0],
-    [195, 375, 32, '#3591E6', 0], [228, 417, 30, '#2E86DE', 0], [274, 444, 28, '#2B7DD4', 0], [327, 451, 28, '#2A72C6', 0],
-    [378, 438, 26, '#2C66B2', 0], [423, 410, 19, '#2F5C99', 0],
-    [312, 183, 24, '#3B7FAE', 1], [358, 193, 22, '#3E83AE', 1], [266, 200, 24, '#3B87BE', 1], [230, 231, 28, '#3784C2', 1],
-    [213, 276, 27, '#3A80BC', 1], [211, 323, 26, '#3678B4', 1], [232, 366, 28, '#3170AC', 1], [268, 396, 25, '#2D64A2', 1],
-    [312, 409, 25, '#2B5891', 1], [358, 407, 22, '#29528A', 1], [398, 217, 18, '#3F7FA6', 1], [400, 385, 16, '#2A4C7C', 1],
-    [291, 227, 18, '#2E5F86', 2], [337, 217, 16, '#2D5A80', 2], [378, 240, 12, '#2C5070', 2], [256, 256, 20, '#2F628E', 2],
-    [245, 300, 20, '#2E5C88', 2], [256, 344, 20, '#2C547F', 2], [290, 374, 17, '#284A72', 2], [336, 379, 14, '#26446A', 2],
-    [378, 360, 12, '#233E60', 2],
+    [359, 122, 35, '#1D63D8', 0], [300, 127, 55, '#1D63D8', 0], [191, 168, 33, '#1D63D8', 0], [354, 170, 45, '#1D63D8', 0],
+    [246, 184, 54, '#1D63D8', 0], [302, 186, 33, '#1D63D8', 0], [192, 238, 50, '#1D63D8', 0], [188, 300, 54, '#1D63D8', 0],
+    [192, 362, 50, '#1D63D8', 0], [302, 414, 33, '#1D63D8', 0], [246, 416, 54, '#1D63D8', 0], [354, 430, 45, '#1D63D8', 0],
+    [191, 432, 33, '#1D63D8', 0], [300, 473, 55, '#1D63D8', 0], [359, 478, 35, '#1D63D8', 0], [405, 130, 22, '#4A8AF0', 1],
+    [242, 131, 30, '#4A8AF0', 1], [406, 166, 32, '#4A8AF0', 1], [448, 168, 28, '#4A8AF0', 1], [398, 202, 22, '#4A8AF0', 1],
+    [143, 257, 29, '#4A8AF0', 1], [135, 300, 32, '#4A8AF0', 1], [143, 343, 29, '#4A8AF0', 1], [398, 398, 22, '#4A8AF0', 1],
+    [448, 432, 28, '#4A8AF0', 1], [406, 434, 32, '#4A8AF0', 1], [242, 469, 30, '#4A8AF0', 1], [405, 470, 22, '#4A8AF0', 1],
+    [212, 139, 12, '#8DB9FF', 2], [159, 192, 16, '#8DB9FF', 2], [435, 199, 16, '#8DB9FF', 2], [194, 199, 16, '#8DB9FF', 2],
+    [148, 221, 21, '#8DB9FF', 2], [239, 233, 21, '#8DB9FF', 2], [227, 268, 11, '#8DB9FF', 2], [227, 332, 11, '#8DB9FF', 2],
+    [239, 367, 21, '#8DB9FF', 2], [148, 379, 21, '#8DB9FF', 2], [194, 401, 16, '#8DB9FF', 2], [435, 401, 16, '#8DB9FF', 2],
+    [159, 408, 16, '#8DB9FF', 2], [212, 461, 12, '#8DB9FF', 2],
   ];
 
   let seed = 21;
@@ -51,7 +52,7 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
 
   scene.add(new THREE.HemisphereLight(0xd8eeff, BG, 0.5));
   const key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(-700, 900, 1200); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x4fc3f7, 0.7); rim.position.set(600, -300, -900); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0x4a8af0, 0.7); rim.position.set(600, -300, -900); scene.add(rim);
 
   const cubeGeo = (() => {
     const h = 0.4, r = 0.12, s = new THREE.Shape();
@@ -81,9 +82,9 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
     };
   });
 
-  const coreMat = new THREE.MeshStandardMaterial({ color: 0x9beefa, emissive: 0x5fd6f2, emissiveIntensity: 0.9, roughness: 0.2 });
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0xdce9ff, emissive: 0x8db9ff, emissiveIntensity: 0.9, roughness: 0.2 });
   const core = new THREE.Mesh(cubeGeo, coreMat); mark.add(core);
-  const coreLight = new THREE.PointLight(0x6ee2fa, 0, 420, 2); mark.add(coreLight);
+  const coreLight = new THREE.PointLight(0x8db9ff, 0, 420, 2); mark.add(coreLight);
 
   const glowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d')!;
@@ -92,10 +93,10 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
     x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
   })();
   const sprite = (color: number) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); mark.add(s); return s; };
-  const glow = sprite(0x6ee2fa), flash = sprite(0xddf8ff), halo = sprite(0x4aa8ec);
+  const glow = sprite(0x8db9ff), flash = sprite(0xe8f0ff), halo = sprite(0x4a8af0);
 
   // burst particles
-  const BIT_COLORS = ['#6EE2FA', '#8BEAF8', '#4AA8EC', '#2196F3', '#2E86DE', '#B4F2FC'];
+  const BIT_COLORS = ['#8DB9FF', '#B9D3FF', '#4A8AF0', '#1D63D8', '#3B77E4', '#DCE9FF'];
   const BITS: { mesh: THREE.Mesh; mat: THREE.MeshStandardMaterial; dir: THREE.Vector3; reach: number; delay: number; life: number; s: number; rot: number; spin: number }[] = [];
   for (const [n, delay, reach, life] of lite ? [[36, 0, 780, 1.35], [18, 0.12, 460, 1.1]] : [[70, 0, 780, 1.35], [40, 0.12, 460, 1.1]]) {
     for (let i = 0; i < n; i++) {
@@ -115,7 +116,7 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
   const dm = new THREE.Object3D(), dcol = new THREE.Color();
   for (let i = 0; i < DUST_N; i++) {
     DUST.push({ x: (rnd() - 0.5) * 3600, y: (rnd() - 0.5) * 2000, z: -2600 + rnd() * 2300, s: 4 + rnd() * 12, ph: rnd() * 6.28, sp: 0.15 + rnd() * 0.35, r: rnd() * 6 });
-    dust.setColorAt(i, dcol.set(rnd() < 0.35 ? '#6EE2FA' : rnd() < 0.5 ? '#2196F3' : '#2A4C7C'));
+    dust.setColorAt(i, dcol.set(rnd() < 0.35 ? '#8DB9FF' : rnd() < 0.5 ? '#1D63D8' : '#2A4C7C'));
   }
   scene.add(dust);
 
@@ -148,7 +149,6 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
       add({ left, adv, g: makeGlyph((c) => { c.font = `700 ${F}px ${FONT}`; c.fillText(ch, 0, 70); }, adv, WORD) });
     }
     const dotC = commitX + m.measureText(word).width + 30, ax = dotC + 22, right = ax + 158;
-    add({ left: dotC - 19, adv: 38, dot: true, g: makeGlyph((c) => { c.beginPath(); c.arc(19, 12, 19, 0, Math.PI * 2); c.fill(); }, 38, BLUE) });
     add({ left: ax, adv: 118, g: makeGlyph((c) => {
       c.beginPath(); c.moveTo(0, 70); c.lineTo(38, -70); c.lineTo(80, -70); c.lineTo(118, 70); c.lineTo(90, 70);
       c.lineTo(81, 33); c.lineTo(37, 33); c.lineTo(28, 70); c.closePath();
@@ -285,7 +285,7 @@ export function startLogoScene(host: HTMLElement, canvas: HTMLCanvasElement, hin
     // core, glow and burst
     const pc = clamp((t - T) / 0.5), gl = eOut(pc) * (0.85 + 0.45 * b0) * (1 - sc * 0.6);
     const tb = t - burstAt;
-    core.visible = pc > 0; core.scale.setScalar(Math.max(0.001, 46 * eBack(pc) * (1 + 0.06 * b0) * (1 - 0.25 * imp))); core.position.z = 10;
+    core.visible = pc > 0; core.scale.setScalar(Math.max(0.001, 64 * eBack(pc) * (1 + 0.06 * b0) * (1 - 0.25 * imp))); core.position.z = 10;
     coreMat.emissiveIntensity = 0.7 + 0.5 * b0 + (tb >= 0 ? 1.5 * Math.pow(1 - clamp(tb / 0.8), 2) : 0);
     coreLight.intensity = 0.9 * gl + (tb >= 0 ? 6 * Math.pow(1 - clamp(tb / 0.7), 2) : 0);
     glow.scale.setScalar(300 * Math.max(0.001, gl)); glow.material.opacity = 0.75 * gl; glow.position.z = 20;

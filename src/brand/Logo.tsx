@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { LOGO_DARK, LOGO_LIGHT } from './logoData';
+import { CORE_BOX, LOGO_DARK, LOGO_LIGHT } from './logoData';
 
 type Variant = 'dark' | 'light';
 
@@ -16,14 +16,15 @@ type MarkProps = {
 };
 
 /**
- * Commit·AI symbol — the blue blocks "C" with the glowing cyan core.
+ * Commit AI symbol — the "C" of blue blocks around a glowing core, in the 2026 palette.
  * Pure SVG + React (no image file), animated with `motion`.
  */
-export function LogoMark({ size = 40, variant = 'dark', animated = false, className, title = 'Commit·AI' }: MarkProps) {
+export function LogoMark({ size = 40, variant = 'dark', animated = false, className, title = 'Commit AI' }: MarkProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const reduce = useReducedMotion();
   const data = variant === 'dark' ? LOGO_DARK : LOGO_LIGHT;
   const anim = animated && !reduce;
+  const cs = CORE_BOX[2], cx = CORE_BOX[0] + cs / 2, cy = CORE_BOX[1] + cs / 2;
 
   return (
     <svg
@@ -57,10 +58,10 @@ export function LogoMark({ size = 40, variant = 'dark', animated = false, classN
         ))}
       </defs>
 
-      {variant === 'dark' && <circle cx="100" cy="100" r="62" fill="#2196F3" opacity={0.1} filter={`url(#${uid}h)`} />}
+      {variant === 'dark' && <circle cx={cx} cy={cy} r="62" fill="#1D63D8" opacity={0.16} filter={`url(#${uid}h)`} />}
 
-      {data.blocks.map(([x, y, w, rx], i) => {
-        const ring = i < 14 ? 0 : i < 26 ? 1 : 2;
+      {data.blocks.map(([x, y, w, rx, , , band], i) => {
+        const ring = band;
         return (
           <motion.rect
             key={i}
@@ -74,43 +75,43 @@ export function LogoMark({ size = 40, variant = 'dark', animated = false, classN
             style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
             initial={anim ? { opacity: 0, scale: 0.3 } : false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, delay: ring * 0.18 + (i % 14) * 0.025, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={{ duration: 0.45, delay: ring * 0.18 + (i % 15) * 0.025, ease: [0.2, 0.7, 0.2, 1] }}
           />
         );
       })}
 
       {/* glowing core */}
       <motion.rect
-        x="86.5" y="86.5" width="27" height="27" rx="6.9"
-        fill="#67E8F9"
+        x={cx - cs * 0.6} y={cy - cs * 0.6} width={cs * 1.2} height={cs * 1.2} rx={cs * 0.3}
+        fill={data.glow}
         filter={`url(#${uid}g)`}
         initial={{ opacity: variant === 'dark' ? 0.75 : 0.3 }}
         animate={anim ? { opacity: variant === 'dark' ? [0.45, 0.9, 0.45] : [0.2, 0.45, 0.2] } : undefined}
         transition={anim ? { duration: 3, repeat: Infinity, ease: [0.65, 0, 0.35, 1] } : undefined}
       />
       <motion.rect
-        x="88.5" y="88.5" width="23" height="23" rx="6"
+        x={CORE_BOX[0]} y={CORE_BOX[1]} width={cs} height={cs} rx={cs * 0.2}
         fill={`url(#${uid}c)`}
         style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial={anim ? { opacity: 0, scale: 0.2 } : false}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, delay: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
       />
-      <rect x="91" y="90.5" width="18" height="4.6" rx="2.4" fill="#fff" opacity={0.35} />
+      <rect x={CORE_BOX[0] + cs * 0.12} y={CORE_BOX[1] + cs * 0.08} width={cs * 0.76} height={cs * 0.18} rx={cs * 0.09} fill="#fff" opacity={0.3} />
     </svg>
   );
 }
 
-/** Symbol + "Commit·AI" wordmark. "·AI" is always brand blue #2196F3. */
+/** Symbol + "Commit AI" wordmark (no dot). "AI" is brand blue #1D63D8 on light backgrounds, mid blue #4A8AF0 on dark ones. */
 export function Logo({ size = 36, variant = 'dark', animated = false, className = '' }: MarkProps) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark size={size} variant={variant} animated={animated} />
       <span
-        className={`font-logo font-bold tracking-tight ${variant === 'dark' ? 'text-white' : 'text-[#0b1526]'}`}
+        className={`font-logo font-bold tracking-tight ${variant === 'dark' ? 'text-white' : 'text-[#0B1F3F]'}`}
         style={{ fontSize: size * 0.56 }}
       >
-        Commit<span className="text-brand">·AI</span>
+        Commit <span className={variant === 'dark' ? 'text-[#4A8AF0]' : 'text-[#1D63D8]'}>AI</span>
       </span>
     </span>
   );

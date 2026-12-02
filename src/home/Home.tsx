@@ -1,5 +1,5 @@
 /**
- * The home page: a solid navy header, blue for every action and amber for what to notice, flat white cards,
+ * The home page: a solid navy header, blue for every action and for the key words, flat white cards,
  * sentence-case titles, the Dakar photo and the 3D logo in the hero. Light only for now. On phones the long lists
  * (projects, services, method, stack) become rows you swipe sideways.
  * Colours and the few shared classes (c-btn, c-card, c-swipe…) are in home.css; its own copy in content.ts.
@@ -125,14 +125,14 @@ export function Header({ onStart, base = '' }: Start & { base?: string }) {
   );
 }
 
-/** The words of the hero headline shown in amber, in each language. */
+/** The words of the hero headline shown in blue, in each language. */
 const HIGHLIGHT = { fr: 'sur mesure', en: 'custom software' } as const;
 
 /** `text` with `words` (if it contains them) in the accent colour. */
 function Highlight({ text, words }: { text: string; words: string }) {
   const at = text.indexOf(words);
   if (at < 0) return <>{text}</>;
-  return <>{text.slice(0, at)}<span className="text-[var(--c-accent)]">{words}</span>{text.slice(at + words.length)}</>;
+  return <>{text.slice(0, at)}<span className="text-[var(--c-highlight)]">{words}</span>{text.slice(at + words.length)}</>;
 }
 
 /**
@@ -254,7 +254,7 @@ function Why() {
 }
 
 /**
- * One project as a card, words only: its service icon and who it was for, the title, the result in an amber
+ * One project as a card, words only: its service icon and who it was for, the title, the result in a green
  * badge, what it does, and its links (the service page, the live site). `lead` is the first project, set larger.
  */
 export function CaseCard({ c, lead = false, image }: { c: Case; lead?: boolean; image?: { src: string; alt: string; width: number; height: number } }) {
