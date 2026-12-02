@@ -5,18 +5,18 @@
  * Loaded by src/home/Home.tsx. Everything is scoped to `.clean`, so the legal pages keep their own colours.
  */
 .clean {
-  /* the site's theme colours, re-pointed to a neutral (zinc) palette (same trick as .force-dark in index.css) */
-  --ca-bg: #ffffff;
-  --ca-bg-alt: #fafafa;
+  /* the site's theme colours, re-pointed to the 2026 brand palette (same trick as .force-dark in index.css) */
+  --ca-bg: #ffffff;              /* White */
+  --ca-bg-alt: #f4f7fc;          /* Light grey-blue: panels, light backgrounds */
   --ca-card: #ffffff;
-  --ca-card-alt: #f4f4f5;
-  --ca-line: #e4e4e7;
-  --ca-line-strong: #d4d4d8;
-  --ca-fg: #09090b;
-  --ca-soft: #3f3f46;
-  --ca-muted: #71717a;
-  --ca-accent: #1654bd;
-  --ca-accent-soft: #eef4fe;
+  --ca-card-alt: #e9eff8;        /* one step under the grey-blue, so fills still show on it */
+  --ca-line: #dfe6f1;
+  --ca-line-strong: #c9d4e5;
+  --ca-fg: #0b1f3f;              /* Night blue: main text */
+  --ca-soft: #2e3d57;            /* between night blue and text grey, for body copy */
+  --ca-muted: #4a5568;           /* Text grey: secondary text */
+  --ca-accent: #1d63d8;          /* Brand blue: links */
+  --ca-accent-soft: #eaf1fd;
   --ca-ok: var(--c-status-ink);
   --ca-warn: #b54708;
   --color-bg: var(--ca-bg);
@@ -35,17 +35,18 @@
 
   /* only in this variant */
   /*
-   * The palette around the logo's blue and white: a neutral (dark blocks and text), a warm accent (one highlight
-   * per screen) and a status colour (availability, "live" badges, checks). About 60% neutral, 30% blue, 10% the rest.
-   * Ink, Amber, Emerald.
+   * The 2026 palette: night blue for text and dark blocks, brand blue for actions and the key word of a headline
+   * (mid blue on dark, where brand blue is too dim), mint only as decoration (bars, dots), dark green for green text.
+   * About 60% white / grey-blue, 30% blues, 10% the rest.
    */
-  --c-nav: #09090b;
-  --c-on-nav-2: #a1a1aa;
-  --c-accent: #f5a524;          /* fills, and text on dark */
-  --c-accent-ink: #b45309;      /* text on white */
-  --c-status: #10b981;          /* dots and icons */
+  --c-nav: #0b1f3f;             /* Night blue: dark backgrounds */
+  --c-on-nav-2: #a9b8d3;        /* secondary text on night blue */
+  --c-highlight: #4a8af0;       /* Mid blue: the key word of the hero headline, on dark */
+  --c-accent: #34d399;          /* Mint: decoration only (bars, dots) */
+  --c-accent-ink: #047857;      /* Dark green: green text */
+  --c-status: #34d399;          /* dots and icons */
   --c-status-ink: #047857;      /* text on white */
-  --c-status-soft: #ecfdf5;     /* badge background */
+  --c-status-soft: #e8faf2;     /* badge background */
   /* older names, kept so every use follows the palette */
   --c-amber: var(--c-accent);
   --c-amber-ink: var(--c-accent-ink);
@@ -56,9 +57,9 @@
   --c-on-primary: #ffffff;
   --c-ring: rgb(29 99 216 / 0.35);
   /* shadcn's shadows: a 1px ring at 5–8% plus a small drop */
-  --c-sh-1: 0 0 0 1px rgb(9 9 11 / 0.06), 0 1px 2px rgb(9 9 11 / 0.05);
-  --c-sh-2: 0 0 0 1px rgb(9 9 11 / 0.06), 0 1px 3px rgb(9 9 11 / 0.08), 0 8px 24px -12px rgb(9 9 11 / 0.14);
-  --c-sh-3: 0 0 0 1px rgb(9 9 11 / 0.06), 0 24px 60px -24px rgb(9 9 11 / 0.3);
+  --c-sh-1: 0 0 0 1px rgb(11 31 63 / 0.06), 0 1px 2px rgb(11 31 63 / 0.05);
+  --c-sh-2: 0 0 0 1px rgb(11 31 63 / 0.06), 0 1px 3px rgb(11 31 63 / 0.08), 0 8px 24px -12px rgb(11 31 63 / 0.14);
+  --c-sh-3: 0 0 0 1px rgb(11 31 63 / 0.06), 0 24px 60px -24px rgb(11 31 63 / 0.3);
 
   color-scheme: light;
   background: var(--ca-bg);
@@ -102,7 +103,7 @@
   .c-btn-secondary { background: var(--ca-card-alt); color: var(--ca-fg); }
   .c-btn-secondary:hover { background: var(--ca-line); }
   /* shadcn's "outline" */
-  .c-btn-outline { background: var(--ca-bg); border-color: var(--ca-line); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.05); }
+  .c-btn-outline { background: var(--ca-bg); border-color: var(--ca-line); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(11 31 63 / 0.05); }
   .c-btn-outline:hover { background: var(--ca-card-alt); }
   .c-btn-ghost { color: var(--ca-soft); }
   .c-btn-ghost:hover { background: var(--ca-card-alt); color: var(--ca-fg); }
@@ -121,10 +122,10 @@
 
   /* section label: an outlined pill, as shadcn's announcement badge */
   .c-kicker { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: var(--ca-fg); background: var(--ca-bg); box-shadow: inset 0 0 0 1px var(--ca-line); }
-  .c-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: var(--c-primary); }
+  .c-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 99px; background: var(--c-accent); } /* mint: decoration */
 
   /* form fields, as shadcn's Input */
-  .c-input { min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--ca-line); background: var(--ca-bg); padding: 0 12px; font-size: 15px; color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.04); outline: none; transition: border-color .15s, box-shadow .15s; }
+  .c-input { min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--ca-line); background: var(--ca-bg); padding: 0 12px; font-size: 15px; color: var(--ca-fg); box-shadow: 0 1px 2px rgb(11 31 63 / 0.04); outline: none; transition: border-color .15s, box-shadow .15s; }
   .c-input::placeholder { color: var(--ca-muted); }
   .c-input:focus { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-ring); }
 
@@ -132,7 +133,7 @@
   .c-tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--ca-card-alt); }
   .c-tab { cursor: pointer; border-radius: 9px; padding: 6px 12px; font-size: 13.5px; font-weight: 500; color: var(--ca-muted); transition: color .15s, background-color .15s, box-shadow .15s; }
   .c-tab:hover { color: var(--ca-fg); }
-  .c-tab[aria-pressed='true'] { background: var(--ca-bg); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(9 9 11 / 0.08), 0 0 0 1px rgb(9 9 11 / 0.04); }
+  .c-tab[aria-pressed='true'] { background: var(--ca-bg); color: var(--ca-fg); box-shadow: 0 1px 2px rgb(11 31 63 / 0.08), 0 0 0 1px rgb(11 31 63 / 0.04); }
 
   /* the numbers on steps and service rows: a small grey square */
   .c-num { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; background: var(--ca-card-alt); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ca-fg); }
@@ -148,7 +149,7 @@
 }
 .c-hero-bg::before {
   content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(rgb(9 9 11 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(11 31 63 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000, transparent 75%);
