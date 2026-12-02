@@ -325,7 +325,7 @@ function Services({ onStart }: Start) {
             const Icon = SERVICE_ICON[id];
             return (
               <li key={id} className="flex max-md:rounded-[20px] max-md:bg-bg max-md:shadow-[var(--c-sh-1)]">
-                <a href={servicePath(id, lang)} className="group grid w-full content-start gap-3 p-5 transition-colors sm:gap-5 hover:bg-bg-alt lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto] lg:items-center lg:gap-10 lg:p-7">
+                <a href={servicePath(id, lang)} className="group flex w-full flex-col gap-3 p-5 transition-colors sm:gap-5 hover:bg-bg-alt lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto] lg:items-center lg:gap-10 lg:p-7">
                   <div className="flex gap-4">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--c-nav)] text-white"><Icon className="size-5" strokeWidth={1.8} aria-hidden="true" /></span>
                     <div className="flex flex-col gap-1.5">
@@ -339,7 +339,7 @@ function Services({ onStart }: Start) {
                       <li key={b.t} className="flex items-start gap-2 text-[14px] leading-[1.4] text-soft"><Check className="mt-0.5 size-4 shrink-0 text-[var(--c-primary)]" strokeWidth={2.5} aria-hidden="true" />{b.t}</li>
                     ))}
                   </ul>
-                  <span className="c-btn c-btn-outline c-btn-sm self-start group-hover:bg-card-alt lg:self-center">{t.serviceUi.more}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
+                  <span className="c-btn c-btn-outline c-btn-sm mt-auto self-start group-hover:bg-card-alt lg:mt-0 lg:self-center">{t.serviceUi.more}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></span>
                 </a>
               </li>
             );
