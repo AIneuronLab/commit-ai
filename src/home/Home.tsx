@@ -254,16 +254,18 @@ function Why() {
 }
 
 /**
- * One project as a card, words only: its service icon and who it was for, the title, the result in a green
+ * One project as a card: its service icon and who it was for, the title, the result in a green
  * badge, what it does, and its links (the service page, the live site). `lead` is the first project, set larger.
  */
-export function CaseCard({ c, lead = false, image }: { c: Case; lead?: boolean; image?: { src: string; alt: string; width: number; height: number } }) {
+export function CaseCard({ c, lead = false, image: given }: { c: Case; lead?: boolean; image?: { src: string; alt: string; width: number; height: number } }) {
   const { t, lang } = useApp();
+  // the ActivityConnect card shows the live site it is about
+  const image = given ?? (c.url?.includes('activityconnect') ? { src: '/activityconnect-site.webp', alt: t.hero.showcaseAlt, width: 960, height: 600 } : undefined);
   const Icon = SERVICE_ICON[c.service];
   return (
     <article className={`c-card group flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[var(--c-sh-2)] ${image ? 'lg:flex-row' : ''}`}>
       {image && (
-        <div className="relative m-1.5 shrink-0 overflow-hidden rounded-[15px] bg-card-alt lg:order-last lg:w-[46%]">
+        <div className="relative m-1.5 shrink-0 overflow-hidden rounded-[15px] bg-card-alt order-last lg:w-[46%]">
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" className="aspect-[16/10] size-full object-cover object-top transition duration-500 group-hover:scale-[1.02] lg:aspect-auto" />
         </div>
       )}
@@ -285,7 +287,7 @@ export function CaseCard({ c, lead = false, image }: { c: Case; lead?: boolean; 
 }
 
 /**
- * Work: the projects as word-only cards; the first (ActivityConnect, a client's live site) is twice as wide.
+ * Work: the projects as cards, each as wide as the section; the first (ActivityConnect, a client's live site) shows its picture.
  * On phones they sit in one row you swipe sideways, so the section stays about a screen long.
  */
 function Work() {
@@ -298,7 +300,7 @@ function Work() {
       {/* phones: one row you swipe sideways, the next card peeking in; wider screens: a grid */}
       <ul className="c-swipe md:grid md:grid-cols-2 md:gap-4">
         {cases.map((c, i) => (
-          <li key={c.key} className={i === 0 ? 'md:col-span-2' : ''}>
+          <li key={c.key} className="md:col-span-2">
             <CaseCard c={c} lead={i === 0} />
           </li>
         ))}
