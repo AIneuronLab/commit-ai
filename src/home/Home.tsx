@@ -259,14 +259,14 @@ function Why() {
  */
 export function CaseCard({ c, lead = false, image: given }: { c: Case; lead?: boolean; image?: { src: string; alt: string; width: number; height: number } }) {
   const { t, lang } = useApp();
-  // the ActivityConnect card shows the live site it is about
-  const image = given ?? (c.url?.includes('activityconnect') ? { src: '/activityconnect-site.webp', alt: t.hero.showcaseAlt, width: 960, height: 600 } : undefined);
+  // a project with a screenshot shows it (all screenshots are 960 wide)
+  const image = given ?? (c.image ? { src: c.image, alt: c.title, width: 960, height: 600 } : undefined);
   const Icon = SERVICE_ICON[c.service];
   return (
     <article className={`c-card group flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-[var(--c-sh-2)] ${image ? 'lg:flex-row' : ''}`}>
       {image && (
-        <div className="relative m-1.5 shrink-0 overflow-hidden rounded-[15px] bg-card-alt order-last lg:w-[46%]">
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" className="aspect-[16/10] size-full object-cover object-top transition duration-500 group-hover:scale-[1.02] lg:aspect-auto" />
+        <div className="relative m-1.5 shrink-0 overflow-hidden rounded-[15px] bg-card-alt order-last mx-auto mb-4 w-[88%] lg:my-auto lg:mr-5 lg:ml-0 lg:w-[36%]">
+          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" className="aspect-[16/10] size-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
         </div>
       )}
       <div className={`flex flex-1 flex-col gap-3 p-5 lg:p-6 ${lead ? 'lg:gap-4 lg:p-8' : ''}`}>
