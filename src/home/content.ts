@@ -53,14 +53,16 @@ export const COPY = {
   },
 } as const;
 
-export type Case = { key: string; service: ServiceId; serviceTitle: string; title: string; client: string; result: string; desc: string; url?: string };
+export type Case = { key: string; service: ServiceId; serviceTitle: string; title: string; client: string; result: string; desc: string; url?: string; image?: string };
 
-/** The real projects described on the service pages, keyed `<service>-<index>` (e.g. `web-0` is ActivityConnect). */
+/** The real projects described on the service pages, most recent first, keyed `<service>-<index>` (e.g. `web-0` is ActivityConnect). */
 export function useCases(): Case[] {
   const { t, lang } = useApp();
   const text = SERVICES_TEXT[lang];
   const title = (id: ServiceId) => t.services.items.find((x) => x.id === id)!.title;
-  return (['web', 'automation', 'mobile'] as ServiceId[]).flatMap((id) =>
-    text[id].examples.map((x, i) => ({ key: `${id}-${i}`, service: id, serviceTitle: title(id), ...x })),
-  );
+  // most recent first: the year is the last number of `client` (e.g. "Client · ActivityConnect · 2026")
+  const year = (c: Case) => Number(c.client.match(/(\d{4})\s*$/)?.[1] ?? 0);
+  return (['web', 'automation', 'mobile'] as ServiceId[])
+    .flatMap((id) => text[id].examples.map((x, i): Case => ({ key: `${id}-${i}`, service: id, serviceTitle: title(id), ...x })))
+    .sort((a, b) => year(b) - year(a));
 }

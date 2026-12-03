@@ -9,7 +9,7 @@ import type { ServiceId } from '../lib/route';
 export type ServiceText = {
   intro: string;
   builds: { t: string; d: string }[];
-  examples: { title: string; client: string; result: string; desc: string; url?: string }[];
+  examples: { title: string; client: string; result: string; desc: string; url?: string; image?: string }[];
 };
 
 /** Tools shown on each page, by their name in src/data/stack.ts. */
@@ -35,6 +35,7 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Service de ticketing', d: 'Les demandes de vos clients arrivent par e-mail ou formulaire, sont classées par l’IA selon le sujet et la priorité, assignées à la bonne équipe et suivies jusqu’à la réponse.' },
       ],
       examples: [
+        { title: 'Lumen', client: 'Projet · Lumen · 2025', result: 'Assistant IA de conversation', desc: 'Un chatbot IA : on choisit une suggestion ou on écrit sa question, et Lumen répond. Les conversations restent dans l’historique, avec un mode clair et un mode sombre.', image: '/lumen-chat.webp' },
       ],
     },
     web: {
@@ -46,7 +47,9 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Back-offices', d: 'Une interface pour gérer contenus, réservations et données sans toucher au code.' },
       ],
       examples: [
-        { title: 'ActivityConnect', client: 'Client · ActivityConnect · 2026', result: 'Réservation en ligne, en production', desc: 'Un organisateur de sorties à Dakar voulait que ses clients réservent en ligne. Le client choisit une date, réserve sa place et paie par Wave. La dirigeante est satisfaite du résultat.', url: 'https://activityconnect.commitai.dev' },
+        { title: 'ActivityConnect', client: 'Client · ActivityConnect · 2026', result: 'Réservation en ligne, en production', desc: 'Un organisateur de sorties à Dakar voulait que ses clients réservent en ligne. Le client choisit une date, réserve sa place et paie par Wave. La dirigeante est satisfaite du résultat.', url: 'https://activityconnect.commitai.dev', image: '/activityconnect-site.webp' },
+        // the link comes back once SikaBillet is finished: url: 'https://sikabillet.commitai.dev'
+        { title: 'SikaBillet', client: 'Projet · SikaBillet · 2026', result: 'En cours de développement', desc: 'Une billetterie en ligne pour les sorties au Sénégal et au Gabon : concerts, soirées, lutte, sport, théâtre et festivals. On cherche un événement par ville, par date ou par prix, puis on achète son billet en ligne.', image: '/sikabillet-site.webp' },
       ],
     },
     mobile: {
@@ -83,6 +86,7 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Ticketing service', d: 'Customer requests come in by email or form, are classified by AI by topic and priority, assigned to the right team and tracked until they are answered.' },
       ],
       examples: [
+        { title: 'Lumen', client: 'Project · Lumen · 2025', result: 'AI chat assistant', desc: 'An AI chatbot: pick a suggestion or type your question, and Lumen answers. Conversations stay in the history, with a light and a dark mode.', image: '/lumen-chat.webp' },
       ],
     },
     web: {
@@ -94,7 +98,9 @@ export const SERVICES_TEXT: Record<'fr' | 'en', Record<ServiceId, ServiceText>> 
         { t: 'Back offices', d: 'An interface to manage content, bookings and data without touching the code.' },
       ],
       examples: [
-        { title: 'ActivityConnect', client: 'Client · ActivityConnect · 2026', result: 'Online booking, in production', desc: 'An outings organiser in Dakar wanted customers to book online. Customers pick a date, reserve a seat and pay with Wave. The CEO is happy with the result.', url: 'https://activityconnect.commitai.dev' },
+        { title: 'ActivityConnect', client: 'Client · ActivityConnect · 2026', result: 'Online booking, in production', desc: 'An outings organiser in Dakar wanted customers to book online. Customers pick a date, reserve a seat and pay with Wave. The CEO is happy with the result.', url: 'https://activityconnect.commitai.dev', image: '/activityconnect-site.webp' },
+        // the link comes back once SikaBillet is finished: url: 'https://sikabillet.commitai.dev'
+        { title: 'SikaBillet', client: 'Project · SikaBillet · 2026', result: 'In development', desc: 'An online ticketing platform for outings in Senegal and Gabon: concerts, parties, wrestling, sport, theatre and festivals. People find an event by city, date or price, then buy their ticket online.', image: '/sikabillet-site.webp' },
       ],
     },
     mobile: {
