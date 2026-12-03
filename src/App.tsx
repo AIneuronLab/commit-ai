@@ -8,11 +8,19 @@ import { ContactSheet } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { LegalPage } from './sections/LegalPage';
 import { ServicePage } from './home/ServicePage';
+import { HomePixel } from './home/HomePixel';
+import { WorldPage } from './world/WorldPage';
+import { WorldLegalPage, WorldServicePage } from './world/WorldSubPage';
 import { pageFor, serviceFor } from './lib/route';
 
 // the page is chosen once from the address: links between pages are ordinary page loads
 const PAGE = pageFor(location.pathname);
 const SERVICE = serviceFor(location.pathname);
+// design proposal, previewed at /?design=pixel; the live home page is unchanged
+const DESIGN = new URLSearchParams(location.search).get('design');
+const PIXEL = DESIGN === 'pixel';
+// the isometric world, previewed at /?design=world (its inner pages too, as long as the address keeps it)
+const WORLD = DESIGN === 'world';
 
 function Shell() {
   const { t } = useApp();
@@ -23,8 +31,16 @@ function Shell() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-white">{t.a11y.skip}</a>
-      {PAGE === 'home' ? (
+      {PAGE === 'home' && WORLD ? (
+        <WorldPage onStart={open} />
+      ) : PAGE === 'home' && PIXEL ? (
+        <HomePixel onStart={open} />
+      ) : PAGE === 'home' ? (
         <Home onStart={open} />
+      ) : WORLD && PAGE === 'service' ? (
+        SERVICE && <WorldServicePage id={SERVICE} onStart={open} />
+      ) : WORLD ? (
+        <WorldLegalPage page={PAGE as 'legal' | 'privacy'} onStart={open} />
       ) : PAGE === 'service' ? (
         SERVICE && <ServicePage id={SERVICE} onStart={open} />
       ) : (

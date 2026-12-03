@@ -1,0 +1,178 @@
+/*
+ * The world page (preview at /?design=world). The page itself stays strictly in the 2026 palette: white and light
+ * grey-blue backgrounds, night-blue text, brand blue for actions, mint only as decoration. The pixel font is used for
+ * the big titles only; everything you read is Inter. Scoped to `.wp`.
+ */
+@font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/press-start-2p-400-latin.woff2') format('woff2'); }
+
+.wp {
+  --white: #ffffff; --mist: #f4f7fc; --card: #e9eff8; --line: #dfe6f1; --line-2: #c9d4e5;
+  --night: #0b1f3f; --soft: #2e3d57; --muted: #4a5568;
+  --brand: #1d63d8; --brand-hi: #164fb0; --mid: #4a8af0; --light: #8db9ff; --mint: #34d399; --mint-ink: #047857;
+  --pixel: 'Press Start 2P', ui-monospace, monospace;
+  --hdr: 64px;
+  background: var(--mist);
+  color: var(--night);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wp :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.wp h1, .wp h2 { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+.wp h1 { font-size: clamp(20px, 2.3vw, 30px); line-height: 1.5; }
+.wp h2 { font-size: clamp(16px, 1.7vw, 21px); line-height: 1.55; }
+.wp p { text-wrap: pretty; }
+.wp-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+.wp-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 720px) { .wp-wrap { padding-inline: 32px; } }
+
+/* header + the route mini-map */
+.wp-header { position: sticky; top: 0; z-index: 30; background: rgb(255 255 255 / 0.86); -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
+.wp-map { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding-bottom: 10px; }
+.wp-map > li { min-width: 0; }
+.wp-stop { display: flex; width: 100%; flex-direction: column; gap: 5px; min-width: 0; padding: 4px 0 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.wp-stop:hover .wp-stop-name { color: var(--brand); }
+.wp-stop-bar { position: relative; height: 6px; background: var(--card); overflow: hidden; }
+.wp-stop-bar > b { position: absolute; inset: 0 auto 0 0; background: var(--brand); }
+.wp-stop-name { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wp-stop[data-on='true'] .wp-stop-name { color: var(--night); }
+.wp-map-sm { display: none; }
+/* phones: one line, the current stop's name over one bar that fills as you read; the next name takes over */
+@media (max-width: 767px) {
+  .wp-map { display: none; }
+  .wp-map-sm { display: flex; width: 100%; flex-direction: column; gap: 5px; padding: 0 0 9px; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .wp-map-sm-name { display: block; height: 18px; overflow: hidden; }
+  .wp-map-sm-name > b { display: block; font-family: var(--pixel); font-size: 9.5px; font-weight: 400; line-height: 18px; color: var(--night); animation: wp-name-in .35s steps(4) both; }
+  .wp-map-sm .wp-stop-bar { height: 6px; }
+}
+@keyframes wp-name-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wp-map-sm-name > b { animation: none; } }
+
+/* the scroll track: the world stays put, the text panels pass beside it */
+.wp-track { position: relative; }
+.wp-stage { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; z-index: 0; overflow: hidden;
+  background: linear-gradient(180deg, #eaf1fd 0%, #f4f7fc 55%, #ffffff 100%); }
+.wp-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.wp-panels { position: relative; z-index: 1; pointer-events: none; }
+.wp-panel { min-height: 100svh; display: flex; align-items: center; padding-block: 96px 48px; }
+.wp-card { pointer-events: auto; width: 100%; max-width: 470px; padding: 26px; background: var(--white);
+  border: 8px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='8' height='8' fill='%23ffffff'/%3E%3Cg fill='%23c9d4e5'%3E%3Crect x='4' y='0' width='4' height='2'/%3E%3Crect x='4' y='10' width='4' height='2'/%3E%3Crect x='0' y='4' width='2' height='4'/%3E%3Crect x='10' y='4' width='2' height='4'/%3E%3Crect x='2' y='2' width='2' height='2'/%3E%3Crect x='8' y='2' width='2' height='2'/%3E%3Crect x='2' y='8' width='2' height='2'/%3E%3Crect x='8' y='8' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E") 4 fill / 8px / 0 stretch;
+  background-clip: padding-box;
+  filter: drop-shadow(0 14px 24px rgb(11 31 63 / 0.10)); }
+.wp-lead { margin-top: 14px; color: var(--soft); font-size: 16.5px; }
+
+/* notched pixel buttons */
+.wp-btn { --b: var(--brand); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin: 4px; padding: 0 20px; border: 0; cursor: pointer; white-space: nowrap; font-size: 15px; font-weight: 650; line-height: 1; color: #fff; background: var(--b);
+  box-shadow: 0 -4px 0 0 var(--b), 0 4px 0 0 var(--b), -4px 0 0 0 var(--b), 4px 0 0 0 var(--b), inset 0 -4px 0 0 rgb(0 0 0 / 0.18), 6px 6px 0 0 rgb(11 31 63 / 0.25);
+  transition: transform .1s steps(2), box-shadow .1s steps(2), background-color .1s; }
+.wp-btn:hover { --b: var(--brand-hi); }
+.wp-btn:active { transform: translate(4px, 4px); box-shadow: 0 -4px 0 0 var(--b), 0 4px 0 0 var(--b), -4px 0 0 0 var(--b), 4px 0 0 0 var(--b); }
+.wp-btn-ghost { --b: var(--card); color: var(--night); box-shadow: 0 -4px 0 0 var(--b), 0 4px 0 0 var(--b), -4px 0 0 0 var(--b), 4px 0 0 0 var(--b), inset 0 -4px 0 0 rgb(11 31 63 / 0.08), 6px 6px 0 0 rgb(11 31 63 / 0.12); }
+.wp-btn-ghost:hover { --b: var(--line); }
+.wp-btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+
+.wp-tip { position: fixed; z-index: 40; pointer-events: none; padding: 7px 10px; background: var(--night); color: #fff; font-size: 13px; font-weight: 600; transform: translate(14px, 14px); box-shadow: 4px 4px 0 0 rgb(11 31 63 / 0.25); }
+.wp-num { font-family: var(--pixel); font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.wp-link { color: var(--brand); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wp-link:hover { color: var(--brand-hi); }
+.wp-tag { padding: 3px 8px; background: var(--card); color: var(--soft); font-size: 12.5px; font-weight: 600; }
+.wp-step { display: grid; flex: none; place-items: center; width: 44px; height: 44px; background: var(--brand); color: #fff; font-family: var(--pixel); font-size: 16px; box-shadow: 4px 4px 0 0 rgb(11 31 63 / 0.2); }
+/* project screenshot: small, below the text, in a pixel frame */
+.wp-shot { display: block; max-width: 260px; padding: 4px; background: var(--night); box-shadow: 4px 4px 0 0 rgb(11 31 63 / 0.18); }
+.wp-shot img { display: block; width: 100%; height: auto; }
+.wp-portrait { width: 84px; height: 84px; object-fit: cover; padding: 3px; background: var(--white); box-shadow: 0 0 0 3px var(--line-2), 4px 4px 0 3px rgb(11 31 63 / 0.15); }
+.wp-dot { display: inline-block; width: 8px; height: 8px; background: var(--mint); flex: none; }
+
+/* the last stop is longer, so the bot has time to ride up to the terrace; its card (with the form) stays on screen meanwhile */
+.wp-last { min-height: 210svh; }
+.wp-last > .wp-panel { position: sticky; top: 0; padding-block: 112px 20px; }
+.wp-sep { height: 4px; margin: 20px 0 18px; background: repeating-linear-gradient(90deg, var(--line-2) 0 8px, transparent 8px 14px); }
+
+/* the message form */
+.wp-form { display: flex; flex-direction: column; gap: 12px; }
+.wp-form-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 420px) { .wp-form-row { grid-template-columns: 1fr; } }
+.wp-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--soft); }
+.wp-form input, .wp-form textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: var(--mist); color: var(--night); font: inherit; font-size: 16px; font-weight: 400;
+  box-shadow: inset 0 0 0 2px var(--line-2); outline: none; resize: vertical; }
+.wp-form textarea { min-height: 86px; }
+.wp-form input:focus, .wp-form textarea:focus { box-shadow: inset 0 0 0 2px var(--brand); background: var(--white); }
+.wp-form p[role='status']:empty { display: none; }
+
+/* the footer: night blue under a stepped pixel edge */
+.wp-foot { position: relative; z-index: 3; background: var(--night); color: #fff; }
+.wp-foot-h { margin-bottom: 14px; font-family: var(--pixel); font-size: 10px; letter-spacing: 0.04em; color: var(--mint); }
+.wp-foot-n { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 10px; background: rgb(255 255 255 / 0.1); font-family: var(--pixel); font-size: 8px; color: #fff; }
+.wp-foot-c { display: inline-flex; align-items: center; gap: 10px; }
+.wp-foot-i { display: inline-grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; background: var(--brand); color: #fff; box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.35); }
+.wp-foot-c:hover .wp-foot-i { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.35); }
+
+/* inner pages: a night-blue opening band dotted with pixel stars */
+.wp-band { position: relative; overflow: hidden; background: var(--night); color: #fff; }
+.wp-band::before { content: ''; position: absolute; inset: 0; opacity: 0.5;
+  background-image: radial-gradient(circle, #8db9ff 1px, transparent 1.5px), radial-gradient(circle, #34d399 1px, transparent 1.5px);
+  background-size: 46px 46px, 78px 78px; background-position: 0 0, 23px 31px; image-rendering: pixelated; }
+.wp-band h1 { color: #fff; }
+.wp-chip { display: flex; align-items: center; gap: 10px; padding: 6px; background: rgb(255 255 255 / 0.08); font-size: 14px; font-weight: 600; min-width: 0; }
+
+/* phones: the world in the top part, the text below it */
+@media (max-width: 767px) {
+  .wp-stage { top: calc(var(--hdr) + 32px); height: 44svh; margin-bottom: 0; z-index: 2; border-bottom: 1px solid var(--line); }
+  .wp-panel { min-height: 62svh; align-items: flex-start; padding-block: 28px 20px; }
+  .wp-card { max-width: none; padding: 20px; }
+  .wp-last { min-height: 0; padding-bottom: 12svh; }
+  .wp-panels section { scroll-margin-top: calc(var(--hdr) + 32px + 44svh); }
+  .wp-last > .wp-panel { position: static; }
+}
+@media (prefers-reduced-motion: reduce) { .wp-btn { transition: none; } }
+
+/* the header button gives way to the hero buttons on phones */
+@media (max-width: 639px) { .wp-hide-sm { display: none; } }
+
+/* the bot's speech bubble: a pixel box with a tail, pops in, holds, then fades out */
+.wp-say-anchor { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; will-change: transform; }
+.wp-say { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 220px;
+  padding: 10px 12px; background: var(--white); color: var(--night); font-family: var(--pixel); font-size: 10px; line-height: 1.7; text-align: center;
+  box-shadow: 0 -3px 0 0 var(--night), 0 3px 0 0 var(--night), -3px 0 0 0 var(--night), 3px 0 0 0 var(--night), 5px 6px 0 0 rgb(11 31 63 / 0.2);
+  animation: wp-say 2.6s steps(1) both; }
+.wp-say::after { content: ''; position: absolute; left: 50%; top: 100%; width: 9px; height: 9px; margin: 3px 0 0 -6px; background: var(--white);
+  box-shadow: 3px 0 0 0 var(--night), -3px 0 0 0 var(--night), 0 3px 0 0 var(--night); clip-path: inset(0 -3px -3px -3px); }
+@keyframes wp-say {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+  4% { opacity: 1; transform: translate(-50%, 2px) scale(0.85); }
+  8%, 88% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  92% { opacity: 0.6; } 96% { opacity: 0.3; } 100% { opacity: 0; transform: translate(-50%, 0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .wp-say { animation: wp-say-still 2.6s steps(1) both; } @keyframes wp-say-still { 0%, 95% { opacity: 1; } 100% { opacity: 0; } } }
+
+/* word labels pinned on the world: small pixel boxes with a tick pointing down at the place */
+.wp-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.wp-label { position: absolute; left: 0; top: 0; will-change: transform; white-space: nowrap;
+  margin: 0; padding: 6px 8px 5px; translate: -50% calc(-100% - 8px);
+  background: var(--white); color: var(--night); font-family: var(--pixel); font-size: 9px; line-height: 1.2; letter-spacing: 0.02em;
+  box-shadow: 0 -2px 0 0 var(--night), 0 2px 0 0 var(--night), -2px 0 0 0 var(--night), 2px 0 0 0 var(--night), 4px 4px 0 0 rgb(11 31 63 / 0.18); }
+.wp-label::after { content: ''; position: absolute; left: 50%; top: calc(100% + 2px); width: 6px; height: 6px; margin-left: -3px; background: var(--night); }
+/* the seven stops stand out in brand blue; landmarks stay quiet */
+.wp-label:is([data-kind='hq'], [data-kind='projects'], [data-kind='field'], [data-kind='workshop'], [data-kind='process'], [data-kind='office'], [data-kind='roof']) { background: var(--brand); color: #fff; }
+.wp-label:is([data-kind='ocean'], [data-kind='corniche'], [data-kind='baobab']) { background: rgb(255 255 255 / 0.9); color: var(--soft); font-size: 8px; }
+.wp-label[data-kind='ocean']::after { display: none; }
+/* one-word tags on objects: smaller, white with a mint edge; the three process steps get the mint fill */
+.wp-label:is([data-kind='booking'], [data-kind='diagnosis'], [data-kind='workflow'], [data-kind='drone'], [data-kind='automation'], [data-kind='web'], [data-kind='mobile'], [data-kind='api'], [data-kind='founder']) {
+  font-size: 8px; padding: 4px 6px 3px; translate: -50% calc(-100% - 6px); }
+.wp-label:is([data-kind='listen'], [data-kind='plan'], [data-kind='deliver']) { background: var(--mint); color: var(--night); font-size: 10px; padding: 6px 9px 5px; }
+@media (max-width: 767px) { .wp-label { font-size: 8px; padding: 5px 6px 4px; } .wp-label:is([data-kind='corniche'], [data-kind='baobab']) { display: none; } }
+
+/* the founder's bubble: same pixel box, brand blue so it reads as a second voice; it stays up a little longer */
+.wp-say-founder { background: var(--brand); color: #fff; animation-duration: 3.2s; }
+.wp-say-founder::after { background: var(--brand); }
+
+/* the last card holds the contact block and the form: tighter, so it fits a laptop screen while it stays pinned */
+@media (min-width: 768px) {
+  .wp-last .wp-card { padding: 20px 22px; }
+  .wp-last .wp-lead { margin-top: 8px; font-size: 15.5px; }
+  .wp-last .wp-card > .mt-7 { margin-top: 16px; }
+  .wp-last .wp-sep { margin: 14px 0 12px; }
+  .wp-last .wp-form { gap: 9px; }
+  .wp-last .wp-form textarea { min-height: 70px; }
+}
