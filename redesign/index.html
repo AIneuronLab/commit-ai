@@ -74,7 +74,7 @@ header nav a{opacity:.8;transition:opacity .2s}header nav a:hover{opacity:1}
 @media(max-width:620px){header{padding:14px 16px}.hd-cta{display:none}}
 
 /* ---------- dive hero ---------- */
-#dive{height:520vh;position:relative}
+#dive{height:330vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at center,#0b1f3f 0%,#070b12 70%)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #logoCv{cursor:grab;touch-action:pan-y}#logoCv:active{cursor:grabbing}
@@ -627,14 +627,13 @@ const langHooks=[];
 
 /* ---------------- tile textures ---------------- */
 const IMGS=Array.from({length:51},(_,i)=>`assets/tunnel/a${String(i+1).padStart(2,'0')}.jpg`); // photos Unsplash (licence libre)
+const TW=460,TH=225,VIEW=360; // each picture is pre-cut a bit wider than its frame, and the frame drifts across it
 const TILES=IMGS.map(src=>{
-  const W=360,H=225,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const frame=()=>{g.strokeStyle='rgba(141,185,255,.35)';g.lineWidth=2;g.beginPath();g.roundRect(1,1,W-2,H-2,12);g.stroke()};
-  g.fillStyle='#0B1F3F';g.beginPath();g.roundRect(0,0,W,H,12);g.fill();frame();
+  const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');
+  g.fillStyle='#0B1F3F';g.fillRect(0,0,TW,TH);
   const im=new Image();im.onload=()=>{
-    const iw=im.width||180,ih=im.height||180,r=Math.max(W/iw,H/ih),w=iw*r,h=ih*r,y=ih>iw?-(h-H)*.12:-(h-H)/2;
-    g.save();g.beginPath();g.roundRect(0,0,W,H,12);g.clip();g.drawImage(im,(W-w)/2,y,w,h);
-    g.fillStyle='rgba(11,31,63,.12)';g.fillRect(0,0,W,H);g.restore();frame();
+    const iw=im.width||180,ih=im.height||180,r=Math.max(TW/iw,TH/ih),w=iw*r,h=ih*r;
+    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);
   };im.src=src;return c;
 });
 
@@ -643,29 +642,41 @@ const tcv=$('#tunnel'),tg=tcv.getContext('2d');
 const lcv=$('#logoCv'),lg=lcv.getContext('2d');
 let VW=0,VH=0;
 function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;for(const c of [tcv,lcv]){c.width=VW*DPR;c.height=VH*DPR}tg.setTransform(DPR,0,0,DPR,0,0);lg.setTransform(DPR,0,0,DPR,0,0);sizeCards();sizeGlobe()}
-const NR=34,GAP=.42,LEN=NR*GAP,PER=13;
-const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),tiles:Array.from({length:PER},(_,j)=>(i*PER+j)%TILES.length)}));
+const NR=34,GAP=.42,LEN=NR*GAP,PER=13,STRIPS=innerWidth<620?5:8;
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
-let prog=0,cam=0,camT=0;const t0=performance.now();
+let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0;const t0=performance.now();
+// each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
+// edge to the far (inner) edge, so it bends with the tunnel. Scrolling spins the rings (back the other way when
+// you scroll up) and makes the panels lean while you move.
 function drawTunnel(t,dim){
-  tg.clearRect(0,0,VW,VH);
-  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6;
+  tg.setTransform(DPR,0,0,DPR,0,0);tg.clearRect(0,0,VW,VH);
+  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.86,sw=VIEW/STRIPS;
   const list=[];
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
   for(const [d,rg] of list){
-    const s=F/d, r=R*s, a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r<4)continue;
-    const tw=r*2*Math.PI/PER*.9, th=tw*.63, rot=rg.rot+rg.spd*t;
+    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<6)continue;
+    const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
     tg.globalAlpha=a;
     for(let j=0;j<PER;j++){
-      const th0=j/PER*Math.PI*2+rot, x=cx+Math.cos(th0)*r, y=cy+Math.sin(th0)*r;
-      if(x<-tw||x>VW+tw||y<-tw||y>VH+tw)continue;
-      tg.save();tg.translate(x,y);tg.rotate(th0+Math.PI/2);
-      tg.drawImage(TILES[rg.tiles[j]],-tw/2,-th,tw,th);
-      tg.restore();
+      const tile=rg.tiles[j], a0=j/PER*Math.PI*2+rot, mid=a0+aw/2;
+      const mx=cx+Math.cos(mid)*r1, my=cy+Math.sin(mid)*r1; if(mx<-r1*.5||mx>VW+r1*.5||my<-r1*.5||my>VH+r1*.5)continue;
+      const src=TILES[tile.k], off=(TW-VIEW)/2*(1+Math.sin(t*.25+tile.ph));
+      const w=r1*aw/STRIPS*1.06;
+      for(let s2=0;s2<STRIPS;s2++){
+        const ang=a0+(s2+.5)/STRIPS*aw, c=Math.cos(ang), sn=Math.sin(ang);
+        // local axes: x along the curve, y pointing out from the centre (leaning with scroll speed)
+        const lx=Math.cos(ang+Math.PI/2+sk), ly=Math.sin(ang+Math.PI/2+sk);
+        tg.setTransform(DPR*lx,DPR*ly,DPR*c,DPR*sn,DPR*(cx+c*r0),DPR*(cy+sn*r0));
+        tg.drawImage(src,off+s2*sw,0,sw+.6,TH,-w/2,0,w,h);
+      }
+      tg.setTransform(DPR,0,0,DPR,0,0);
+      tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
+      tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.stroke();
     }
   }
-  tg.globalAlpha=1;
+  tg.globalAlpha=1;tg.setTransform(DPR,0,0,DPR,0,0);
   const v=tg.createRadialGradient(cx,cy,0,cx,cy,R*.7);v.addColorStop(0,'rgba(7,11,18,.9)');v.addColorStop(1,'rgba(7,11,18,0)');
   tg.fillStyle=v;tg.fillRect(0,0,VW,VH);
 }
@@ -726,6 +737,8 @@ new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(dive);
 function frame(now){
   if(heroVisible){
     prog=heroProgress();
+    const dp=prog-lastProg;lastProg=prog;
+    if(!reduce){spin+=dp*7;lean+=(clamp(dp*28,-.45,.45)-lean)*.1}
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
     drawTunnel(t,1-ss(.62,.88,prog)*.9);
