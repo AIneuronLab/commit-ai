@@ -621,7 +621,9 @@ const fmt=(n)=>lang==='fr'?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):Stri
 const langHooks=[];
 
 /* ---------------- tile textures ---------------- */
-const IMGS=Array.from({length:51},(_,i)=>`assets/tunnel/a${String(i+1).padStart(2,'0')}.jpg`); // photos Unsplash (licence libre)
+// photos Unsplash (licence libre), tech only: phones, laptops, dashboards, code and app screens
+const SKIP=[33,37,38,39,40,43];
+const IMGS=Array.from({length:51},(_,i)=>i+1).filter(n=>!SKIP.includes(n)).map(n=>`assets/tunnel/a${String(n).padStart(2,'0')}.jpg`);
 const TW=460,TH=225,VIEW=360; // each picture is pre-cut a bit wider than its frame, and the frame drifts across it
 // the tunnel stays hidden until every picture is ready, then fades in as a whole (6 s at most)
 let tilesLeft=IMGS.length,tunnelReady=false,tunnelIn=0;
