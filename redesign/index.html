@@ -643,8 +643,8 @@ let VW=0,VH=0;
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?1:DPR, LD=PHONE?Math.min(devicePixelRatio||1,1.75):Math.min(devicePixelRatio||1,2);
 function resize(){const nw=innerWidth,nh=$('.stage').clientHeight||innerHeight;if(nw===VW&&nh===VH&&tcv.width)return; // phone toolbars firing resize while scrolling: nothing to redo
   VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
-const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:6;
-const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
+const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?7:9,STRIPS=innerWidth<620?3:6;
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:.025+Math.random()*.012,dir:1, /* every ring turns the same way, so pictures never slide into each other */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
 let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
 // each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
@@ -652,14 +652,16 @@ let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.n
 // you scroll up) and makes the panels lean while you move.
 function drawTunnel(t,dim){
   tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
-  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.82,sw=VIEW/STRIPS;
+  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.74,sw=VIEW/STRIPS;
   const list=[];
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
   for(const [d,rg] of list){
     const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?42:6))continue;
     const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
-    tg.globalAlpha=a;
+    // strips are drawn opaque (overlaps would show as stripes if they were see-through); the panel is then
+    // faded with a dark veil over its own curved shape
+    const veilA=1-a;
     for(let j=0;j<PER;j++){
       const tile=rg.tiles[j], a0=j/PER*Math.PI*2+rot, mid=a0+aw/2;
       const mx=cx+Math.cos(mid)*r1, my=cy+Math.sin(mid)*r1; if(mx<-r1*.5||mx>VW+r1*.5||my<-r1*.5||my>VH+r1*.5)continue;
@@ -678,6 +680,7 @@ function drawTunnel(t,dim){
       }
       if(clip)tg.restore();
       tg.setTransform(TD,0,0,TD,0,0);
+      if(veilA>.01){tg.fillStyle=`rgba(8,14,26,${veilA.toFixed(3)})`;tg.beginPath();tg.arc(cx,cy,r1+1,a0,a0+aw);tg.arc(cx,cy,Math.max(0,r0-1),a0+aw,a0,true);tg.closePath();tg.fill()}
       if(PHONE||r1<70)continue;
       tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
       tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.stroke();
@@ -749,7 +752,8 @@ function frame(now){
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
     if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04));
-    const tdim=(1-ss(.62,.88,prog)*.9)*tunnelIn*tunnelIn;
+    const tdim=1-ss(.62,.88,prog)*.9;
+    const tin=(tunnelIn*tunnelIn).toFixed(3);if(tcv._in!==tin){tcv._in=tin;tcv.style.opacity=tin} // fade the whole tunnel in once its pictures are loaded
     if(!PHONE||tdim>.15)drawTunnel(t,tdim);else if(!tcv._cleared){tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);tcv._cleared=1}
     if(tdim>.15)tcv._cleared=0;
     const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42); if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
