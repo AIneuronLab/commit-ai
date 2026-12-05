@@ -74,21 +74,21 @@ header nav a{opacity:.8;transition:opacity .2s}header nav a:hover{opacity:1}
 @media(max-width:620px){header{padding:14px 16px}.hd-cta{display:none}}
 
 /* ---------- dive hero ---------- */
-#dive{height:330vh;position:relative}
+#dive{height:240vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at center,#0b1f3f 0%,#070b12 70%)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #logoCv{cursor:grab;touch-action:pan-y}#logoCv:active{cursor:grabbing}
-.ring{position:absolute;left:50%;top:50%;width:min(23vmin,200px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 40px rgba(74,138,240,.35),inset 0 0 40px rgba(74,138,240,.18);pointer-events:none;transition:width .1s linear}
-.layer{position:absolute;pointer-events:none;transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.ring{position:absolute;left:50%;top:50%;width:min(23vmin,200px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 40px rgba(74,138,240,.35),inset 0 0 40px rgba(74,138,240,.18);pointer-events:none;will-change:opacity}
+.layer{position:absolute;pointer-events:none;will-change:opacity,transform}
 .hero-title{left:50%;top:50%;transform:translate(-50%,-52%);text-align:center;width:min(980px,100%);padding:0 20px;display:flex;flex-direction:column;align-items:center;gap:22px}
-.hero-title h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7vw,100px);line-height:.95;letter-spacing:-.035em;text-shadow:0 10px 60px rgba(0,0,0,.8);max-width:13ch}
+.hero-title h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,7vw,100px);line-height:.95;letter-spacing:-.035em;text-shadow:0 4px 24px rgba(0,0,0,.75);max-width:13ch}
 .hero-title h1 i{font-style:italic;color:#8db9ff}
 .hero-title .eyebrow{color:#c9d3e1}
 .hero-title p{max-width:600px;font-size:clamp(15px,1.6vw,19px);color:#e5ebf3;text-shadow:0 2px 20px #000}
 .hero-title p b{font-weight:500;color:#fff}
 .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .hero-ctas a,.hero-title .badge{pointer-events:auto}
-.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:500;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 11px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:500;background:rgba(11,20,34,.8)}
 .badge .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--mint)}
 .badge .dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
@@ -102,7 +102,7 @@ header nav a{opacity:.8;transition:opacity .2s}header nav a:hover{opacity:1}
 .hint:before{left:0;top:0;border-right:0;border-bottom:0}.hint:after{right:0;bottom:0;border-left:0;border-top:0}
 #L1,#L2,#L3{opacity:0}
 .progress{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:2px;height:120px;background:var(--line)}
-.progress i{display:block;width:100%;background:var(--accent);height:0}
+.progress i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
 @media(max-width:620px){.hero-title{gap:16px}.cap{max-width:none;left:16px;right:16px;font-size:14px}.cap-1{bottom:40px}.cap-2{top:18%}.cap b{font-size:24px}.hint{font-size:9px;letter-spacing:.12em;bottom:30px}.progress{right:8px}.hero-ctas{width:100%}.hero-ctas a{flex:1;padding:0 14px}}
 
 /* ---------- sections ---------- */
@@ -644,10 +644,10 @@ let VW=0,VH=0;
 // phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?Math.min(DPR,1.25):DPR, LD=PHONE?Math.min(DPR,1.5):DPR;
 function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards();sizeGlobe()}
-const NR=34,GAP=.42,LEN=NR*GAP,PER=13,STRIPS=innerWidth<620?4:8;
+const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:8;
 const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
-let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0;const t0=performance.now();
+let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
 // each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
 // edge to the far (inner) edge, so it bends with the tunnel. Scrolling spins the rings (back the other way when
 // you scroll up) and makes the panels lean while you move.
@@ -658,7 +658,7 @@ function drawTunnel(t,dim){
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
   for(const [d,rg] of list){
-    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<6)continue;
+    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?14:6))continue;
     const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
     tg.globalAlpha=a;
     for(let j=0;j<PER;j++){
@@ -681,8 +681,8 @@ function drawTunnel(t,dim){
     }
   }
   tg.globalAlpha=1;tg.setTransform(TD,0,0,TD,0,0);
-  const v=tg.createRadialGradient(cx,cy,0,cx,cy,R*.7);v.addColorStop(0,'rgba(7,11,18,.9)');v.addColorStop(1,'rgba(7,11,18,0)');
-  tg.fillStyle=v;tg.fillRect(0,0,VW,VH);
+  if(!VIG||VIG.k!==VW+'x'+VH){VIG=tg.createRadialGradient(cx,cy,0,cx,cy,R*.7);VIG.addColorStop(0,'rgba(7,11,18,.9)');VIG.addColorStop(1,'rgba(7,11,18,0)');VIG.k=VW+'x'+VH}
+  tg.fillStyle=VIG;tg.fillRect(0,0,VW,VH);
 }
 
 /* ---------------- particle logo ---------------- */
@@ -695,13 +695,13 @@ const SPR=COLS.map(c=>{const n=48,cv=document.createElement('canvas');cv.width=c
   gr.addColorStop(0,m(1,.6));gr.addColorStop(.3,m(1,.08));gr.addColorStop(.75,m(.5,0));gr.addColorStop(.94,m(.22,0));gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n/2,0,7);g.fill();return cv});
 const P=[];
-const SMALL=innerWidth<620, STEP=SMALL?2.6:2.0, LAYERS=SMALL?[-.1,0,.1]:[-.12,-.04,.04,.12];
+const SMALL=innerWidth<620, STEP=SMALL?3.1:2.0, LAYERS=SMALL?[-.09,.09]:[-.12,-.04,.04,.12];
 for(const [x,y,s,k] of RECTS){for(let a=STEP/2;a<s;a+=STEP)for(let b=STEP/2;b<s;b+=STEP)for(const lz of LAYERS){
   const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=lz+(Math.random()-.5)*.02;
   const u=Math.random()*6.28,w=Math.acos(2*Math.random()-1),rr=1.2+Math.random()*2.4;
   P.push({tx,ty,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,k,j:.9+Math.random()*.25})
 }}
-const NP=P.length, PX=new Float32Array(NP), PY=new Float32Array(NP), PZ=new Float32Array(NP), ORD=Array.from({length:NP},(_,i)=>i);
+let sortTick=0;const NP=P.length, PX=new Float32Array(NP), PY=new Float32Array(NP), PZ=new Float32Array(NP), ORD=Array.from({length:NP},(_,i)=>i);
 let rotY=0,userRot=0,dragging=false,lastX=0,mx=-9999,my=-9999;
 lcv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;mx=e.clientX;my=e.clientY;lcv.setPointerCapture(e.pointerId)});
 lcv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(dragging){userRot+=(e.clientX-lastX)*.01;lastX=e.clientX}});
@@ -724,7 +724,7 @@ function drawLogo(form,alpha,zoom=1){
     p.vx+=-p.ox*.05;p.vy+=-p.oy*.05;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
     PX[i]=px+p.ox;PY[i]=py+p.oy;PZ[i]=Z;
   }
-  ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
+  if(!SMALL||(sortTick++%3)===0)ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
   for(const i of ORD){const p=P[i],Z=PZ[i],k=2.6/Z;
     const sz=lerp(1.6,ball,form)*k*p.j;
     lg.globalAlpha=alpha*clamp(1.9-Z*.42,.28,1);
@@ -751,11 +751,10 @@ function frame(now){
     drawLogo(form,la,1+ss(.93,1,prog)*.25);
     lcv.style.pointerEvents=prog>.8?'auto':'none';
     const o=[1-ss(.04,.14,prog), ss(.18,.26,prog)*(1-ss(.38,.46,prog)), ss(.42,.5,prog)*(1-ss(.62,.7,prog)), ss(.88,.95,prog)];
-    L.forEach((el,i)=>{el.style.opacity=o[i];el.style.visibility=o[i]<.02?'hidden':'visible'});
-    if(!reduce)L[0].style.transform=`translate(-50%,-52%) scale(${1+prog*2.2})`;
-    ring.style.width=`min(${23+ss(.7,.95,prog)*40}vmin,${200+ss(.7,.95,prog)*460}px)`;
-    ring.style.opacity=reduce?0:(1-ss(.1,.2,prog)*.7)*(1-ss(.58,.76,prog))*(prog<.02?0:1);
-    pb.style.height=prog*100+'%';
+    L.forEach((el,i)=>{const v=o[i].toFixed(3);if(el._o!==v){el._o=v;el.style.opacity=v;el.style.visibility=o[i]<.02?'hidden':'visible'}});
+    if(!reduce&&o[0]>.01){const tr=`translate(-50%,-52%) scale(${(1+prog*2.2).toFixed(3)})`;if(L[0]._t!==tr){L[0]._t=tr;L[0].style.transform=tr}}
+    const ro=(reduce?0:(1-ss(.1,.2,prog)*.7)*(1-ss(.58,.76,prog))*(prog<.02?0:1)).toFixed(3);if(ring._o!==ro){ring._o=ro;ring.style.opacity=ro}
+    const pt=`scaleY(${prog.toFixed(4)})`;if(pb._t!==pt){pb._t=pt;pb.style.transform=pt}
   }
   drawCards(now/1000);
   drawGlobe(now/1000);
