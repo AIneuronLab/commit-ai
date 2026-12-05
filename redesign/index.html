@@ -629,9 +629,14 @@ const tileDone=()=>{if(--tilesLeft<=0)tunnelReady=true};setTimeout(()=>tunnelRea
 const TILES=IMGS.map(src=>{
   const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');
   g.fillStyle='#0B1F3F';g.fillRect(0,0,TW,TH);
+  c.flat=document.createElement('canvas');c.flat.width=360;c.flat.height=TH;{const fg=c.flat.getContext('2d');fg.fillStyle='#0B1F3F';fg.beginPath();fg.roundRect(0,0,360,TH,12);fg.fill()}
   const im=new Image();im.onload=()=>{
     const iw=im.width||180,ih=im.height||180,r=Math.max(TW/iw,TH/ih),w=iw*r,h=ih*r;
-    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);tileDone();
+    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);
+    // the framed card used by the flat tunnel (the original look): rounded corners and a thin blue border
+    const fg=c.flat.getContext('2d'),FW=360,r2=Math.max(FW/iw,TH/ih),w2=iw*r2,h2=ih*r2,frame=()=>{fg.strokeStyle='rgba(141,185,255,.35)';fg.lineWidth=2;fg.beginPath();fg.roundRect(1,1,FW-2,TH-2,12);fg.stroke()};
+    fg.save();fg.beginPath();fg.roundRect(0,0,FW,TH,12);fg.clip();fg.drawImage(im,(FW-w2)/2,ih>iw?-(h2-TH)*.12:-(h2-TH)/2,w2,h2);fg.fillStyle='rgba(11,31,63,.12)';fg.fillRect(0,0,FW,TH);fg.restore();frame();
+    tileDone();
   };im.onerror=tileDone;im.src=src;return c;
 });
 
@@ -643,8 +648,10 @@ let VW=0,VH=0;
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?1:DPR, LD=PHONE?Math.min(devicePixelRatio||1,1.75):Math.min(devicePixelRatio||1,2);
 function resize(){const nw=innerWidth,nh=$('.stage').clientHeight||innerHeight;if(nw===VW&&nh===VH&&tcv.width)return; // phone toolbars firing resize while scrolling: nothing to redo
   VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
-const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?7:9,STRIPS=innerWidth<620?3:6;
-const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:i*.35,spd:.03,dir:1, /* the whole tunnel turns as one piece: no picture ever moves against another */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
+// 'flat': framed cards laid around each ring, as first built. 'curved': panels bent along the wall.
+const TUNNEL_STYLE='flat';
+const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=TUNNEL_STYLE==='flat'?13:(innerWidth<620?7:9),STRIPS=innerWidth<620?3:6;
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:TUNNEL_STYLE==='flat'?Math.random()*6.28:i*.35,spd:.03,dir:1, /* the whole tunnel turns as one piece: no picture ever moves against another */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
 let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
 // each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
@@ -656,6 +663,21 @@ function drawTunnel(t,dim){
   const list=[];
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
+  if(TUNNEL_STYLE==='flat'){
+    for(const [d,rg] of list){
+      const r=R*F/d, a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r<(PHONE?10:4))continue;
+      const tw=r*2*Math.PI/PER*.9, th=tw*.63, rot=rg.rot+rg.spd*t+spin*rg.dir;
+      tg.globalAlpha=a;
+      for(let j=0;j<PER;j++){
+        const th0=j/PER*Math.PI*2+rot, x=cx+Math.cos(th0)*r, y=cy+Math.sin(th0)*r;
+        if(x<-tw||x>VW+tw||y<-tw||y>VH+tw)continue;
+        const q=th0+Math.PI/2, c=Math.cos(q), sn=Math.sin(q);
+        tg.setTransform(TD*c,TD*sn,-TD*sn,TD*c,TD*x,TD*y);
+        tg.drawImage(TILES[rg.tiles[j].k].flat,-tw/2,-th,tw,th);
+      }
+    }
+    list.length=0;
+  }
   for(const [d,rg] of list){
     const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?42:6))continue;
     const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
