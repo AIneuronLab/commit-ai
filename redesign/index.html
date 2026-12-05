@@ -246,12 +246,7 @@ section.block{padding:110px 0}
 .pcard .btn{margin:0 10px 10px}
 .bio p{font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:var(--soft);margin-bottom:22px}
 .bio p:first-child{color:var(--fg)}
-.career{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:80px;align-items:start}
-.globe-box{position:sticky;top:96px}
-.globe{position:relative;width:100%;aspect-ratio:1;max-width:440px;margin:0 auto}
-.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.globe .place{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);white-space:nowrap;padding:7px 14px;border:1px solid rgba(141,185,255,.3);border-radius:99px;background:rgba(7,11,18,.7)}
-.globe-hint{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+.career{max-width:760px;margin-top:80px}
 .tl{list-style:none;display:flex;flex-direction:column;position:relative}
 .tl h3{margin-bottom:18px}
 .tl li{position:relative;padding:22px 0 22px 30px;border-top:1px solid var(--line);cursor:pointer;transition:opacity .4s}
@@ -263,8 +258,8 @@ section.block{padding:110px 0}
 .tl span.org{font-size:14.5px;color:var(--soft)}
 .tl li:not(.on){opacity:.55}
 .tl li.on b{color:#fff}.tl li.on .yr{color:var(--accent)}
-@media(max-width:900px){.about,.career{grid-template-columns:1fr;gap:32px}.career{margin-top:72px}.pcard{max-width:420px}
-  .globe-box{top:60px;z-index:3;background:linear-gradient(180deg,var(--bg) 82%,rgba(7,11,18,0));padding:8px 0 18px}.globe{max-width:240px}.globe-hint{display:none}.tl li{padding:22px 0 22px 26px}.tl li:before{top:30px}}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:32px}.career{margin-top:72px}.pcard{max-width:420px}
+  .tl li{padding:22px 0 22px 26px}.tl li:before{top:30px}}
 
 /* stack band */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
@@ -497,14 +492,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
       <div class="bio reveal" id="bio"></div>
     </div>
     <div class="career">
-      <div class="globe-box">
-        <div class="globe" id="globe"><canvas id="globeCv" aria-hidden="true"></canvas><span class="place" id="place"></span></div>
-        <p class="globe-hint" id="globeHint"></p>
-      </div>
-      <div>
-        <span class="eyebrow" data-t="journey.timelineTitle"></span>
-        <ol class="tl" id="tl" style="margin-top:18px"></ol>
-      </div>
+      <span class="eyebrow" data-t="journey.timelineTitle"></span>
+      <ol class="tl" id="tl" style="margin-top:18px"></ol>
     </div>
   </div>
 </section>
@@ -646,7 +635,7 @@ const lcv=$('#logoCv'),lg=lcv.getContext('2d');
 let VW=0,VH=0;
 // phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?Math.min(DPR,1.25):DPR, LD=Math.min(devicePixelRatio||1,2);
-function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards();sizeGlobe()}
+function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
 const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:6;
 const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
@@ -765,7 +754,6 @@ function frame(now){
     const pt=`scaleY(${prog.toFixed(4)})`;if(pb._t!==pt){pb._t=pt;pb.style.transform=pt}
   }
   drawCards(now/1000);
-  drawGlobe(now/1000);
   requestAnimationFrame(frame);
 }
 function heroTitle(){
@@ -920,48 +908,9 @@ $('#liBtn').href=S.linkedin.url;
 $('#tl').innerHTML=COPY.fr.journey.timeline.map((_,i)=>`<li tabindex="0" data-i="${i}"><span class="yr" data-t="journey.timeline.${i}.0"></span><b data-t="journey.timeline.${i}.1"></b><span class="org" data-t="journey.timeline.${i}.2"></span></li>`).join('');
 const tlItems=$$('#tl li');
 let activeRole=0;
-function setRole(i){activeRole=i;tlItems.forEach((li,k)=>li.classList.toggle('on',k===i));const p=S.places[i];$('#place').textContent=`${p.city} · ${p.country[lang]}`}
+function setRole(i){activeRole=i;tlItems.forEach((li,k)=>li.classList.toggle('on',k===i));}
 tlItems.forEach(li=>{const i=+li.dataset.i;li.addEventListener('mouseenter',()=>setRole(i));li.addEventListener('focus',()=>setRole(i));li.addEventListener('click',()=>setRole(i))});
 const tlObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setRole(+e.target.dataset.i)}),{rootMargin:innerWidth<900?'-55% 0px -35% 0px':'-45% 0px -45% 0px'});tlItems.forEach(li=>tlObs.observe(li));
-langHooks.push(()=>{setRole(activeRole);$('#globeHint').textContent=touch?T().journey.globeHintTouch:T().journey.globeHint});
-
-/* ---------------- globe en points ---------------- */
-const gcv=$('#globeCv'),gg=gcv.getContext('2d'),G={pts:[],w:0,vis:false,lon:S.places[0].lon,lat:S.places[0].lat,drag:0,dx:0,lx:0};
-function sizeGlobe(){const r=gcv.getBoundingClientRect();G.w=r.width;gcv.width=r.width*DPR;gcv.height=r.width*DPR;gg.setTransform(DPR,0,0,DPR,0,0)}
-(function buildGlobe(){
-  const N=innerWidth<620?5200:9000, gold=Math.PI*(3-Math.sqrt(5));
-  const fib=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,lat=Math.asin(y),lon=((i*gold)%(2*Math.PI))-Math.PI;fib.push([lat,lon])}
-  const im=new Image();
-  im.onload=()=>{const W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,W,H).data;
-    G.pts=fib.filter(([la,lo])=>{const x=Math.min(W-1,((lo+Math.PI)/(2*Math.PI)*W)|0),y=Math.min(H-1,((Math.PI/2-la)/Math.PI*H)|0),k=(y*W+x)*4,r=d[k],gr=d[k+1],b=d[k+2];return !(b>r+12&&b>=gr)}).map(([la,lo])=>({la,lo,s:.7+Math.random()*.6}));};
-  im.onerror=()=>{G.pts=fib.filter((_,i)=>i%3===0).map(([la,lo])=>({la,lo,s:.6}))};
-  im.src='assets/earth.jpg';
-})();
-new IntersectionObserver(es=>G.vis=es[0].isIntersecting).observe(gcv);
-gcv.addEventListener('pointerdown',e=>{G.drag=1;G.lx=e.clientX;gcv.setPointerCapture(e.pointerId)});
-gcv.addEventListener('pointermove',e=>{if(G.drag){G.dx-=(e.clientX-G.lx)*.4;G.lx=e.clientX}});
-const gup=()=>G.drag=0;gcv.addEventListener('pointerup',gup);gcv.addEventListener('pointercancel',gup);
-const RAD=Math.PI/180;
-function drawGlobe(t){
-  if(!G.vis||!G.w)return;
-  const p=S.places[activeRole], k=reduce?1:.06;
-  if(!G.drag)G.dx*=reduce?0:.95;
-  let dl=((p.lon-G.lon+540)%360)-180; G.lon+=dl*k; G.lat+=(clamp(p.lat,-30,30)*.8-G.lat)*k;
-  const lon0=(G.lon+G.dx)*RAD, lat0=G.lat*RAD, c0=Math.cos(lat0), s0=Math.sin(lat0);
-  const W=G.w, R=W*.42, cx=W/2, cy=W/2;
-  gg.clearRect(0,0,W,W);
-  const halo=gg.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.18);halo.addColorStop(0,'rgba(74,138,240,.22)');halo.addColorStop(1,'rgba(74,138,240,0)');gg.fillStyle=halo;gg.fillRect(0,0,W,W);
-  const body=gg.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);body.addColorStop(0,'#10284f');body.addColorStop(1,'#070e1c');gg.fillStyle=body;gg.beginPath();gg.arc(cx,cy,R,0,7);gg.fill();
-  gg.strokeStyle='rgba(141,185,255,.25)';gg.lineWidth=1;gg.stroke();
-  const proj=(la,lo)=>{const l=lo-lon0,cl=Math.cos(la);return[cl*Math.sin(l),c0*Math.sin(la)-s0*cl*Math.cos(l),s0*Math.sin(la)+c0*cl*Math.cos(l)]};
-  const ds=Math.max(1.1,W/330);
-  for(const q of G.pts){const [x,y,z]=proj(q.la,q.lo);if(z<=0)continue;const a=.25+z*.75;gg.fillStyle=`rgba(${z>.6?'201,214,236':'141,185,255'},${a})`;const s=ds*q.s*(.6+z*.5);gg.fillRect(cx+x*R-s/2,cy-y*R-s/2,s,s)}
-  const seen=new Set();
-  S.places.forEach((pl,i)=>{if(seen.has(pl.city))return;seen.add(pl.city);const [x,y,z]=proj(pl.lat*RAD,pl.lon*RAD);if(z<=0)return;const on=pl.city===p.city,X=cx+x*R,Y=cy-y*R;
-    if(on){const ph=reduce?.5:(t*.8)%1;gg.strokeStyle=`rgba(52,211,153,${1-ph})`;gg.lineWidth=1.5;gg.beginPath();gg.arc(X,Y,6+ph*22,0,7);gg.stroke();
-      gg.font=`500 ${Math.max(11,W/40)}px "JetBrains Mono",monospace`;gg.fillStyle='#e9f6ff';gg.textAlign=x>.4?'right':'left';gg.fillText(pl.city.toUpperCase(),X+(x>.4?-14:14),Y-10)}
-    gg.fillStyle=on?'#34d399':'rgba(141,185,255,.9)';gg.beginPath();gg.arc(X,Y,on?5:3.2,0,7);gg.fill()});
-}
 
 /* ---------------- stack ---------------- */
 let group='all';

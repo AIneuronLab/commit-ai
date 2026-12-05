@@ -5,8 +5,8 @@ every section and feature of the live home page (`main`, `src/`):
 
 hero over a scroll-to-dive tunnel of pictures and a particle "C" logo · stats · why work with me (draggable
 carousel) · services (cards whose dots form icons) · work (sticky 3D showcase) · method (sticky steps) ·
-pricing (draggable carousel) · about (portrait, GitHub count, timeline, dot globe) · stack (drifting band
-with filters) · FAQ · contact form · floating WhatsApp button · FR / EN toggle.
+pricing (draggable carousel) · about (portrait, GitHub count, timeline) · stack (drifting band
+with filters) · FAQ · contact form · FR / EN toggle.
 
 - Plain HTML/CSS/JS, no build step and no dependency on the React app. Not part of the Vite build.
 - `index.html`: layout, styles and behaviour. `assets/content.js`: all the text in French and English,
@@ -15,8 +15,7 @@ with filters) · FAQ · contact form · floating WhatsApp button · FR / EN togg
   Empty, the form opens the visitor's mail app instead.
 - Fonts are self-hosted in `assets/fonts/` (`assets/fonts.css`), no request to Google.
 - Tunnel pictures in `assets/tunnel/` are free-license photos from Unsplash. Screenshots, portrait, stack
-  icons, browser icons and the globe's map (`assets/earth.jpg`, reduced from `public/earth/day.jpg`) come
-  from this repo's `public/`.
+  icons and browser icons come from this repo's `public/`.
 
 Preview locally:
 

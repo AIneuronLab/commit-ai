@@ -31,14 +31,6 @@ window.SITE = {
     api: { fr: '/services/backend-api', en: '/services/backend-api' },
   },
   serviceOrder: ['web', 'automation', 'mobile', 'api'],
-  // src/data/career.ts, same order as journey.timeline
-  places: [
-    { city: 'Dakar', country: { fr: 'Sénégal', en: 'Senegal' }, lat: 14.69, lon: -17.45 },
-    { city: 'Dakar', country: { fr: 'Sénégal', en: 'Senegal' }, lat: 14.69, lon: -17.45 },
-    { city: 'Dakar', country: { fr: 'Sénégal', en: 'Senegal' }, lat: 14.69, lon: -17.45 },
-    { city: 'Libreville', country: { fr: 'Gabon', en: 'Gabon' }, lat: 0.39, lon: 9.45 },
-    { city: 'Kigali', country: { fr: 'Rwanda', en: 'Rwanda' }, lat: -1.95, lon: 30.06 },
-  ],
   // src/data/stack.ts
   stack: [
     { name: 'Python', group: 'ai', icon: 'python-original', level: 5, use: { fr: 'Modèles, pipelines de données et API.', en: 'Models, data pipelines and APIs.' } },
@@ -157,8 +149,6 @@ window.COPY = {
         'Vous parlez directement à la personne qui construit, sans intermédiaire.',
       ],
       timelineTitle: 'Parcours',
-      globeHint: 'Survolez un poste : le globe vous emmène là où il s’est passé.',
-      globeHintTouch: 'Faites défiler ou touchez un poste : le globe vous emmène là où il s’est passé.',
       timeline: [
         ['2026 — auj.', 'Développeur Backend & IA', 'Ashia Group · Dakar'],
         ['2026', 'Développeur Backend & IA', 'SOTILMA · Dakar'],
@@ -299,8 +289,6 @@ window.COPY = {
         'You talk directly to the person who builds, with no intermediary.',
       ],
       timelineTitle: 'Experience',
-      globeHint: 'Hover over a role and the globe takes you to where it happened.',
-      globeHintTouch: 'Scroll or tap a role and the globe takes you to where it happened.',
       timeline: [
         ['2026 — now', 'Backend & AI Developer', 'Ashia Group · Dakar'],
         ['2026', 'Backend & AI Developer', 'SOTILMA · Dakar'],
