@@ -673,36 +673,49 @@ function drawTunnel(t,dim){
 /* ---------------- particle logo ---------------- */
 const RECTS=[[121.6,16.8,15.1,0],[92.3,15.0,23.3,0],[50.7,36.7,14.0,0],[117.5,35.3,19.2,0],[69.4,39.1,22.9,0],[97.5,44.3,14.2,0],[47.6,63.1,21.1,0],[45.0,88.6,22.8,0],[47.6,115.8,21.1,0],[97.5,141.6,14.2,0],[69.4,138.0,22.9,0],[117.5,145.5,19.2,0],[50.7,149.2,14.0,0],[92.3,161.7,23.3,0],[121.6,168.1,15.1,0],[143.9,22.9,9.4,1],[72.8,21.6,12.9,1],[142.2,36.1,13.8,1],[161.0,37.9,12.0,1],[141.1,53.9,9.3,1],[31.2,75.6,12.2,1],[27.0,93.1,13.8,1],[31.2,112.2,12.2,1],[141.1,136.8,9.3,1],[161.0,150.1,12.0,1],[142.2,150.1,13.8,1],[72.8,165.5,12.9,1],[143.9,167.8,9.4,1],[64.0,28.9,5.3,2],[40.6,50.7,6.9,2],[158.0,53.8,6.7,2],[55.3,53.8,6.9,2],[35.1,62.2,8.8,2],[73.2,67.0,9.1,2],[70.7,84.2,4.6,2],[70.7,111.2,4.6,2],[73.2,123.9,9.1,2],[35.1,129.1,8.8,2],[55.3,139.3,6.9,2],[158.0,139.5,6.7,2],[40.6,142.3,6.9,2],[64.0,165.8,5.3,2],[100.0,86.3,27.4,3]];
 const COLS=[[61,121,221],[99,154,242],[157,195,255],[245,249,255]];
+// each particle is a small lit ball, like the template's logo: one pre-rendered sphere sprite per colour
+const SPR=COLS.map(c=>{const n=48,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
+  const m=(f,w)=>`rgb(${Math.min(255,c[0]*f+255*w)|0},${Math.min(255,c[1]*f+255*w)|0},${Math.min(255,c[2]*f+255*w)|0})`;
+  const gr=g.createRadialGradient(n*.36,n*.32,n*.03,n*.5,n*.5,n*.5);
+  gr.addColorStop(0,m(1,.6));gr.addColorStop(.3,m(1,.08));gr.addColorStop(.75,m(.5,0));gr.addColorStop(.94,m(.22,0));gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n/2,0,7);g.fill();return cv});
 const P=[];
-const STEP=innerWidth<620?1.9:1.4;
-for(const [x,y,s,k] of RECTS){for(let a=STEP/2;a<s;a+=STEP)for(let b=STEP/2;b<s;b+=STEP){
-  const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=(Math.random()-.5)*.12;
+const SMALL=innerWidth<620, STEP=SMALL?2.6:2.0, LAYERS=SMALL?[-.1,0,.1]:[-.12,-.04,.04,.12];
+for(const [x,y,s,k] of RECTS){for(let a=STEP/2;a<s;a+=STEP)for(let b=STEP/2;b<s;b+=STEP)for(const lz of LAYERS){
+  const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=lz+(Math.random()-.5)*.02;
   const u=Math.random()*6.28,w=Math.acos(2*Math.random()-1),rr=1.2+Math.random()*2.4;
-  P.push({tx,ty,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,c:COLS[k],sz0:(.7+Math.random()*.8)*(STEP/1.4)})
+  P.push({tx,ty,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,k,j:.9+Math.random()*.25})
 }}
+const NP=P.length, PX=new Float32Array(NP), PY=new Float32Array(NP), PZ=new Float32Array(NP), ORD=Array.from({length:NP},(_,i)=>i);
 let rotY=0,userRot=0,dragging=false,lastX=0,mx=-9999,my=-9999;
 lcv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;mx=e.clientX;my=e.clientY;lcv.setPointerCapture(e.pointerId)});
 lcv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(dragging){userRot+=(e.clientX-lastX)*.01;lastX=e.clientX}});
 const lup=()=>{dragging=false;if(touch){mx=my=-9999}};
 lcv.addEventListener('pointerup',lup);lcv.addEventListener('pointercancel',lup);
 lcv.addEventListener('pointerleave',()=>{mx=my=-9999});
-function drawLogo(form,alpha){
+function drawLogo(form,alpha,zoom=1){
   lg.clearRect(0,0,VW,VH); if(alpha<.01)return;
-  if(!dragging)userRot*=.97; rotY=(reduce?0:Math.sin(performance.now()/1000*.6)*.45)+userRot;
-  const cx=VW/2,cy=VH/2,Sz=Math.min(VW,VH)*.3,cs=Math.cos(rotY),sn=Math.sin(rotY);
-  const sw=Math.sin(rotY*.5)*.05;
-  for(const p of P){
+  const now=performance.now()/1000;
+  if(!dragging)userRot*=.97; rotY=(reduce?0:Math.sin(now*.6)*.55)+userRot;
+  const rotX=reduce?.12:.18+Math.sin(now*.45)*.1;
+  const cx=VW/2,cy=VH/2,Sz=Math.min(VW,VH)*.3*zoom,cs=Math.cos(rotY),sn=Math.sin(rotY),cX=Math.cos(rotX),sX=Math.sin(rotX);
+  const ball=STEP/88*Sz*1.45;
+  for(let i=0;i<NP;i++){const p=P[i];
     const x=lerp(p.sx,p.tx,form),y=lerp(p.sy,p.ty,form),z=lerp(p.sz,p.tz,form);
-    const X=x*cs+z*sn, Z=-x*sn+z*cs+2.6, k=2.6/Z;
-    let px=cx+X*Sz*k, py=cy+(y+sw*X)*Sz*k;
+    const X=x*cs+z*sn, Z1=-x*sn+z*cs, Yr=y*cX-Z1*sX, Z=y*sX+Z1*cX+2.6, k=2.6/Z;
+    let px=cx+X*Sz*k, py=cy+Yr*Sz*k;
     const dx=px+p.ox-mx, dy=py+p.oy-my, d2=dx*dx+dy*dy;
     if(d2<9000){const f=(9000-d2)/9000*2.4, d=Math.sqrt(d2)||1; p.vx+=dx/d*f; p.vy+=dy/d*f}
     p.vx+=-p.ox*.05;p.vy+=-p.oy*.05;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
-    px+=p.ox;py+=p.oy;
-    const sh=clamp(1.25-Z*.28,.35,1.15), c=p.c, sz=p.sz0*k*(1+form*.8);
-    lg.fillStyle=`rgba(${c[0]*sh|0},${c[1]*sh|0},${Math.min(255,c[2]*sh)|0},${alpha})`;
-    lg.fillRect(px-sz/2,py-sz/2,sz,sz);
+    PX[i]=px+p.ox;PY[i]=py+p.oy;PZ[i]=Z;
   }
+  ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
+  for(const i of ORD){const p=P[i],Z=PZ[i],k=2.6/Z;
+    const sz=lerp(1.6,ball,form)*k*p.j;
+    lg.globalAlpha=alpha*clamp(1.9-Z*.42,.28,1);
+    lg.drawImage(SPR[p.k],PX[i]-sz/2,PY[i]-sz/2,sz,sz);
+  }
+  lg.globalAlpha=1;
 }
 
 /* ---------------- hero loop ---------------- */
@@ -718,13 +731,13 @@ function frame(now){
     drawTunnel(t,1-ss(.62,.88,prog)*.9);
     const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42); if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
     const form=ss(.7,.93,prog), la=ss(.55,.7,prog);
-    drawLogo(form,la);
+    drawLogo(form,la,1+ss(.93,1,prog)*.25);
     lcv.style.pointerEvents=prog>.8?'auto':'none';
     const o=[1-ss(.04,.14,prog), ss(.18,.26,prog)*(1-ss(.38,.46,prog)), ss(.42,.5,prog)*(1-ss(.62,.7,prog)), ss(.88,.95,prog)];
     L.forEach((el,i)=>{el.style.opacity=o[i];el.style.visibility=o[i]<.02?'hidden':'visible'});
     if(!reduce)L[0].style.transform=`translate(-50%,-52%) scale(${1+prog*2.2})`;
     ring.style.width=`min(${23+ss(.7,.95,prog)*40}vmin,${200+ss(.7,.95,prog)*460}px)`;
-    ring.style.opacity=reduce?0:(1-ss(.1,.2,prog)*.7+ss(.75,.92,prog)*.7)*(prog<.02?.0:1);
+    ring.style.opacity=reduce?0:(1-ss(.1,.2,prog)*.7)*(1-ss(.58,.76,prog))*(prog<.02?0:1);
     pb.style.height=prog*100+'%';
   }
   drawCards(now/1000);
