@@ -954,7 +954,6 @@ function renderPacks(){
   const pr=T().pricing;
   $('#packs').innerHTML=pr.packs.map((p,i)=>`<article class="pack${p.hot?' hot':''}"><div class="top"><span>0${i+1}</span>${p.hot?`<em>${esc(pr.hot)}</em>`:`<span>${esc(p.dur)}</span>`}</div><h3>${esc(p.t)}</h3><div class="for">${esc(p.for)}</div><div class="price">${p.price?`<span class="from">${esc(pr.from)}</span>${p.price}<small>${esc(pr.ht)} · ${esc(p.eur)}</small>`:`${esc(pr.quote)}<small>${esc(pr.afterCall)}</small>`}</div><ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></article>`).join('')
     +`<article class="pack next"><span class="eyebrow">${esc(pr.next.kicker)}</span><h3>${esc(pr.next.t)}</h3><p style="color:var(--soft)">${esc(pr.next.d)}</p><a class="btn btn-light" href="#contact">${esc(T().nav.cta)}</a></article>`;
-  $$('#packs a').forEach(a=>a.addEventListener('pointerdown',e=>e.stopPropagation()));
 }
 langHooks.push(renderPacks);
 
@@ -963,7 +962,8 @@ const badge=$('#dragBadge');
 const carousels=$$('[data-carousel]').map(car=>{
   const track=car.querySelector('.track');const o={x:0,tx:0};let down=false,sx=0,sy=0,ox=0,moved=false;
   const maxX=()=>Math.min(0,car.clientWidth-track.scrollWidth);
-  car.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=false;sx=e.clientX;sy=e.clientY;ox=o.tx});
+  // every press resets the drag state, so a tap on a link or button inside a card is always a click
+  car.addEventListener('pointerdown',e=>{moved=false;if(e.button)return;down=true;sx=e.clientX;sy=e.clientY;ox=o.tx});
   car.addEventListener('pointermove',e=>{badge.style.left=e.clientX+'px';badge.style.top=e.clientY+'px';if(!down)return;const dx=e.clientX-sx;
     if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-sy)){moved=true;car.classList.add('drag');try{car.setPointerCapture(e.pointerId)}catch(_){}}
     if(moved)o.tx=clamp(ox+dx*1.2,maxX()-80,80)});
