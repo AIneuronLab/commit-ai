@@ -134,7 +134,7 @@ window.COPY = {
       kicker: 'Tarifs 2026',
       title: 'Des packs clairs, tout compris',
       lead: 'Maquette, développement, tests, mise en ligne, 1<sup>er</sup> mois d’hébergement et nom de domaine la 1<sup>re</sup> année. Prix ferme après un appel gratuit.',
-      from: 'À partir de', ht: 'FCFA HT', quote: 'Sur devis', afterCall: 'après un appel gratuit', hot: 'Le plus demandé',
+      from: 'À partir de', ht: 'FCFA HT', quote: 'Sur devis', afterCall: 'Parlons-en', hot: 'Le plus demandé',
       packs: [
         { dur: '2–3 semaines', t: 'Site vitrine', for: 'Indépendants, PME, ONG qui veulent être trouvés en ligne', price: '250 000', eur: '≈ 380 €', li: ['Jusqu’à 5 pages à vos couleurs', 'Mobile et ordinateur', 'Formulaire + bouton WhatsApp', '1 mois de support offert'] },
         { dur: '', hot: true, t: 'Site + back-office', for: 'Catalogue, réservations ou gestion de clients', price: '600 000', eur: '≈ 915 €', li: ['Jusqu’à 10 pages + espace admin', 'Base de données et API sécurisée', 'Paiement Wave / Orange Money', '2 mois de support offerts'] },
@@ -276,7 +276,7 @@ window.COPY = {
       kicker: 'Pricing 2026',
       title: 'Clear, all-inclusive packages',
       lead: 'Design, development, testing, go-live, the 1<sup>st</sup> month of hosting and the domain name for the 1<sup>st</sup> year. Fixed price after a free call.',
-      from: 'From', ht: 'FCFA excl. tax', quote: 'On quote', afterCall: 'after a free call', hot: 'Most requested',
+      from: 'From', ht: 'FCFA excl. tax', quote: 'On quote', afterCall: 'Let’s discuss', hot: 'Most requested',
       packs: [
         { dur: '2–3 weeks', t: 'Showcase website', for: 'Freelancers, SMEs and NGOs who want to be found online', price: '250 000', eur: '≈ €380', li: ['Up to 5 pages in your colours', 'Mobile and desktop', 'Form + WhatsApp button', '1 month of support included'] },
         { dur: '', hot: true, t: 'Website + back office', for: 'Catalogue, bookings or customer management', price: '600 000', eur: '≈ €915', li: ['Up to 10 pages + admin area', 'Database and secure API', 'Wave / Orange Money payment', '2 months of support included'] },
