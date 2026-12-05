@@ -628,13 +628,16 @@ const langHooks=[];
 /* ---------------- tile textures ---------------- */
 const IMGS=Array.from({length:51},(_,i)=>`assets/tunnel/a${String(i+1).padStart(2,'0')}.jpg`); // photos Unsplash (licence libre)
 const TW=460,TH=225,VIEW=360; // each picture is pre-cut a bit wider than its frame, and the frame drifts across it
+// the tunnel stays hidden until every picture is ready, then fades in as a whole (6 s at most)
+let tilesLeft=IMGS.length,tunnelReady=false,tunnelIn=0;
+const tileDone=()=>{if(--tilesLeft<=0)tunnelReady=true};setTimeout(()=>tunnelReady=true,6000);
 const TILES=IMGS.map(src=>{
   const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');
   g.fillStyle='#0B1F3F';g.fillRect(0,0,TW,TH);
   const im=new Image();im.onload=()=>{
     const iw=im.width||180,ih=im.height||180,r=Math.max(TW/iw,TH/ih),w=iw*r,h=ih*r;
-    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);
-  };im.src=src;return c;
+    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);tileDone();
+  };im.onerror=tileDone;im.src=src;return c;
 });
 
 /* ---------------- tunnel ---------------- */
@@ -644,7 +647,7 @@ let VW=0,VH=0;
 // phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?Math.min(DPR,1.25):DPR, LD=PHONE?Math.min(DPR,1.5):DPR;
 function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards();sizeGlobe()}
-const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:8;
+const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:6;
 const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
 let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
@@ -653,7 +656,7 @@ let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.n
 // you scroll up) and makes the panels lean while you move.
 function drawTunnel(t,dim){
   tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
-  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.86,sw=VIEW/STRIPS;
+  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.82,sw=VIEW/STRIPS;
   const list=[];
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
@@ -665,8 +668,10 @@ function drawTunnel(t,dim){
       const tile=rg.tiles[j], a0=j/PER*Math.PI*2+rot, mid=a0+aw/2;
       const mx=cx+Math.cos(mid)*r1, my=cy+Math.sin(mid)*r1; if(mx<-r1*.5||mx>VW+r1*.5||my<-r1*.5||my>VH+r1*.5)continue;
       const src=TILES[tile.k], off=(TW-VIEW)/2*(1+Math.sin(t*.25+tile.ph));
-      // far panels are too small for the curve to show: fewer strips there
-      const ns=r1<VW*.3?1:r1<VW*.6?Math.ceil(STRIPS/2):STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.06;
+      // curved panels: the same number of strips at every distance (no jump as a panel comes closer), sized for the
+      // outer edge so they overlap, and clipped to the panel's own slot so nothing spills into the neighbours
+      const ns=STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.08;
+      tg.setTransform(TD,0,0,TD,0,0);tg.save();tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.clip();
       for(let s2=0;s2<ns;s2++){
         const ang=a0+(s2+.5)/ns*aw, c=Math.cos(ang), sn=Math.sin(ang);
         // local axes: x along the curve, y pointing out from the centre (leaning with scroll speed)
@@ -674,6 +679,7 @@ function drawTunnel(t,dim){
         tg.setTransform(TD*lx,TD*ly,TD*c,TD*sn,TD*(cx+c*r0),TD*(cy+sn*r0));
         tg.drawImage(src,off+s2*ssw,0,ssw+.6,TH,-w/2,0,w,h);
       }
+      tg.restore();
       tg.setTransform(TD,0,0,TD,0,0);
       if(PHONE||r1<70)continue;
       tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
@@ -745,7 +751,8 @@ function frame(now){
     if(!reduce){spin+=dp*3.5;lean+=(clamp(dp*14,-.22,.22)-lean)*.08}
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
-    drawTunnel(t,1-ss(.62,.88,prog)*.9);
+    if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04));
+    drawTunnel(t,(1-ss(.62,.88,prog)*.9)*tunnelIn*tunnelIn);
     const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42); if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
     const form=ss(.7,.93,prog), la=ss(.55,.7,prog);
     drawLogo(form,la,1+ss(.93,1,prog)*.25);
