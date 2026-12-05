@@ -640,7 +640,7 @@ const tcv=$('#tunnel'),tg=tcv.getContext('2d');
 const lcv=$('#logoCv'),lg=lcv.getContext('2d');
 let VW=0,VH=0;
 // phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
-const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?Math.min(DPR,1.25):DPR, LD=Math.min(devicePixelRatio||1,2);
+const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?1:DPR, LD=PHONE?Math.min(devicePixelRatio||1,1.75):Math.min(devicePixelRatio||1,2);
 function resize(){const nw=innerWidth,nh=$('.stage').clientHeight||innerHeight;if(nw===VW&&nh===VH&&tcv.width)return; // phone toolbars firing resize while scrolling: nothing to redo
   VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
 const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?10:13,STRIPS=innerWidth<620?3:6;
@@ -657,7 +657,7 @@ function drawTunnel(t,dim){
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
   list.sort((a,b)=>b[0]-a[0]);
   for(const [d,rg] of list){
-    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?14:6))continue;
+    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?42:6))continue;
     const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
     tg.globalAlpha=a;
     for(let j=0;j<PER;j++){
@@ -667,7 +667,8 @@ function drawTunnel(t,dim){
       // curved panels: the same number of strips at every distance (no jump as a panel comes closer), sized for the
       // outer edge so they overlap, and clipped to the panel's own slot so nothing spills into the neighbours
       const ns=STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.08;
-      tg.setTransform(TD,0,0,TD,0,0);tg.save();tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.clip();
+      const clip=!PHONE||r1>VW*.45; // phones: far panels are small enough that their edges need no trimming
+      if(clip){tg.setTransform(TD,0,0,TD,0,0);tg.save();tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.clip()}
       for(let s2=0;s2<ns;s2++){
         const ang=a0+(s2+.5)/ns*aw, c=Math.cos(ang), sn=Math.sin(ang);
         // local axes: x along the curve, y pointing out from the centre (leaning with scroll speed)
@@ -675,7 +676,7 @@ function drawTunnel(t,dim){
         tg.setTransform(TD*lx,TD*ly,TD*c,TD*sn,TD*(cx+c*r0),TD*(cy+sn*r0));
         tg.drawImage(src,off+s2*ssw,0,ssw+.6,TH,-w/2,0,w,h);
       }
-      tg.restore();
+      if(clip)tg.restore();
       tg.setTransform(TD,0,0,TD,0,0);
       if(PHONE||r1<70)continue;
       tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
@@ -691,13 +692,13 @@ function drawTunnel(t,dim){
 const RECTS=[[121.6,16.8,15.1,0],[92.3,15.0,23.3,0],[50.7,36.7,14.0,0],[117.5,35.3,19.2,0],[69.4,39.1,22.9,0],[97.5,44.3,14.2,0],[47.6,63.1,21.1,0],[45.0,88.6,22.8,0],[47.6,115.8,21.1,0],[97.5,141.6,14.2,0],[69.4,138.0,22.9,0],[117.5,145.5,19.2,0],[50.7,149.2,14.0,0],[92.3,161.7,23.3,0],[121.6,168.1,15.1,0],[143.9,22.9,9.4,1],[72.8,21.6,12.9,1],[142.2,36.1,13.8,1],[161.0,37.9,12.0,1],[141.1,53.9,9.3,1],[31.2,75.6,12.2,1],[27.0,93.1,13.8,1],[31.2,112.2,12.2,1],[141.1,136.8,9.3,1],[161.0,150.1,12.0,1],[142.2,150.1,13.8,1],[72.8,165.5,12.9,1],[143.9,167.8,9.4,1],[64.0,28.9,5.3,2],[40.6,50.7,6.9,2],[158.0,53.8,6.7,2],[55.3,53.8,6.9,2],[35.1,62.2,8.8,2],[73.2,67.0,9.1,2],[70.7,84.2,4.6,2],[70.7,111.2,4.6,2],[73.2,123.9,9.1,2],[35.1,129.1,8.8,2],[55.3,139.3,6.9,2],[158.0,139.5,6.7,2],[40.6,142.3,6.9,2],[64.0,165.8,5.3,2],[100.0,86.3,27.4,3]];
 const COLS=[[61,121,221],[99,154,242],[157,195,255],[245,249,255]];
 // each particle is a small lit ball, like the template's logo: one pre-rendered sphere sprite per colour
-const SPR=COLS.map(c=>{const n=96,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
+const SPR=COLS.map(c=>{const n=innerWidth<620?28:56, /* about the size a ball is drawn at, so no costly shrinking per draw */cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
   const m=(f,w)=>`rgb(${Math.min(255,c[0]*f+255*w)|0},${Math.min(255,c[1]*f+255*w)|0},${Math.min(255,c[2]*f+255*w)|0})`;
   const gr=g.createRadialGradient(n*.36,n*.32,n*.03,n*.5,n*.5,n*.5);
   gr.addColorStop(0,m(1,.75));gr.addColorStop(.18,m(1,.25));gr.addColorStop(.5,m(.95,0));gr.addColorStop(.82,m(.45,0));gr.addColorStop(.95,m(.2,0));gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n/2,0,7);g.fill();return cv});
 const P=[];
-const SMALL=innerWidth<620, STEP=SMALL?2.4:1.9, LAYERS=SMALL?[-.1,0,.1]:[-.12,-.04,.04,.12];
+const SMALL=innerWidth<620, STEP=SMALL?3.3:1.9, LAYERS=SMALL?[-.09,.09]:[-.12,-.04,.04,.12];
 for(const [x,y,s,k] of RECTS){for(let a=STEP/2;a<s;a+=STEP)for(let b=STEP/2;b<s;b+=STEP)for(const lz of LAYERS){
   const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=lz+(Math.random()-.5)*.02;
   const u=Math.random()*6.28,w=Math.acos(2*Math.random()-1),rr=1.2+Math.random()*2.4;
@@ -712,7 +713,6 @@ lcv.addEventListener('pointerup',lup);lcv.addEventListener('pointercancel',lup);
 lcv.addEventListener('pointerleave',()=>{mx=my=-9999});
 function drawLogo(form,alpha,zoom=1){
   lg.clearRect(0,0,VW,VH); if(alpha<.01)return;
-  lg.imageSmoothingEnabled=true;lg.imageSmoothingQuality='high';
   const now=performance.now()/1000;
   if(!dragging)userRot*=.97; rotY=(reduce?0:Math.sin(now*.6)*.55)+userRot;
   const rotX=reduce?.12:.18+Math.sin(now*.45)*.1;
@@ -727,7 +727,7 @@ function drawLogo(form,alpha,zoom=1){
     p.vx+=-p.ox*.05;p.vy+=-p.oy*.05;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
     PX[i]=px+p.ox;PY[i]=py+p.oy;PZ[i]=Z;
   }
-  if((sortTick++%2)===0)ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
+  if((sortTick++%(SMALL?4:2))===0)ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
   for(const i of ORD){const p=P[i],Z=PZ[i],k=2.6/Z;
     const sz=lerp(1.6,ball,form)*k*p.j;
     lg.globalAlpha=alpha*clamp(1.9-Z*.42,.28,1);
@@ -749,7 +749,9 @@ function frame(now){
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
     if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04));
-    drawTunnel(t,(1-ss(.62,.88,prog)*.9)*tunnelIn*tunnelIn);
+    const tdim=(1-ss(.62,.88,prog)*.9)*tunnelIn*tunnelIn;
+    if(!PHONE||tdim>.15)drawTunnel(t,tdim);else if(!tcv._cleared){tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);tcv._cleared=1}
+    if(tdim>.15)tcv._cleared=0;
     const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42); if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
     const form=ss(.7,.93,prog), la=ss(.55,.7,prog);
     drawLogo(form,la,1+ss(.93,1,prog)*.25);
