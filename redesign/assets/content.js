@@ -144,9 +144,9 @@ window.COPY = {
       portraitAlt: 'Portrait d’Anthony Mboumba Ikapi, fondateur de Commit AI',
       github: 'contributions GitHub sur 12 mois',
       about: [
-        'Je suis Anthony Mboumba Ikapi, ingénieur IA et backend. J’ai commencé par la mécatronique à Kigali, puis la data à Libreville, avant de construire des API et des chatbots pour des entreprises sénégalaises.',
-        'Commit AI, c’est mon entreprise : je la dirige et je construis chaque projet moi-même. Je prends peu de projets à la fois, pour m’y consacrer vraiment.',
-        'Vous parlez directement à la personne qui construit, sans intermédiaire.',
+        'Je suis Anthony Mboumba Ikapi, ingénieur spécialisé en intelligence artificielle et en développement backend. Mon parcours m’a conduit de la mécatronique à Kigali à la data science à Libreville, puis à la conception d’API et de chatbots pour des entreprises au Sénégal.',
+        'J’ai fondé Commit AI pour accompagner les entreprises de la première idée à la mise en production : je pilote chaque projet et j’en assure moi-même la réalisation. Je limite volontairement le nombre de projets menés en parallèle, afin de garantir à chacun une attention complète.',
+        'Vous échangez directement avec l’ingénieur qui conçoit et développe votre solution, sans intermédiaire.',
       ],
       timelineTitle: 'Parcours',
       timeline: [
@@ -284,9 +284,9 @@ window.COPY = {
       portraitAlt: 'Portrait of Anthony Mboumba Ikapi, founder of Commit AI',
       github: 'GitHub contributions in 12 months',
       about: [
-        'I am Anthony Mboumba Ikapi, an AI and backend engineer. I started in mechatronics in Kigali, moved to data in Libreville, then built APIs and chatbots for companies in Senegal.',
-        'Commit AI is my business: I run it and build every project myself. I take on few projects at a time, so each one gets my full attention.',
-        'You talk directly to the person who builds, with no intermediary.',
+        'I am Anthony Mboumba Ikapi, an engineer specialising in artificial intelligence and backend development. My path took me from mechatronics in Kigali to data science in Libreville, then to designing APIs and chatbots for companies in Senegal.',
+        'I founded Commit AI to support businesses from the first idea to production: I lead every project and build it myself. I deliberately limit how many projects I run at once, so that each one receives my full attention.',
+        'You work directly with the engineer who designs and builds your solution, with no intermediary.',
       ],
       timelineTitle: 'Experience',
       timeline: [
