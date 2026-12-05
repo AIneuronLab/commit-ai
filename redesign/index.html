@@ -190,6 +190,24 @@ section.block{padding:110px 0}
 .device.flip{transform:rotateY(-70deg) rotateX(7deg) rotateZ(-2deg) translateX(-60px)}
 .mock{position:absolute;inset:0}
 .mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+/* crop-diagnosis agent: the farmer's photo on the left, the API call in a code-editor window on the right */
+.agent{background:radial-gradient(circle at 80% 30%,rgba(29,99,216,.25),transparent 60%),#0a101a}
+.agent .ph{right:auto;width:47%;object-position:46% 42%}
+.agent:after{content:"";position:absolute;top:0;bottom:0;left:39%;width:9%;background:linear-gradient(90deg,rgba(10,16,26,0),#0a101a);pointer-events:none}
+.cw{position:absolute;z-index:2;top:8%;right:3.5%;bottom:8%;width:51%;display:flex;flex-direction:column;background:rgba(9,14,25,.94);border:1px solid rgba(141,185,255,.22);border-radius:12px;box-shadow:0 24px 48px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden;font-family:var(--mono);font-size:clamp(8.5px,.88vw,12px);line-height:1.75;color:#c9d1dd}
+.cw-bar{display:flex;align-items:center;gap:6px;padding:.7em 1em;border-bottom:1px solid rgba(141,185,255,.14);background:rgba(255,255,255,.025)}
+.cw-bar i{width:.75em;height:.75em;border-radius:50%;background:#ff5f57}.cw-bar i:nth-child(2){background:#febc2e}.cw-bar i:nth-child(3){background:#28c840}
+.cw-tab{flex:none;margin-left:.8em;color:#e6edf6;padding:.15em .7em;border-radius:6px;background:rgba(141,185,255,.1)}
+.cw-tag{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:.8em;font-size:.74em;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cw-code{list-style:none;padding:.8em 0;margin:0;flex:1;overflow:hidden;counter-reset:ln}
+.cw-code li{display:flex;padding-right:1em}
+.cw-code .ln{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:break-word;padding-left:1.4em;text-indent:-1.4em}
+.cw-code li:before{counter-increment:ln;content:counter(ln);flex:none;width:2.6em;padding-right:1em;text-align:right;color:rgba(148,160,178,.45)}
+.cw-code .gap{height:.6em}.cw-code .gap:before{content:""}
+.k{color:#8db9ff}.s{color:#9be7c4}.n{color:#f7c77e}.m{color:#34d399;font-weight:500}.u{color:#e6edf6}.c{color:#7d8aa0}.p{color:#94a0b2}
+.ok{display:inline-block;text-indent:0;padding:0 .55em;margin-left:.6em;border-radius:5px;background:rgba(52,211,153,.14);color:#34d399;font-weight:500}
+@media(max-width:760px){.agent .ph{width:100%;height:58%;object-position:42% 28%}.agent:after{top:44%;bottom:auto;left:0;width:100%;height:14%;background:linear-gradient(180deg,rgba(10,16,26,0),#0a101a)}
+  .cw{top:auto;left:4%;right:4%;bottom:4%;width:auto;font-size:8.2px;line-height:1.5}.cw-code{padding:.5em 0}.cw-code .opt{display:none}.cw-bar{padding:.55em .8em}}
 .meta .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:.98;letter-spacing:-.03em;margin:12px 0 14px;min-height:1.9em}
 .meta .res{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:4px 12px;margin-bottom:14px}
@@ -870,11 +888,29 @@ function drawCards(t){
 }
 
 /* ---------------- projets ---------------- */
-const API_MOCK=k=>`<div style="position:absolute;right:14px;bottom:14px;width:58%;background:rgba(11,31,63,.92);border:1px solid rgba(141,185,255,.35);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:10.5px;line-height:1.55;color:#c9d1dd;box-shadow:0 20px 40px rgba(0,0,0,.4)"><div><span style="color:#34d399">POST</span> /v1/diagnostic</div><div style="opacity:.6">photo: ${k[0]}.jpg</div><div style="border-top:1px solid rgba(141,185,255,.2);margin:6px 0"></div><div><span style="color:#34d399">200</span> {</div><div>&nbsp; "${k[1]}": <span style="color:#8db9ff">"…"</span>,</div><div>&nbsp; "${k[2]}": <span style="color:#8db9ff">"…"</span>,</div><div>&nbsp; "irrigation": <span style="color:#8db9ff">"…"</span></div><div>}</div></div>`;
+// the crop-diagnosis agent's card: a sample call to the API (values from the live site's diagnosis illustration)
+const AGENT={
+  fr:{tag:'exemple de réponse',file:'feuille.jpg',k:['maladie','confiance','traitement','irrigation'],v:['Mildiou','Traitement conseillé sous 48 h']},
+  en:{tag:'sample response',file:'leaf.jpg',k:['disease','confidence','treatment','irrigation'],v:['Downy mildew','Treatment advised within 48 h']},
+};
+const API_MOCK=()=>{const a=AGENT[lang];return `<div class="cw" aria-hidden="true">
+<div class="cw-bar"><i></i><i></i><i></i><span class="cw-tab">diagnostic.http</span><span class="cw-tag">${a.tag}</span></div>
+<ol class="cw-code">
+<li><span class="ln"><span class="m">POST</span> <span class="u">/v1/diagnostic</span></span></li>
+<li class="opt"><span class="ln"><span class="k">photo</span><span class="p">=</span><span class="s">@${a.file}</span></span></li>
+<li class="gap opt"></li>
+<li><span class="ln"><span class="u">HTTP/1.1</span><span class="ok">200 OK</span></span></li>
+<li><span class="ln"><span class="p">{</span></span></li>
+<li><span class="ln">  <span class="k">"${a.k[0]}"</span><span class="p">: </span><span class="s">"${a.v[0]}"</span><span class="p">,</span></span></li>
+<li><span class="ln">  <span class="k">"${a.k[1]}"</span><span class="p">: </span><span class="n">0.92</span><span class="p">,</span></span></li>
+<li><span class="ln">  <span class="k">"${a.k[2]}"</span><span class="p">: </span><span class="s">"${a.v[1]}"</span><span class="p">,</span></span></li>
+<li><span class="ln">  <span class="k">"${a.k[3]}"</span><span class="p">: { </span><span class="c">…</span><span class="p"> }</span></span></li>
+<li><span class="ln"><span class="p">}</span></span></li>
+</ol></div>`};
 const MOCKS=[
   ()=>`<img src="assets/activityconnect-site.webp" alt="">`,
   ()=>`<img src="assets/sikabillet-site.webp" alt="">`,
-  ()=>`<img src="assets/agent-cultures.webp" alt="" style="object-position:center 35%">`+API_MOCK(lang==='fr'?['feuille','maladie','traitement']:['leaf','disease','treatment']),
+  ()=>`<div class="agent" style="position:absolute;inset:0"><img class="ph" src="assets/agent-cultures.webp" alt=""></div>`+API_MOCK(),
   ()=>`<img src="assets/lumen-chat.webp" alt="">`,
 ];
 const wlist=$('#wlist'),device=$('#device'),mock=$('#mock'),workSec=$('#work'),NW=MOCKS.length;
