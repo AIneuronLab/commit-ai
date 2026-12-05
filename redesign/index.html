@@ -11,7 +11,7 @@
 <meta property="og:title" content="Anthony Mboumba Ikapi · Commit AI — ingénieur IA &amp; développeur">
 <meta property="og:description" content="Automatisation, web, mobile et IA, livrés en production. Un seul interlocuteur, du premier message à la mise en production.">
 <meta property="og:url" content="https://commitai.dev/">
-<meta property="og:image" content="https://commitai.dev/portrait.jpg">
+<meta property="og:image" content="https://commitai.dev/assets/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -24,7 +24,8 @@
   // pick the language before first paint: saved choice, else the browser's language
   // a reload always opens at the top (with the dive animation), on every browser
   if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);
-  (function(){var l;try{l=localStorage.getItem('ca-lang')}catch(e){}if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l})();
+  // ?lang=fr|en (old shared links), then the saved choice, then the browser's language
+  (function(){var l=new URLSearchParams(location.search).get('lang');if(l!=='fr'&&l!=='en'){try{l=localStorage.getItem('ca-lang')}catch(e){}}if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l})();
 </script>
 <style>
 :root{
@@ -492,7 +493,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
       <div class="pcard glass reveal">
         <img src="assets/portrait.jpg" width="703" height="1080" loading="lazy" data-ta="alt:journey.portraitAlt">
         <div class="id"><b>Anthony Mboumba Ikapi</b><span data-t="journey.role"></span></div>
-        <div class="gh"><b data-count="2289" data-fmt="space">2 289</b><span data-t="journey.github"></span></div>
+        <div class="gh"><b data-count="0" data-fmt="space" id="ghCount"></b><span data-t="journey.github"></span></div>
         <a class="btn btn-ghost" id="liBtn" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       </div>
       <div class="bio reveal" id="bio"></div>
@@ -616,7 +617,7 @@ let lang=document.documentElement.lang==='en'?'en':'fr';
 const T=()=>COPY[lang];
 const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],T());
 const waLink=()=>`https://wa.me/${S.whatsapp.number}?text=${encodeURIComponent(T().contact.waText)}`;
-const live=p=>S.url+S.paths[p][lang];
+const live=p=>S.paths[p][lang]; // the site's own pages, same origin
 const fmt=(n)=>lang==='fr'?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const langHooks=[];
 
@@ -799,6 +800,7 @@ function heroTitle(){
 }
 langHooks.push(heroTitle);
 
+$('#ghCount').dataset.count=S.contributions;
 /* ---------------- chiffres ---------------- */
 $('#statsRow').innerHTML=S.stats.map(s=>`<div class="stat reveal"><b data-count="${s.to}" data-pre="${s.prefix}" data-suf="${s.suffix}">${s.prefix}${s.to}${s.suffix}</b><span data-t="stats.${s.id}"></span></div>`).join('');
 function countUp(el){
@@ -817,7 +819,7 @@ $('#whyTrack').innerHTML=COPY.fr.why.items.map((_,i)=>`<article class="qcard"><s
 
 /* ---------------- services : nuages de points qui forment une icône ---------------- */
 const ICON={web:'browser',automation:'flow',mobile:'phone',api:'code'};
-$('#svc').innerHTML=S.serviceOrder.map((id,i)=>`<li class="card${i===0||i===3?' wide':''} reveal"><div class="viz" data-icon="${ICON[id]}"></div><div class="body"><div class="t"><h3 data-t="services.items.${id}.title"></h3><span class="n">0${i+1}</span></div><p data-t="services.items.${id}.desc"></p><div class="foot"><div class="tags" data-tags="services.items.${id}.tags"></div><a class="more" data-path="${id}" target="_blank" rel="noopener"><span data-t="services.more"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></li>`).join('');
+$('#svc').innerHTML=S.serviceOrder.map((id,i)=>`<li class="card${i===0||i===3?' wide':''} reveal"><div class="viz" data-icon="${ICON[id]}"></div><div class="body"><div class="t"><h3 data-t="services.items.${id}.title"></h3><span class="n">0${i+1}</span></div><p data-t="services.items.${id}.desc"></p><div class="foot"><div class="tags" data-tags="services.items.${id}.tags"></div><a class="more" data-path="${id}"><span data-t="services.more"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></li>`).join('');
 $('#fsvc').innerHTML=S.serviceOrder.map(id=>`<li><a data-path="${id}" data-t="services.items.${id}.title"></a></li>`).join('');
 function iconPoints(kind,N){
   const SZ=200,c=document.createElement('canvas');c.width=c.height=SZ;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';
