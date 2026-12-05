@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit AI — Studio IA &amp; backend à Dakar</title>
+<meta name="description" content="Commit AI construit des chatbots IA, des API sécurisées, des tableaux de bord et des sites web qui tournent en production. Dakar, Sénégal.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/space-grotesk-400-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:swap;src:url('assets/fonts/space-grotesk-400-700-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --bg:#070b12; --fg:#f4f7fc; --soft:#c9d1dd; --muted:#94a0b2; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.18);
+  --card:#0e1521; --brand:#1d63d8; --accent:#8db9ff; --azure:#4a8af0;--navy:#0b1f3f;--mint:#34d399;--core:#8db9ff;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;font-size:14px;font-weight:500;transition:transform .25s,background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:#1d63d8;color:#fff}.btn-light:hover{background:#4a8af0}
+.btn-ghost{border:1px solid var(--line2);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--accent)}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;background:linear-gradient(180deg,rgba(7,11,18,.85),rgba(7,11,18,0))}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#fff}
+.logo img{width:30px;height:30px}
+.logo b{color:#4a8af0;font-weight:700}
+nav{display:flex;gap:26px;font-size:13px;color:#d9e1ec}
+nav a{opacity:.8;transition:opacity .2s}nav a:hover{opacity:1}
+@media(max-width:720px){nav{display:none}header{padding:18px 20px}}
+
+/* ---------- dive hero ---------- */
+#dive{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse at center,#0b1f3f 0%,#070b12 70%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#logoCv{cursor:grab}#logoCv:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:min(23vmin,200px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 40px rgba(74,138,240,.35),inset 0 0 40px rgba(74,138,240,.18);pointer-events:none;transition:width .1s linear}
+.layer{position:absolute;pointer-events:none;transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero-title{left:50%;top:50%;transform:translate(-50%,-56%);text-align:center;width:100%}
+.hero-title h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(60px,12vw,160px);line-height:.9;letter-spacing:-.05em;text-shadow:0 10px 60px rgba(0,0,0,.8)}
+.hero-title h1 i{font-style:normal;color:#4a8af0}
+.hero-title p{margin-top:28px;font-size:clamp(16px,1.8vw,21px);color:#e5ebf3;text-shadow:0 2px 20px #000}
+.hero-title .eyebrow{display:block;margin-top:44px;color:#c9d3e1}
+.cap{max-width:380px;font-size:15px;line-height:1.5;color:#e5ebf3;background:linear-gradient(90deg,rgba(7,11,18,.85),rgba(7,11,18,0));padding:14px 18px;border-left:1px solid var(--accent)}
+.cap b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.05;margin-bottom:6px}
+.cap-1{left:32px;bottom:56px}
+.cap-2{right:32px;top:22%;text-align:right;border-left:0;border-right:1px solid var(--accent);background:linear-gradient(270deg,rgba(7,11,18,.85),rgba(7,11,18,0))}
+.hint{left:50%;bottom:44px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:#c9d3e1;padding:10px 18px;white-space:nowrap}
+.hint:before,.hint:after{content:"";position:absolute;width:10px;height:10px;border:1px solid #c9d3e1}
+.hint:before{left:0;top:0;border-right:0;border-bottom:0}.hint:after{right:0;bottom:0;border-left:0;border-top:0}
+#L1,#L2,#L3{opacity:0}
+@media(max-width:620px){.hero-title p{padding:0 22px}.cap{max-width:none;left:16px;right:16px;font-size:14px}.cap-1{bottom:40px}.cap-2{top:18%}.cap b{font-size:24px}.hint{font-size:9px;letter-spacing:.12em;bottom:30px}.progress{right:8px}section.block{padding:100px 0}.head h2{font-size:48px}#contact{padding-top:110px}}
+.progress{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:2px;height:120px;background:var(--line)}
+.progress i{display:block;width:100%;background:var(--accent);height:0}
+
+/* ---------- sections ---------- */
+section.block{padding:140px 0}
+.head{max-width:620px;margin-bottom:56px}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,88px);line-height:.95;letter-spacing:-.03em;margin:14px 0 18px}
+.head p{color:var(--soft);font-size:17px}
+
+/* services */
+.svc{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{grid-column:span 2;position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.03);overflow:hidden;transition:border-color .5s,background .5s}
+.card.wide{grid-column:span 4}
+.card:nth-child(2){grid-column:span 2}
+.card:hover{border-color:rgba(141,185,255,.3);background:rgba(255,255,255,.05)}
+.viz{position:relative;width:100%;aspect-ratio:16/11}
+.card.wide .viz{aspect-ratio:16/8}
+.card:nth-child(2) .viz{aspect-ratio:16/11}
+.card:nth-child(n+3) .viz{aspect-ratio:16/10}
+.viz:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card .body{display:flex;flex:1;flex-direction:column;gap:12px;padding:0 30px 30px}
+.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3vw,44px);letter-spacing:-.02em;line-height:.95}
+.card .n{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.4)}
+.card p{color:rgba(255,255,255,.6);font-size:15px;max-width:440px}
+.card .tags{margin-top:auto;padding-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12px;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px 12px;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.card,.card.wide,.card:nth-child(2){grid-column:span 3}.card.wide{grid-column:1/-1}}
+@media(max-width:620px){.card,.card.wide,.card:nth-child(2){grid-column:1/-1}}
+
+/* work */
+#work{height:440vh;position:relative}
+#work .sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:190px minmax(0,1fr) 300px;align-items:center;gap:32px;padding:0 40px}
+#work .lbl{position:absolute;left:40px;top:96px}
+.list{position:relative;display:flex;flex-direction:column;gap:46px;padding-left:28px}
+.list:before{content:"";position:absolute;left:0;top:-20px;bottom:-20px;width:14px;background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 9px)}
+.list button{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative}
+.list button:before{content:"";position:absolute;left:-28px;top:50%;width:18px;height:1px;background:var(--muted);transition:width .3s,background .3s}
+.list button.on{color:var(--accent)}.list button.on:before{width:26px;background:var(--accent)}
+.viewer{perspective:1400px;display:flex;justify-content:center}
+.device{width:min(620px,100%);aspect-ratio:16/10.4;border-radius:22px;background:#111824;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-16deg) rotateX(7deg) rotateZ(-2deg);transition:transform 1s cubic-bezier(.2,.7,.2,1);overflow:hidden;position:relative}
+.device.flip{transform:rotateY(-70deg) rotateX(7deg) rotateZ(-2deg) translateX(-60px)}
+.mock{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:11px}
+.mock .bar{display:flex;align-items:center;gap:6px}.mock .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.mock .bar span{margin-left:12px;font-family:var(--mono);font-size:10px;opacity:.6}
+.meta .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.95;letter-spacing:-.03em;margin:12px 0 18px;min-height:1.9em}
+.meta p{color:var(--soft);font-size:14.5px;margin-bottom:20px}
+.meta .tags{margin-bottom:26px}
+@media(max-width:1180px){#work .sticky{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:0 32px}.list{display:none}}
+@media(max-width:760px){#work .sticky{grid-template-columns:1fr;gap:24px;padding:90px 24px 24px;align-content:center}.list{display:none}.meta h3{min-height:0}#work .lbl{left:24px;top:70px}}
+
+/* pricing carousel */
+.carousel{overflow:hidden;cursor:grab;user-select:none;padding:10px 0 30px}
+.carousel.drag{cursor:grabbing}
+.track{display:flex;gap:18px;padding-left:max(24px,calc((100vw - 1180px)/2));will-change:transform}
+.pack{flex:0 0 360px;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(180deg,#0e1521,#0a101a);display:flex;flex-direction:column;gap:14px;min-height:430px}
+.pack.hot{border-color:rgba(29,99,216,.6);background:linear-gradient(180deg,#0b1f3f,#0a101a)}
+.pack .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pack .top em{font-style:normal;color:#0b1f3f;background:var(--mint);padding:2px 10px;border-radius:99px}
+.pack h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;letter-spacing:-.02em}
+.pack .for{color:var(--muted);font-size:13.5px}
+.pack .price{font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.03em}
+.pack .price .from{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pack .price small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:6px}
+.pack ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.pack li{font-size:14px;color:var(--soft);padding-left:20px;position:relative}
+.pack li:before{content:"✓";position:absolute;left:0;top:0;color:var(--mint);font-size:12px}
+.pack.next{justify-content:center;align-items:flex-start;background:radial-gradient(circle at 30% 20%,rgba(29,99,216,.25),transparent 60%),#0a101a}
+.pack.next h3{font-size:46px}
+.drag-badge{position:fixed;left:0;top:0;z-index:60;width:76px;height:76px;border-radius:50%;background:#1d63d8;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.15em;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+.drag-badge.on{transform:translate(-50%,-50%) scale(1)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
+.fact{border-top:1px solid var(--line2);padding-top:20px}
+.fact b{display:block;color:var(--core);font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.03em}
+.fact span{color:var(--soft);font-size:14px}
+@media(max-width:700px){.facts{grid-template-columns:1fr}.pack{flex-basis:300px}}
+
+/* contact */
+#contact{position:relative;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:150px 24px 0;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(74,138,240,.18),transparent 70%),linear-gradient(180deg,#070b12,#0b1f3f 65%,#070b12)}
+#contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(60px,10vw,130px);line-height:.9;letter-spacing:-.035em;margin:16px 0 24px}
+#contact p{color:var(--soft);font-size:18px;max-width:560px;margin:0 auto 34px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.floor{position:absolute;inset:auto 0 0 0;height:30vh;background:linear-gradient(180deg,transparent,rgba(255,255,255,.02));border-top:1px solid rgba(255,255,255,.04)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 32px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top" aria-label="Commit AI"><img src="assets/logo.svg" alt="">Commit <b>AI</b></a>
+  <nav>
+    <a href="#services">Services</a><a href="#work">Projets</a><a href="#tarifs">Tarifs</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== Hero : plongée dans le tunnel ===== -->
+<section id="dive">
+  <div class="stage" id="top">
+    <canvas id="tunnel"></canvas>
+    <canvas id="logoCv"></canvas>
+    <div class="ring" id="ring"></div>
+    <div class="layer hero-title" id="L0">
+      <h1>Commit <i>AI</i></h1>
+      <p>Un studio IA &amp; backend à Dakar. De l’idée à la solution intelligente.</p>
+      <span class="eyebrow">Défilez pour plonger</span>
+    </div>
+    <div class="layer cap cap-1" id="L1"><b>Votre problème, notre solution.</b>Chatbots, API, automatisations, tableaux de bord, sites. Chacun tourne en production.</div>
+    <div class="layer cap cap-2" id="L2"><b>Plongez.</b>Les projets tournent autour de vous. Au centre, ce qui les relie.</div>
+    <div class="layer hint" id="L3">SURVOLEZ POUR DISPERSER · GLISSEZ POUR TOURNER</div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Services</span>
+      <h2>Ce que nous construisons</h2>
+      <p>Un seul studio pour tout le parcours, de la première maquette à la mise en production.</p>
+    </div>
+    <ul class="svc">
+      <li class="card wide reveal"><div class="viz" data-icon="chat"></div><div class="body"><div class="t"><h3>Chatbots IA</h3><span class="n">01</span></div><p>Vos documents deviennent interrogeables. Réponses en langage naturel, avec la source, pour toute votre équipe.</p><div class="tags"><span>RAG</span><span>LLM</span><span>PDF · Word</span></div></div></li>
+      <li class="card reveal"><div class="viz" data-icon="code"></div><div class="body"><div class="t"><h3>API &amp; backends</h3><span class="n">02</span></div><p>Des outils qui se parlent enfin. API sécurisées, bases de données, paiements Wave et Orange Money.</p><div class="tags"><span>FastAPI</span><span>NestJS</span><span>Spring Boot</span></div></div></li>
+      <li class="card reveal"><div class="viz" data-icon="chart"></div><div class="body"><div class="t"><h3>Automatisation</h3><span class="n">03</span></div><p>Collecte, nettoyage et tableaux de bord qui se mettent à jour seuls.</p><div class="tags"><span>Workflows</span><span>Dashboards</span><span>n8n</span></div></div></li>
+      <li class="card reveal"><div class="viz" data-icon="spark"></div><div class="body"><div class="t"><h3>Modèles d’IA</h3><span class="n">04</span></div><p>Vision, prédiction, IA générative. Intégrés à votre système, sans usine à gaz.</p><div class="tags"><span>Vision</span><span>ML</span><span>GenAI</span></div></div></li>
+      <li class="card reveal"><div class="viz" data-icon="browser"></div><div class="body"><div class="t"><h3>Sites &amp; apps</h3><span class="n">05</span></div><p>Des sites qui vendent et des apps Android, iPhone et web avec un seul code.</p><div class="tags"><span>Web</span><span>Mobile</span><span>Back-office</span></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Projets ===== -->
+<section id="work">
+  <div class="sticky">
+    <span class="eyebrow lbl">Réalisations</span>
+    <div class="list" id="wlist"></div>
+    <div class="viewer"><div class="device" id="device"><div class="mock" id="mock"></div></div></div>
+    <div class="meta">
+      <div class="count" id="wcount">01 / 04</div>
+      <h3 id="wname">—</h3>
+      <p id="wdesc"></p>
+      <div class="tags" id="wtags"></div>
+      <a class="btn btn-light" id="wlink" href="#contact">Un projet similaire ?</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tarifs ===== -->
+<section class="block" id="tarifs" style="padding-bottom:100px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Tarifs 2026</span>
+      <h2>Des packs clairs, tout compris</h2>
+      <p>Maquette, développement, tests, mise en ligne, 1<sup>er</sup> mois d’hébergement et nom de domaine la 1<sup>re</sup> année. Prix ferme après un appel gratuit.</p>
+    </div>
+  </div>
+  <div class="carousel" id="carousel"><div class="track" id="track">
+    <article class="pack"><div class="top"><span>01</span><span>2–3 semaines</span></div><h3>Site vitrine</h3><div class="for">Indépendants, PME, ONG qui veulent être trouvés en ligne</div><div class="price"><span class="from">À partir de</span>250 000<small>FCFA HT · ≈ 380 €</small></div><ul><li>Jusqu’à 5 pages à vos couleurs</li><li>Mobile et ordinateur</li><li>Formulaire + bouton WhatsApp</li><li>1 mois de support offert</li></ul></article>
+    <article class="pack hot"><div class="top"><span>02</span><em>Le plus demandé</em></div><h3>Site + back-office</h3><div class="for">Catalogue, réservations ou gestion de clients</div><div class="price"><span class="from">À partir de</span>600 000<small>FCFA HT · ≈ 915 €</small></div><ul><li>Jusqu’à 10 pages + espace admin</li><li>Base de données et API sécurisée</li><li>Paiement Wave / Orange Money</li><li>2 mois de support offerts</li></ul></article>
+    <article class="pack"><div class="top"><span>03</span><span>8–12 semaines</span></div><h3>Application mobile</h3><div class="for">Projets qui doivent être sur Android et iPhone</div><div class="price"><span class="from">À partir de</span>750 000<small>FCFA HT · ≈ 1 145 €</small></div><ul><li>Android, iPhone et web, un seul code</li><li>5 à 8 écrans sur mesure</li><li>Connexion, profils, notifications</li><li>2 mois de support offerts</li></ul></article>
+    <article class="pack"><div class="top"><span>04</span><span>3–6 semaines</span></div><h3>Chatbot IA</h3><div class="for">Équipes qui perdent du temps à chercher l’information</div><div class="price"><span class="from">À partir de</span>500 000<small>FCFA HT · ≈ 760 €</small></div><ul><li>Jusqu’à 100 documents</li><li>Réponses avec la source</li><li>Accès sécurisé pour votre équipe</li><li>3 mois de support offerts</li></ul></article>
+    <article class="pack"><div class="top"><span>05</span><span>2–4 semaines</span></div><h3>Automatisation &amp; dashboards</h3><div class="for">Structures qui compilent des données à la main</div><div class="price"><span class="from">À partir de</span>350 000<small>FCFA HT · ≈ 535 €</small></div><ul><li>Collecte automatique</li><li>Nettoyage et structuration</li><li>Tâches planifiées</li><li>1 mois de support offert</li></ul></article>
+    <article class="pack"><div class="top"><span>06</span><span>Sur devis</span></div><h3>Sur mesure</h3><div class="for">Modèles d’IA, plateformes complexes, renfort d’équipe</div><div class="price">Sur devis<small>après un appel gratuit</small></div><ul><li>Vision, prédiction, IA générative</li><li>Intégration à votre système</li><li>Renfort backend ou IA</li><li>Support selon contrat</li></ul></article>
+    <article class="pack next"><span class="eyebrow">Et ensuite ?</span><h3>Soyez notre prochain projet.</h3><p style="color:var(--soft)">Dites-nous ce que vous voulez construire.</p><a class="btn btn-light" href="#contact">Démarrer un projet</a></article>
+  </div></div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact reveal"><b>10+</b><span>projets livrés et utilisés au quotidien</span></div>
+      <div class="fact reveal"><b>3</b><span>pays d’expérience</span></div>
+      <div class="fact reveal"><b>+20 %</b><span>d’efficacité sur les traitements de données</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <div class="floor"></div>
+  <div class="reveal" style="position:relative;z-index:2">
+    <span class="eyebrow">Contact</span>
+    <h2>Parlons-en.</h2>
+    <p>Décrivez votre besoin, nous construisons la solution. Appel gratuit de 30 minutes, réponse sous un jour ouvré.</p>
+    <div class="ctas">
+      <a class="btn btn-light" href="https://wa.me/221789592097" target="_blank" rel="noopener">WhatsApp · +221 78 959 20 97</a>
+      <a class="btn btn-ghost" href="mailto:commit.ai@outlook.com">commit.ai@outlook.com</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/developement_web_commit_ai/" target="_blank" rel="noopener" aria-label="Instagram Commit AI"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Commit AI · Dakar, Sénégal</span><span><a href="https://www.instagram.com/developement_web_commit_ai/" target="_blank" rel="noopener">Instagram</a> · commitai.dev</span></footer>
+
+<div class="drag-badge" id="dragBadge">GLISSER</div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR = Math.min(devicePixelRatio || 1, 2);
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const ss = (a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------------- tile textures (mini site mocks) ---------------- */
+const IMGS=Array.from({length:51},(_,i)=>`assets/tunnel/a${String(i+1).padStart(2,'0')}.jpg`); // photos Unsplash (licence libre)
+const TILES=IMGS.map(src=>{
+  const W=360,H=225,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const frame=()=>{g.strokeStyle='rgba(141,185,255,.35)';g.lineWidth=2;g.beginPath();g.roundRect(1,1,W-2,H-2,12);g.stroke()};
+  g.fillStyle='#0B1F3F';g.beginPath();g.roundRect(0,0,W,H,12);g.fill();frame();
+  const im=new Image();im.onload=()=>{
+    const svg=src.endsWith('.svg'),iw=im.width||180,ih=im.height||180,r=svg?H*.8/ih:Math.max(W/iw,H/ih),w=iw*r,h=ih*r,y=svg?(H-h)/2:ih>iw?-(h-H)*.12:-(h-H)/2;
+    g.save();g.beginPath();g.roundRect(0,0,W,H,12);g.clip();g.drawImage(im,(W-w)/2,y,w,h);
+    g.fillStyle='rgba(11,31,63,.12)';g.fillRect(0,0,W,H);g.restore();frame();
+  };im.src=src;return c;
+});
+
+/* ---------------- tunnel ---------------- */
+const tcv=document.getElementById('tunnel'),tg=tcv.getContext('2d');
+const lcv=document.getElementById('logoCv'),lg=lcv.getContext('2d');
+let VW=0,VH=0;
+function resize(){VW=innerWidth;VH=innerHeight;for(const c of [tcv,lcv]){c.width=VW*DPR;c.height=VH*DPR}tg.setTransform(DPR,0,0,DPR,0,0);lg.setTransform(DPR,0,0,DPR,0,0);sizeCards()}
+const NR=34,GAP=.42,LEN=NR*GAP,PER=13;
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),tiles:Array.from({length:PER},(_,j)=>(i*PER+j)%TILES.length)}));
+const dive=document.getElementById('dive');
+let prog=0,cam=0,camT=0,t0=performance.now();
+function drawTunnel(t,dim){
+  tg.clearRect(0,0,VW,VH);
+  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6;
+  const list=[];
+  for(const rg of rings){let d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
+  list.sort((a,b)=>b[0]-a[0]);
+  for(const [d,rg] of list){
+    const s=F/d, r=R*s, a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r<4)continue;
+    const tw=r*2*Math.PI/PER*.9, th=tw*.63, rot=rg.rot+rg.spd*t;
+    tg.globalAlpha=a;
+    for(let j=0;j<PER;j++){
+      const th0=j/PER*Math.PI*2+rot, x=cx+Math.cos(th0)*r, y=cy+Math.sin(th0)*r;
+      if(x<-tw||x>VW+tw||y<-tw||y>VH+tw)continue;
+      tg.save();tg.translate(x,y);tg.rotate(th0+Math.PI/2);
+      tg.drawImage(TILES[rg.tiles[j]],-tw/2,-th,tw,th);
+      tg.restore();
+    }
+  }
+  tg.globalAlpha=1;
+  const v=tg.createRadialGradient(cx,cy,0,cx,cy,R*.6);v.addColorStop(0,'rgba(7,11,18,.85)');v.addColorStop(1,'rgba(7,11,18,0)');
+  tg.fillStyle=v;tg.fillRect(0,0,VW,VH);
+}
+
+/* ---------------- particle logo ---------------- */
+const RECTS=[[121.6,16.8,15.1,0],[92.3,15.0,23.3,0],[50.7,36.7,14.0,0],[117.5,35.3,19.2,0],[69.4,39.1,22.9,0],[97.5,44.3,14.2,0],[47.6,63.1,21.1,0],[45.0,88.6,22.8,0],[47.6,115.8,21.1,0],[97.5,141.6,14.2,0],[69.4,138.0,22.9,0],[117.5,145.5,19.2,0],[50.7,149.2,14.0,0],[92.3,161.7,23.3,0],[121.6,168.1,15.1,0],[143.9,22.9,9.4,1],[72.8,21.6,12.9,1],[142.2,36.1,13.8,1],[161.0,37.9,12.0,1],[141.1,53.9,9.3,1],[31.2,75.6,12.2,1],[27.0,93.1,13.8,1],[31.2,112.2,12.2,1],[141.1,136.8,9.3,1],[161.0,150.1,12.0,1],[142.2,150.1,13.8,1],[72.8,165.5,12.9,1],[143.9,167.8,9.4,1],[64.0,28.9,5.3,2],[40.6,50.7,6.9,2],[158.0,53.8,6.7,2],[55.3,53.8,6.9,2],[35.1,62.2,8.8,2],[73.2,67.0,9.1,2],[70.7,84.2,4.6,2],[70.7,111.2,4.6,2],[73.2,123.9,9.1,2],[35.1,129.1,8.8,2],[55.3,139.3,6.9,2],[158.0,139.5,6.7,2],[40.6,142.3,6.9,2],[64.0,165.8,5.3,2],[100.0,86.3,27.4,3]];
+const COLS=[[61,121,221],[99,154,242],[157,195,255],[245,249,255]];
+const P=[];
+for(const [x,y,s,k] of RECTS){const st=1.4;for(let a=st/2;a<s;a+=st)for(let b=st/2;b<s;b+=st){
+  const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=(Math.random()-.5)*.12;
+  const u=Math.random()*6.28,w=Math.acos(2*Math.random()-1),rr=1.2+Math.random()*2.4;
+  P.push({tx,ty,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,c:COLS[k],sz0:.7+Math.random()*.8})
+}}
+let rotY=0,userRot=0,dragging=false,lastX=0,mx=-9999,my=-9999;
+lcv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lcv.setPointerCapture(e.pointerId)});
+lcv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(dragging){userRot+=(e.clientX-lastX)*.01;lastX=e.clientX}});
+lcv.addEventListener('pointerup',()=>dragging=false);
+lcv.addEventListener('pointerleave',()=>{mx=my=-9999});
+function drawLogo(form,alpha,dt){
+  lg.clearRect(0,0,VW,VH); if(alpha<.01)return;
+  if(!dragging)userRot*=.97; rotY=(reduce?0:Math.sin(performance.now()/1000*.6)*.45)+userRot;
+  const cx=VW/2,cy=VH/2,S=Math.min(VW,VH)*.3,cs=Math.cos(rotY),sn=Math.sin(rotY);
+  const sw=Math.sin(rotY*.5)*.05;
+  for(const p of P){
+    let x=lerp(p.sx,p.tx,form),y=lerp(p.sy,p.ty,form),z=lerp(p.sz,p.tz,form);
+    const X=x*cs+z*sn, Z=-x*sn+z*cs+2.6, k=2.6/Z;
+    let px=cx+X*S*k, py=cy+(y+sw*X)*S*k;
+    const dx=px+p.ox-mx, dy=py+p.oy-my, d2=dx*dx+dy*dy;
+    if(d2<9000){const f=(9000-d2)/9000*2.4, d=Math.sqrt(d2)||1; p.vx+=dx/d*f; p.vy+=dy/d*f}
+    p.vx+=-p.ox*.05;p.vy+=-p.oy*.05;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
+    px+=p.ox;py+=p.oy;
+    const sh=clamp(1.25-Z*.28,.35,1.15), c=p.c, sz=p.sz0*k*(1+form*.8);
+    lg.fillStyle=`rgba(${c[0]*sh|0},${c[1]*sh|0},${Math.min(255,c[2]*sh)|0},${alpha})`;
+    lg.fillRect(px-sz/2,py-sz/2,sz,sz);
+  }
+}
+
+/* ---------------- hero loop ---------------- */
+const L=[0,1,2,3].map(i=>document.getElementById('L'+i)), ring=document.getElementById('ring'), pb=document.getElementById('prog');
+function heroProgress(){const r=dive.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)}
+let last=performance.now(), heroVisible=true;
+new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(dive);
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(heroVisible){
+    prog=heroProgress();
+    camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
+    const t=(now-t0)/1000*(reduce?0:1);
+    drawTunnel(t,1-ss(.62,.88,prog)*.9);
+    const form=ss(.7,.93,prog), la=ss(.55,.7,prog);
+    drawLogo(form,la,dt);
+    lcv.style.pointerEvents=prog>.8?'auto':'none';
+    const o=[1-ss(.04,.14,prog), ss(.18,.26,prog)*(1-ss(.38,.46,prog)), ss(.42,.5,prog)*(1-ss(.62,.7,prog)), ss(.88,.95,prog)];
+    L.forEach((el,i)=>el.style.opacity=o[i]);
+    L[0].style.transform=`translate(-50%,-56%) scale(${1+prog*2.2})`;
+    ring.style.width=`min(${23+ss(.7,.95,prog)*40}vmin,${200+ss(.7,.95,prog)*460}px)`;
+    ring.style.opacity=1-ss(.1,.2,prog)*.7+ss(.75,.92,prog)*.7;
+    pb.style.height=prog*100+'%';
+  }
+  drawCards(now/1000);
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- services : nuages de points qui forment une icône ---------------- */
+function iconPoints(kind,N){
+  const S=200,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+  const hole=(f)=>{g.globalCompositeOperation='destination-out';f();g.globalCompositeOperation='source-over'};
+  if(kind==='chat'){rr(30,40,140,96,26);g.beginPath();g.moveTo(58,130);g.lineTo(46,168);g.lineTo(96,132);g.fill();hole(()=>{for(const x of [70,100,130]){g.beginPath();g.arc(x,88,11,0,7);g.fill()}})}
+  if(kind==='code'){g.lineWidth=20;g.beginPath();g.moveTo(66,52);g.lineTo(26,100);g.lineTo(66,148);g.stroke();g.beginPath();g.moveTo(134,52);g.lineTo(174,100);g.lineTo(134,148);g.stroke();g.lineWidth=16;g.beginPath();g.moveTo(114,40);g.lineTo(86,160);g.stroke()}
+  if(kind==='chart'){rr(34,118,30,48,5);rr(80,92,30,74,5);rr(126,64,30,102,5);g.lineWidth=11;g.beginPath();g.moveTo(30,96);g.lineTo(76,58);g.lineTo(104,74);g.lineTo(160,30);g.stroke();g.beginPath();g.moveTo(170,22);g.lineTo(138,26);g.lineTo(164,52);g.closePath();g.fill()}
+  if(kind==='spark'){const st=(cx,cy,R,r)=>{g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,d=i%2?r:R;g.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d)}g.closePath();g.fill()};st(92,108,78,20);st(158,48,30,8);st(160,150,18,5)}
+  if(kind==='browser'){rr(20,36,160,128,16);hole(()=>{rr(32,64,136,88,6)});for(const x of [36,50,64]){g.beginPath();g.arc(x,50,4.5,0,7);g.fill()}rr(42,76,64,10,4);rr(42,94,44,7,3);rr(116,76,42,64,6);rr(42,118,58,22,8)}
+  const d=g.getImageData(0,0,S,S).data,pts=[];
+  for(let y=0;y<S;y+=1)for(let x=0;x<S;x+=1)if(d[(y*S+x)*4+3]>128)pts.push([x/S-.5,y/S-.5]);
+  const out=[];for(let i=0;i<N;i++){const p=pts[(Math.random()*pts.length)|0];out.push([p[0]+(Math.random()-.5)/S*2,p[1]+(Math.random()-.5)/S*2])}return out;
+}
+const cards=[...document.querySelectorAll('.viz')].map(el=>{
+  const cv=document.createElement('canvas');el.appendChild(cv);
+  const wide=el.parentElement.classList.contains('wide'), N=wide?5200:3200;
+  const tg=iconPoints(el.dataset.icon,N);
+  const pts=tg.map(([tx,ty])=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random());return{tx,ty,bx:Math.cos(a)*r*.5,by:Math.sin(a)*r*.33,z:Math.random(),ph:Math.random()*6.283,b:.45+Math.random()*.55,ox:0,oy:0,vx:0,vy:0}});
+  const o={el,cv,g:cv.getContext('2d'),pts,wide,m:0,vis:false,mx:-1e4,my:-1e4};
+  el.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();o.mx=e.clientX-r.left;o.my=e.clientY-r.top});
+  el.parentElement.addEventListener('pointerleave',()=>{o.mx=o.my=-1e4});
+  new IntersectionObserver(es=>o.vis=es[0].isIntersecting).observe(el);
+  return o;
+});
+function sizeCards(){for(const c of cards){const r=c.cv.getBoundingClientRect();c.w=r.width;c.h=r.height;c.cv.width=r.width*DPR;c.cv.height=r.height*DPR;c.g.setTransform(DPR,0,0,DPR,0,0)}}
+function drawCards(t){
+  for(const c of cards){ if(!c.vis||!c.w)continue;
+    // forme quand la carte arrive au centre de l’écran, nuage sinon (comme le modèle)
+    const r=c.el.getBoundingClientRect(), mid=(r.top+r.height/2)/innerHeight;
+    const target=reduce?1:ss(.95,.62,mid);
+    c.m+=(target-c.m)*.06;
+    const g=c.g,W=c.w,H=c.h;g.clearRect(0,0,W,H);
+    const cx=W/2,cy=H*.52, iS=Math.min(W*(c.wide?.38:.62),H*.86), bW=W*(c.wide?.62:.9), bH=H*.95, tt=reduce?0:t;
+    const e=c.m*c.m*(3-2*c.m);
+    for(const p of c.pts){
+      const jx=Math.sin(tt*.9+p.ph)*(1-e*.85)*3, jy=Math.cos(tt*.8+p.ph*1.3)*(1-e*.85)*3;
+      let x=cx+lerp(p.bx*bW,p.tx*iS,e)+jx, y=cy+lerp(p.by*bH,p.ty*iS,e)+jy;
+      const dx=x+p.ox-c.mx, dy=y+p.oy-c.my, d2=dx*dx+dy*dy;
+      if(d2<2500){const f=(2500-d2)/2500*1.6,d=Math.sqrt(d2)||1;p.vx+=dx/d*f;p.vy+=dy/d*f}
+      p.vx+=-p.ox*.06;p.vy+=-p.oy*.06;p.vx*=.85;p.vy*=.85;p.ox+=p.vx;p.oy+=p.vy;
+      const a=p.b*(.55+.45*Math.sin(tt*2+p.ph)), sz=.9+p.z*1.1;
+      g.fillStyle=`rgba(${p.z>.88?'141,185,255':'235,240,248'},${a})`;
+      g.fillRect(x+p.ox-sz/2,y+p.oy-sz/2,sz,sz);
+    }
+  }
+}
+
+/* ---------------- projets ---------------- */
+const WORK=[
+  {name:'ActivityConnect',full:'ActivityConnect',kind:'Réservation en ligne, en production',client:'Client · ActivityConnect',year:'2026',desc:'Un organisateur de sorties à Dakar voulait que ses clients réservent en ligne. Le client choisit une date, réserve sa place et paie par Wave.',tags:['Sites & applications web','Wave'],link:['Voir le site en ligne','https://activityconnect.commitai.dev'],
+   mock:`<img src="assets/activityconnect-site.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">`},
+  {name:'SikaBillet',full:'SikaBillet',kind:'En cours de développement',client:'Projet · SikaBillet',year:'2026',desc:'Une billetterie en ligne pour les sorties au Sénégal et au Gabon : concerts, soirées, lutte, sport, théâtre et festivals. Recherche par ville, date ou prix, puis achat du billet en ligne.',tags:['Sites & applications web','Billetterie'],
+   mock:`<img src="assets/sikabillet-site.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">`},
+  {name:'Agent IA cultures',full:'Agent IA de diagnostic des cultures',kind:'API d’IA, la maladie reconnue sur une photo',client:'Réalisé chez SOTILMA',year:'2026',desc:'On envoie la photo d’une feuille à l’API : l’agent IA détecte la maladie et renvoie des conseils de traitement et d’irrigation, prêts à être affichés par n’importe quelle application.',tags:['Backend & API','Vision','IA'],
+   mock:`<img src="assets/agent-cultures.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%"><div style="position:absolute;right:14px;bottom:14px;width:58%;background:rgba(11,31,63,.92);border:1px solid rgba(141,185,255,.35);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:10.5px;line-height:1.55;color:#c9d1dd;box-shadow:0 20px 40px rgba(0,0,0,.4)"><div><span style="color:#34d399">POST</span> /v1/diagnostic</div><div style="opacity:.6">photo: feuille.jpg</div><div style="border-top:1px solid rgba(141,185,255,.2);margin:6px 0"></div><div><span style="color:#34d399">200</span> {</div><div>&nbsp; "maladie": <span style="color:#8db9ff">"…"</span>,</div><div>&nbsp; "traitement": <span style="color:#8db9ff">"…"</span>,</div><div>&nbsp; "irrigation": <span style="color:#8db9ff">"…"</span></div><div>}</div></div>`},
+  {name:'Lumen',full:'Lumen',kind:'Assistant IA de conversation',client:'Projet · Lumen',year:'2025',desc:'Un chatbot IA : on choisit une suggestion ou on écrit sa question, et Lumen répond. Historique des conversations, mode clair et mode sombre.',tags:['Automatisation & IA','Chatbot'],
+   mock:`<img src="assets/lumen-chat.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top">`}
+];
+const wlist=document.getElementById('wlist'),device=document.getElementById('device'),mock=document.getElementById('mock'),workSec=document.getElementById('work');
+WORK.forEach((w,i)=>{const b=document.createElement('button');b.textContent=w.name;b.onclick=()=>{const r=workSec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(i+.5)/WORK.length*(r.height-innerHeight),behavior:'smooth'})};wlist.appendChild(b)});
+let cur=-1;
+function setWork(i){if(i===cur)return;cur=i;const w=WORK[i];
+  [...wlist.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  device.classList.add('flip');
+  setTimeout(()=>{mock.innerHTML=w.mock;document.getElementById('wcount').textContent=`0${i+1} / 0${WORK.length}`;document.getElementById('wname').textContent=w.full;document.getElementById('wdesc').textContent=`${w.client} · ${w.kind}. ${w.desc}`;document.getElementById('wtags').innerHTML=[...w.tags,w.year].map(t=>`<span>${t}</span>`).join('');const L=document.getElementById('wlink');if(w.link){L.textContent=w.link[0];L.href=w.link[1];L.target='_blank';L.rel='noopener'}else{L.textContent='Un projet similaire ?';L.href='#contact';L.removeAttribute('target')}device.classList.remove('flip')},reduce?0:320);
+}
+function onScroll(){const r=workSec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight),0,.999);setWork(Math.floor(p*WORK.length))}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------------- carousel ---------------- */
+const car=document.getElementById('carousel'),track=document.getElementById('track'),badge=document.getElementById('dragBadge');
+let x=0,tx=0,down=false,sx=0,ox=0;
+const maxX=()=>Math.min(0,innerWidth-track.scrollWidth-24);
+car.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;ox=tx;car.classList.add('drag');car.setPointerCapture(e.pointerId)});
+car.addEventListener('pointermove',e=>{badge.style.left=e.clientX+'px';badge.style.top=e.clientY+'px';if(down)tx=clamp(ox+(e.clientX-sx)*1.2,maxX()-80,80)});
+const up=()=>{down=false;car.classList.remove('drag');tx=clamp(tx,maxX(),0)};
+car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
+car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')badge.classList.add('on')});car.addEventListener('pointerleave',()=>badge.classList.remove('on'));
+car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();tx=clamp(tx-e.deltaX,maxX(),0)}},{passive:false});
+track.querySelectorAll('a').forEach(a=>a.addEventListener('pointerdown',e=>e.stopPropagation()));
+(function loop(){x+=(tx-x)*.12;track.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(loop)})();
+
+/* ---------------- reveal ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+addEventListener('resize',resize);resize();onScroll();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
