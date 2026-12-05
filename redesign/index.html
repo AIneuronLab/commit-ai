@@ -644,12 +644,12 @@ const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHON
 function resize(){const nw=innerWidth,nh=$('.stage').clientHeight||innerHeight;if(nw===VW&&nh===VH&&tcv.width)return; // phone toolbars firing resize while scrolling: nothing to redo
   VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
 const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=innerWidth<620?7:9,STRIPS=innerWidth<620?3:6;
-const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:.025+Math.random()*.012,dir:1, /* every ring turns the same way, so pictures never slide into each other */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:i*.35,spd:.03,dir:1, /* the whole tunnel turns as one piece: no picture ever moves against another */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
 let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
 // each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
 // edge to the far (inner) edge, so it bends with the tunnel. Scrolling spins the rings (back the other way when
-// you scroll up) and makes the panels lean while you move.
+// you scroll up), all together as one piece.
 function drawTunnel(t,dim){
   tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
   const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.74,sw=VIEW/STRIPS;
@@ -669,11 +669,11 @@ function drawTunnel(t,dim){
       // curved panels: the same number of strips at every distance (no jump as a panel comes closer), sized for the
       // outer edge so they overlap, and clipped to the panel's own slot so nothing spills into the neighbours
       const ns=STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.08;
-      const clip=!PHONE||r1>VW*.45; // phones: far panels are small enough that their edges need no trimming
+      const clip=true; // every panel trimmed to its own slot
       if(clip){tg.setTransform(TD,0,0,TD,0,0);tg.save();tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.clip()}
       for(let s2=0;s2<ns;s2++){
         const ang=a0+(s2+.5)/ns*aw, c=Math.cos(ang), sn=Math.sin(ang);
-        // local axes: x along the curve, y pointing out from the centre (leaning with scroll speed)
+        // local axes: x along the curve, y pointing out from the centre
         const lx=Math.cos(ang+Math.PI/2+sk), ly=Math.sin(ang+Math.PI/2+sk);
         tg.setTransform(TD*lx,TD*ly,TD*c,TD*sn,TD*(cx+c*r0),TD*(cy+sn*r0));
         tg.drawImage(src,off+s2*ssw,0,ssw+.6,TH,-w/2,0,w,h);
@@ -748,7 +748,7 @@ function frame(now){
   if(heroVisible){
     prog=heroProgress();
     const dp=prog-lastProg;lastProg=prog;
-    if(!reduce){spin+=dp*3.5;lean+=(clamp(dp*14,-.22,.22)-lean)*.08}
+    if(!reduce){spin+=dp*3.5}
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
     if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04));
