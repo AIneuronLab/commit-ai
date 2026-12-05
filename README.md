@@ -1,12 +1,40 @@
-# Commit·AI — site web
+# Commit AI — site web (v2)
+
+Depuis la v2, le site publié est le site statique de `redesign/` : HTML, CSS et JavaScript sans framework ni étape de compilation (tunnel d'images, logo en particules 3D, sections de l'accueil, formulaire de contact, FR / EN). La v1 (l'application React de `src/`) reste dans le dépôt et sur la branche `v1`.
+
+```bash
+npm run build        # chiffre GitHub, pages légales et services, puis copie redesign/ dans dist/
+npm run pages        # régénère seulement les pages légales, services et 404 dans redesign/
+npm test             # tests (node --test, sans dépendance)
+npm run build:v1     # construit l'ancienne application React (v1), pour comparer
+```
+
+Aperçu local : servir `redesign/` (par exemple `python3 -m http.server 5178 --directory redesign`). Les adresses sans `.html` (`/mentions-legales`, `/services/sites-web`) ne marchent qu'avec un serveur qui ajoute `.html`, comme Cloudflare.
+
+## v2 : où modifier quoi
+
+| Je veux changer… | Fichier |
+|---|---|
+| Textes FR / EN de l'accueil, contacts, chiffres, outils, projets, tarifs | `redesign/assets/content.js` |
+| Mentions légales, confidentialité (mettre à jour `UPDATED`), textes des pages services | `scripts/pages-content.mjs`, puis `npm run pages` |
+| Mise en page et animations de l'accueil | `redesign/index.html` |
+| Mise en page des pages légales, services et 404 | `scripts/build-pages.mjs`, puis `npm run pages` |
+| Photos du tunnel (Unsplash, tech uniquement) | `redesign/assets/tunnel/` et la liste `SKIP` dans `redesign/index.html` |
+| Clé Web3Forms en local | `redesign/assets/config.js` (en production, la variable de build `VITE_WEB3FORMS_KEY` la remplace) |
+| Cache et en-têtes de sécurité | `redesign/_headers` |
+
+Le déploiement Cloudflare ne change pas : même commande de build (`npm run build`), même dossier (`dist/`), même variable `VITE_WEB3FORMS_KEY`. Une adresse inconnue affiche `404.html`.
+
+---
+
+# v1 — application React (archivée)
 
 React 19 + Vite + Tailwind CSS v4 + `motion`. Mobile d'abord (barre d'onglets en bas, feuille « Démarrer un projet »), site classique à partir de `md`/`lg`. Bleu `#2196f3`, sombre par défaut, clair en option, français et anglais.
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173  (?theme=light, ?lang=en pour forcer)
-npm run build        # chiffre GitHub, types + build dans dist/
-npm test             # tests (node --test, sans dépendance)
+npm run build:v1     # types + build de la v1 dans dist/
 node scripts/contrast.mjs   # vérifie le contraste (4,5:1) de tous les textes, sombre et clair
 ```
 
