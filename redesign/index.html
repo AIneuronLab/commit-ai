@@ -641,8 +641,10 @@ const TILES=IMGS.map(src=>{
 const tcv=$('#tunnel'),tg=tcv.getContext('2d');
 const lcv=$('#logoCv'),lg=lcv.getContext('2d');
 let VW=0,VH=0;
-function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;for(const c of [tcv,lcv]){c.width=VW*DPR;c.height=VH*DPR}tg.setTransform(DPR,0,0,DPR,0,0);lg.setTransform(DPR,0,0,DPR,0,0);sizeCards();sizeGlobe()}
-const NR=34,GAP=.42,LEN=NR*GAP,PER=13,STRIPS=innerWidth<620?5:8;
+// phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
+const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?Math.min(DPR,1.25):DPR, LD=PHONE?Math.min(DPR,1.5):DPR;
+function resize(){VW=innerWidth;VH=$('.stage').clientHeight||innerHeight;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards();sizeGlobe()}
+const NR=34,GAP=.42,LEN=NR*GAP,PER=13,STRIPS=innerWidth<620?4:8;
 const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,spd:(i%2?1:-1)*(.02+Math.random()*.04),dir:i%2?1:-1,tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
 const dive=$('#dive');
 let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0;const t0=performance.now();
@@ -650,7 +652,7 @@ let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0;const t0=performance.now();
 // edge to the far (inner) edge, so it bends with the tunnel. Scrolling spins the rings (back the other way when
 // you scroll up) and makes the panels lean while you move.
 function drawTunnel(t,dim){
-  tg.setTransform(DPR,0,0,DPR,0,0);tg.clearRect(0,0,VW,VH);
+  tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
   const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.86,sw=VIEW/STRIPS;
   const list=[];
   for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
@@ -663,20 +665,22 @@ function drawTunnel(t,dim){
       const tile=rg.tiles[j], a0=j/PER*Math.PI*2+rot, mid=a0+aw/2;
       const mx=cx+Math.cos(mid)*r1, my=cy+Math.sin(mid)*r1; if(mx<-r1*.5||mx>VW+r1*.5||my<-r1*.5||my>VH+r1*.5)continue;
       const src=TILES[tile.k], off=(TW-VIEW)/2*(1+Math.sin(t*.25+tile.ph));
-      const w=r1*aw/STRIPS*1.06;
-      for(let s2=0;s2<STRIPS;s2++){
-        const ang=a0+(s2+.5)/STRIPS*aw, c=Math.cos(ang), sn=Math.sin(ang);
+      // far panels are too small for the curve to show: fewer strips there
+      const ns=r1<VW*.3?1:r1<VW*.6?Math.ceil(STRIPS/2):STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.06;
+      for(let s2=0;s2<ns;s2++){
+        const ang=a0+(s2+.5)/ns*aw, c=Math.cos(ang), sn=Math.sin(ang);
         // local axes: x along the curve, y pointing out from the centre (leaning with scroll speed)
         const lx=Math.cos(ang+Math.PI/2+sk), ly=Math.sin(ang+Math.PI/2+sk);
-        tg.setTransform(DPR*lx,DPR*ly,DPR*c,DPR*sn,DPR*(cx+c*r0),DPR*(cy+sn*r0));
-        tg.drawImage(src,off+s2*sw,0,sw+.6,TH,-w/2,0,w,h);
+        tg.setTransform(TD*lx,TD*ly,TD*c,TD*sn,TD*(cx+c*r0),TD*(cy+sn*r0));
+        tg.drawImage(src,off+s2*ssw,0,ssw+.6,TH,-w/2,0,w,h);
       }
-      tg.setTransform(DPR,0,0,DPR,0,0);
+      tg.setTransform(TD,0,0,TD,0,0);
+      if(PHONE||r1<70)continue;
       tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
       tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.stroke();
     }
   }
-  tg.globalAlpha=1;tg.setTransform(DPR,0,0,DPR,0,0);
+  tg.globalAlpha=1;tg.setTransform(TD,0,0,TD,0,0);
   const v=tg.createRadialGradient(cx,cy,0,cx,cy,R*.7);v.addColorStop(0,'rgba(7,11,18,.9)');v.addColorStop(1,'rgba(7,11,18,0)');
   tg.fillStyle=v;tg.fillRect(0,0,VW,VH);
 }
@@ -738,7 +742,7 @@ function frame(now){
   if(heroVisible){
     prog=heroProgress();
     const dp=prog-lastProg;lastProg=prog;
-    if(!reduce){spin+=dp*7;lean+=(clamp(dp*28,-.45,.45)-lean)*.1}
+    if(!reduce){spin+=dp*3.5;lean+=(clamp(dp*14,-.22,.22)-lean)*.08}
     camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
     const t=reduce?0:(now-t0)/1000;
     drawTunnel(t,1-ss(.62,.88,prog)*.9);
