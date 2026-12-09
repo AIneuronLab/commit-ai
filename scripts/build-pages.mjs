@@ -244,7 +244,7 @@ function serviceMain(id, lang) {
 ${cases.length ? `
 <section class="blk"><div class="wrap">
   <span class="eyebrow">${esc(ui.examples)}</span><h2>${esc(ui.examplesTitle)}</h2>
-  ${cases.map((c) => `<article class="case glass"><img src="/assets/${c.img}" alt="${esc(c.title)}" width="960" height="600" loading="lazy"><div><span class="who">${esc(c.client)} · ${esc(c.year)}</span><h3>${esc(c.title)}</h3><span class="res">${esc(c.result)}</span><p>${esc(c.desc)}</p>${c.url ? `<a class="btn btn-ghost" href="${c.url}" target="_blank" rel="noopener noreferrer">${esc(ui.visit)} ↗</a>` : ''}</div></article>`).join('')}
+  ${cases.map((c) => `<article class="case glass"><img src="/assets/${c.img}" alt="${esc(c.title)}" width="960" height="600" loading="lazy"><div><span class="who">${esc(c.client)} · ${esc(c.year)}</span><h3>${esc(c.title)}</h3><span class="res">${esc(c.result)}</span><p>${esc(c.desc)}</p>${c.url ? `<a class="btn btn-ghost" href="${c.url}" target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>${esc(ui.visit)}</a>` : ''}</div></article>`).join('')}
 </div></section>` : ''}
 
 <section class="blk"><div class="wrap">

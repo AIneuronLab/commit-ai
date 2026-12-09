@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://commitai.dev/</loc></url>
-  <url><loc>https://commitai.dev/mentions-legales</loc></url>
-  <url><loc>https://commitai.dev/confidentialite</loc></url>
-  <url><loc>https://commitai.dev/legal-notice</loc></url>
-  <url><loc>https://commitai.dev/privacy</loc></url>
-  <url><loc>https://commitai.dev/services/sites-web</loc></url>
-  <url><loc>https://commitai.dev/services/automatisation-ia</loc></url>
-  <url><loc>https://commitai.dev/services/applications-mobiles</loc></url>
-  <url><loc>https://commitai.dev/services/backend-api</loc></url>
-  <url><loc>https://commitai.dev/services/websites</loc></url>
-  <url><loc>https://commitai.dev/services/automation-ai</loc></url>
-  <url><loc>https://commitai.dev/services/mobile-apps</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://commitai.dev/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://commitai.dev/mentions-legales</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/mentions-legales"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/legal-notice"/></url>
+  <url><loc>https://commitai.dev/legal-notice</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/mentions-legales"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/legal-notice"/></url>
+  <url><loc>https://commitai.dev/confidentialite</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/confidentialite"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/privacy"/></url>
+  <url><loc>https://commitai.dev/privacy</loc><lastmod>2026-12-09</lastmod><priority>0.3</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/confidentialite"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/privacy"/></url>
+  <url><loc>https://commitai.dev/services/sites-web</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/sites-web"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/websites"/></url>
+  <url><loc>https://commitai.dev/services/websites</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/sites-web"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/websites"/></url>
+  <url><loc>https://commitai.dev/services/automatisation-ia</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/automatisation-ia"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/automation-ai"/></url>
+  <url><loc>https://commitai.dev/services/automation-ai</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/automatisation-ia"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/automation-ai"/></url>
+  <url><loc>https://commitai.dev/services/applications-mobiles</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/applications-mobiles"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/mobile-apps"/></url>
+  <url><loc>https://commitai.dev/services/mobile-apps</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="fr" href="https://commitai.dev/services/applications-mobiles"/><xhtml:link rel="alternate" hreflang="en" href="https://commitai.dev/services/mobile-apps"/></url>
+  <url><loc>https://commitai.dev/services/backend-api</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
 </urlset>

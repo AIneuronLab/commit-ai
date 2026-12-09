@@ -13,6 +13,10 @@
 <meta property="og:url" content="https://commitai.dev/">
 <meta property="og:image" content="https://commitai.dev/assets/portrait.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Commit AI">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://commitai.dev/#business","name":"Commit AI","url":"https://commitai.dev/","image":"https://commitai.dev/assets/portrait.jpg","logo":"https://commitai.dev/assets/logo.svg","description":"Création de sites web, applications mobiles, API, chatbots IA et automatisation à Dakar, Sénégal.","email":"commit.ai@outlook.com","telephone":"+221789592097","address":{"@type":"PostalAddress","addressLocality":"Dakar","addressCountry":"SN"},"areaServed":[{"@type":"Country","name":"Sénégal"},{"@type":"Place","name":"Afrique de l’Ouest"}],"founder":{"@type":"Person","name":"Anthony Mboumba Ikapi","jobTitle":"Ingénieur IA & développeur"},"sameAs":["https://linkedin.com/in/anthony-mboumba-ikapi","https://github.com/AIneuronLab","https://www.instagram.com/developement_web_commit_ai/"],"knowsLanguage":["fr","en"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Packs","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Site vitrine","url":"https://commitai.dev/services/sites-web"},"priceSpecification":{"@type":"PriceSpecification","minPrice":300000,"priceCurrency":"XOF"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Site + back-office","url":"https://commitai.dev/services/sites-web"},"priceSpecification":{"@type":"PriceSpecification","minPrice":750000,"priceCurrency":"XOF"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Application mobile","url":"https://commitai.dev/services/applications-mobiles"},"priceSpecification":{"@type":"PriceSpecification","minPrice":1500000,"priceCurrency":"XOF"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Chatbot IA","url":"https://commitai.dev/services/automatisation-ia"},"priceSpecification":{"@type":"PriceSpecification","minPrice":900000,"priceCurrency":"XOF"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automatisation & tableaux de bord","url":"https://commitai.dev/services/automatisation-ia"},"priceSpecification":{"@type":"PriceSpecification","minPrice":400000,"priceCurrency":"XOF"}}]}}</script>
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -24,8 +28,8 @@
   // pick the language before first paint: saved choice, else the browser's language
   // a reload always opens at the top (with the dive animation), on every browser
   if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);
-  // ?lang=fr|en (old shared links), then the saved choice, then the browser's language
-  (function(){var l=new URLSearchParams(location.search).get('lang');if(l!=='fr'&&l!=='en'){try{l=localStorage.getItem('ca-lang')}catch(e){}}if(l!=='fr'&&l!=='en')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l})();
+  // ?lang=fr|en (old shared links), then the saved choice, then French for search engines, then the browser's language
+  (function(){var l=new URLSearchParams(location.search).get('lang');if(l!=='fr'&&l!=='en'){try{l=localStorage.getItem('ca-lang')}catch(e){}}if(l!=='fr'&&l!=='en')l=/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent||'')||/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l})();
 </script>
 <style>
 :root{
@@ -928,7 +932,7 @@ function setWork(i,force){if(i===cur&&!force)return;cur=i;
     $('#wcount').textContent=`0${i+1} / 0${NW}`;$('#wname').textContent=w.title;$('#wres').textContent=w.result;
     $('#wdesc').textContent=`${w.client} · ${w.desc}`;
     $('#wtags').innerHTML=[T().services.items[w.service].title,w.year].map(t=>`<span>${esc(t)}</span>`).join('');
-    $('#wacts').innerHTML=(w.url?`<a class="btn btn-light" href="${w.url}" target="_blank" rel="noopener noreferrer">${esc(W.visit)} ↗</a><a class="btn btn-ghost" href="#contact">${esc(W.similar)}</a>`:`<a class="btn btn-light" href="#contact">${esc(W.similar)}</a>`);
+    $('#wacts').innerHTML=(w.url?`<a class="btn btn-light" href="${w.url}" target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>${esc(W.visit)}</a><a class="btn btn-ghost" href="#contact">${esc(W.similar)}</a>`:`<a class="btn btn-light" href="#contact">${esc(W.similar)}</a>`);
     device.classList.remove('flip');
   };
   if(force||reduce){apply();return}
