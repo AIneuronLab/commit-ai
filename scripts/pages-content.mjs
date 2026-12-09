@@ -1,6 +1,6 @@
 /**
  * Text of the pages besides the home page (legal notice, privacy policy, the four service pages), French and
- * English. Copied from main (src/legal/content.ts, src/services/content.ts, src/i18n serviceUi / legal), with
+ * English. Originally copied from the v1 React app (legal, services and i18n texts), with
  * "Commit·AI" written "Commit AI" and the legal notice's third-party list and the privacy policy's storage
  * paragraph matched to what this site actually uses. The home page's text is in redesign/assets/content.js.
  * After a change, run `npm run pages` (the build runs it too).

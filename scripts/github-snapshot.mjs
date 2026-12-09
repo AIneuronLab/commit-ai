@@ -1,12 +1,12 @@
-// Fetches the GitHub contribution count once, at build time, and stores it in src/data/github.json.
+// Fetches the GitHub contribution count once, at build time, and stores it in data/github.json.
 // Visitors' browsers then contact no third party for it. If the service is unreachable, the build keeps
 // the last stored value instead of failing.
 // Usage: node scripts/github-snapshot.mjs   (run automatically before `npm run build`)
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const USER = 'AIneuronLab'; // same as SITE.github.user in src/data/site.ts (a plain script cannot import the .ts file)
+const USER = 'AIneuronLab';
 const URL_CONTRIB = `https://github-contributions-api.jogruber.de/v4/${USER}?y=last`;
-const FILE = new URL('../src/data/github.json', import.meta.url);
+const FILE = new URL('../data/github.json', import.meta.url);
 
 /** The last-year total from the contributions service's answer, or null if it has none. */
 export function contributionsFrom(json) {

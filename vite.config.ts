@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 
+// The site is the static redesign/ folder: `npm run dev` serves it at http://localhost:5173.
+// `npm run build` (scripts/build-site.mjs) produces dist/, which Cloudflare publishes.
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  root: 'redesign',
+  build: { outDir: '../dist', emptyOutDir: true },
 });
