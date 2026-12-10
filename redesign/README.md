@@ -13,6 +13,8 @@ The site Cloudflare publishes since v2: plain HTML/CSS/JS, no build step, no dep
   the `VITE_WEB3FORMS_KEY` build variable over it. Empty, the form opens the visitor's mail app instead.
 - `_headers`, `robots.txt`, `sitemap.xml`: published as is.
 - Fonts are self-hosted in `assets/fonts/` (`assets/fonts.css`), no request to Google.
+- Smooth scrolling: `assets/vendor/lenis.min.js` (Lenis 1.3.30, MIT), self-hosted. To update it: `npm install -D lenis@latest`,
+  then copy `node_modules/lenis/dist/lenis.min.js` over it.
 - Tunnel pictures in `assets/tunnel/` are free-license photos from Unsplash (tech only). Screenshots, portrait,
   stack icons and browser icons come from this repo's `public/`.
 

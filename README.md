@@ -19,7 +19,7 @@ Aperçu local : `npm run dev`, puis http://localhost:5173. Les adresses sans `.h
 | Mentions légales, confidentialité (mettre à jour `UPDATED`), textes des pages services | `scripts/pages-content.mjs`, puis `npm run pages` |
 | Mise en page et animations de l'accueil | `redesign/index.html` |
 | Mise en page des pages légales, services et 404 | `scripts/build-pages.mjs`, puis `npm run pages` |
-| Photos du tunnel (Unsplash, tech uniquement) | `redesign/assets/tunnel/` et la liste `SKIP` dans `redesign/index.html` |
+| Photos du tunnel (Unsplash, tech uniquement) | `redesign/assets/tunnel/` et la liste `SKIP` dans `redesign/index.html`, puis `npm run atlas` (macOS) pour refaire `atlas-2048.webp` et `atlas-1024.webp` |
 | Clé Web3Forms en local | `redesign/assets/config.js` (en production, la variable de build `VITE_WEB3FORMS_KEY` la remplace) |
 | Cache et en-têtes de sécurité | `redesign/_headers` |
 

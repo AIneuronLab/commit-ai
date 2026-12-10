@@ -34,25 +34,23 @@ header nav{display:flex;gap:22px;font-size:13px;color:#d9e1ec}header nav a{opaci
 .hd-r{display:flex;gap:10px;align-items:center}.lang{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:99px}
 .hd-r .btn{min-height:36px;padding:0 16px;font-size:13px}
 @media(max-width:900px){header nav{display:none}}@media(max-width:620px){header{padding:12px 16px}.hd-r .btn{display:none}.wrap{width:calc(100% - 32px)}}
-.hero{padding:80px 0 70px;background:radial-gradient(ellipse 60% 70% at 85% 10%,rgba(29,99,216,.28),transparent 70%)}
 .back{display:flex;width:max-content;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:34px}.back:hover{color:#fff}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.03em;margin:14px 0 22px}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.025em;margin:12px 0 14px}
 .lead{font-size:18px;color:var(--soft);max-width:660px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
 .glass{border:1px solid rgba(255,255,255,.1);border-radius:24px;background:rgba(255,255,255,.03)}
-.tools{padding:22px}.tools ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.tools li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14px;font-weight:500;min-width:0}
 .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#f4f7fc;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:#0b1f3f}.ic img{width:22px;height:22px}
 section.blk{padding:80px 0;border-top:1px solid var(--line)}
-.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:34px}
-.card{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0e1521,#0a101a);display:flex;flex-direction:column;gap:10px}
-.card .n{font-family:var(--mono);font-size:12px;color:var(--azure)}.card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05}.card p{font-size:14.5px;color:var(--soft)}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px;margin-top:20px}
-.case img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;display:block}
-.case .res{display:inline-flex;font-size:12.5px;color:var(--mint);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:4px 12px;margin:10px 0 12px}
-.case h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:1}.case p{color:var(--soft);font-size:15px;margin-bottom:16px}.case .who{font-size:13px;color:var(--muted)}
+/* projects: side by side and full width, each screenshot shown whole (no crop) */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.cases.one{grid-template-columns:1fr}
+.case{display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px}
+.cases.one .case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:28px;padding:14px}
+.case>div{padding:0 6px}
+.case img{width:100%;height:auto;border-radius:12px;display:block;background:#0e1521}
+.case .res{display:inline-flex;font-size:12px;color:var(--mint);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:3px 11px;margin:8px 0 10px}
+.case h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1}.case p{color:var(--soft);font-size:14.5px;margin-bottom:14px}.case .who{font-size:13px;color:var(--muted)}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:34px}
 .pack{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(180deg,#0e1521,#0a101a);display:flex;flex-direction:column;gap:12px}
 .pack.hot{border-color:rgba(29,99,216,.6);background:linear-gradient(180deg,#0b1f3f,#0a101a)}
@@ -61,13 +59,9 @@ section.blk{padding:80px 0;border-top:1px solid var(--line)}
 .pack .price{font-family:var(--serif);font-size:38px;line-height:1;letter-spacing:-.03em}.pack .price .from{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .pack .price small{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin-left:6px}
 .pack ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.pack li{font-size:14px;color:var(--soft);padding-left:20px;position:relative}.pack li:before{content:"✓";position:absolute;left:0;color:var(--mint);font-size:12px}
-.plead{color:var(--soft);font-size:15px;max-width:640px}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-.steps li{padding:26px;border-radius:20px}.steps .num{font-family:var(--serif);font-size:56px;line-height:.9;color:var(--azure)}.steps h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:10px 0 8px}.steps p{color:var(--soft);font-size:14.5px}
-.promise{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.promise li{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14.5px;font-weight:500}.promise .fi{color:var(--mint);margin-top:2px;flex:none}
 .cta{padding:100px 0;text-align:center;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(74,138,240,.18),transparent 70%),linear-gradient(180deg,#070b12,#0b1f3f 60%,#070b12)}
 .cta h2{font-size:clamp(42px,6.4vw,84px)}.cta p{color:var(--soft);font-size:18px;max-width:540px;margin:0 auto}.cta .acts{justify-content:center}
-.next{display:flex;align-items:center;gap:16px;padding:22px 24px;margin:60px auto 0}.next span{display:flex;flex-direction:column;flex:1}.next small{font-size:13px;color:var(--muted)}.next b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}.next:hover{border-color:rgba(141,185,255,.35)}
+.next{display:flex;align-items:center;gap:16px;padding:22px 24px;margin:60px auto 0;text-align:left;max-width:720px}.next span{display:flex;flex-direction:column;flex:1}.next small{font-size:13px;color:var(--muted)}.next b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05}.next:hover{border-color:rgba(141,185,255,.35)}
 .doc{padding:80px 0 100px}.doc .upd{display:block;margin-top:18px}
 .doc section{display:grid;grid-template-columns:240px 1fr;gap:36px;padding:30px 0;border-top:1px solid var(--line)}
 .doc h2{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.35;letter-spacing:0;margin:0;display:flex;gap:12px}.doc h2 span{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);padding-top:3px}
@@ -80,8 +74,93 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
 .fgrid ul{list-style:none;display:flex;flex-direction:column;gap:10px}.fgrid a{color:var(--soft)}.fgrid a:hover{color:#fff}
 .fico li,.fico a{display:flex;align-items:center;gap:10px}.fico .fi{flex:none;color:var(--accent);opacity:.85}
 .fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px}.fbot nav{display:flex;gap:20px;flex-wrap:wrap}.fbot a:hover{color:#fff}
-@media(max-width:900px){.hgrid,.case{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.promise{grid-template-columns:1fr}.doc section{grid-template-columns:1fr;gap:12px}.fgrid{grid-template-columns:1fr 1fr;gap:36px 24px}.fgrid>div:first-child{grid-column:1/-1}.hero{padding:56px 0}section.blk{padding:64px 0}}
-@media(max-width:620px){.fgrid>div:nth-child(3){grid-column:1/-1;order:5}.fbot{flex-direction:column;gap:14px}.tools li{font-size:13px;gap:8px;padding:8px}.ic{width:30px;height:30px}.ic img{width:18px;height:18px}.acts .btn{flex:1;padding:0 14px;white-space:nowrap}}
+@media(max-width:900px){.cases,.cases.one .case{grid-template-columns:1fr}.doc section{grid-template-columns:1fr;gap:12px}.fgrid{grid-template-columns:1fr 1fr;gap:36px 24px}.fgrid>div:first-child{grid-column:1/-1}section.blk{padding:64px 0}}
+@media(max-width:620px){.fgrid>div:nth-child(3){grid-column:1/-1;order:5}.fbot{flex-direction:column;gap:14px}.acts .btn{flex:1;padding:0 14px;white-space:nowrap}}
+.svc-page h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+.shero{position:relative;padding:64px 0 96px;overflow:hidden;background:radial-gradient(ellipse 55% 70% at 88% 18%,rgba(29,99,216,.32),transparent 70%)}
+.shero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 35%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 75% 35%,#000,transparent 75%)}
+.shero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.tag{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.tag b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(141,185,255,.35);border-radius:99px;padding:5px 12px}
+.shero h1{font-size:clamp(40px,5.3vw,72px);max-width:15ch}
+/* hero illustrations */
+.ill{position:relative;aspect-ratio:5/4;width:100%;max-width:520px;justify-self:end;perspective:1200px}
+.ill>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.win{position:absolute;inset:4% 6% 12% 0;border-radius:18px;background:#0e1521;border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 100px -30px rgba(0,0,0,.9);overflow:hidden;transform:rotateY(-10deg) rotateX(4deg);transform-origin:left center}
+.wbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}.wbar i{width:8px;height:8px;border-radius:50%;background:#2a3445}
+.wbar span{margin-left:10px;flex:1;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:rgba(255,255,255,.05);border-radius:99px;padding:4px 10px}
+.wbody{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;height:calc(100% - 38px)}
+.wimg{border-radius:12px;background:linear-gradient(160deg,#4a8af0 0%,#1d63d8 35%,#0b1f3f 75%),#0b1f3f;position:relative;overflow:hidden}
+.wimg:after{content:"";position:absolute;left:-10%;right:-10%;bottom:18%;height:30%;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.35),transparent 60%);filter:blur(2px)}
+.wcol{display:flex;flex-direction:column;gap:8px;min-width:0}.wcol b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1}
+.wcol s{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.12)}.wcol s.sh{width:65%}
+.wcol small{margin-top:6px;font-size:10.5px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.08)}.cal i.off{background:rgba(255,255,255,.03)}.cal i.on{background:#1d63d8;box-shadow:0 0 0 2px rgba(141,185,255,.5)}
+.wbtn{margin-top:auto;align-self:flex-start;font-size:11px;font-weight:600;color:#fff;background:#1d63d8;border-radius:99px;padding:7px 14px}
+.toast{position:absolute;right:0;bottom:4%;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;background:rgba(11,20,34,.92);border:1px solid rgba(52,211,153,.35);font-size:13px;font-weight:500;box-shadow:0 20px 40px -12px rgba(0,0,0,.8)}
+.toast .fi{color:var(--mint)}
+.ill-web .toast{animation:rise .9s .5s cubic-bezier(.2,.7,.2,1) both,bob 4s 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ill-flow{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding:0 6%}
+.when{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid rgba(141,185,255,.3);border-radius:99px;padding:6px 12px}
+.node{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#0e1521,#0a101a);border:1px solid var(--line)}
+.node.ai{border-color:rgba(29,99,216,.6);background:linear-gradient(180deg,#0b1f3f,#0a101a);margin-left:10%}
+.node .ico{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(141,185,255,.1);color:var(--accent)}
+.node b{display:block;font-weight:500;font-size:15px}.node small{font-size:12.5px;color:var(--muted)}
+.link{position:relative;height:30px;margin-left:38px;width:2px;background:repeating-linear-gradient(180deg,rgba(141,185,255,.35) 0 4px,transparent 4px 8px)}
+.link i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:flow 1.8s linear infinite}
+.link+.node+.link i{animation-delay:.9s}
+@keyframes flow{from{top:-4px;opacity:0}20%{opacity:1}80%{opacity:1}to{top:26px;opacity:0}}
+.ill-phone{display:flex;align-items:center;justify-content:center}
+.phone{position:relative;height:100%;aspect-ratio:9/17;border-radius:36px;padding:10px;background:#111824;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),inset 0 0 0 4px #0a0f18;transform:rotate(-6deg)}
+.notch{position:absolute;left:50%;top:14px;width:30%;height:16px;border-radius:99px;background:#05080d;transform:translateX(-50%);z-index:2}
+.pscr{height:100%;border-radius:28px;background:linear-gradient(180deg,#0b1f3f,#0a101a 45%);padding:40px 12px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}.ptop b{font-family:var(--serif);font-weight:400;font-size:20px}
+.off{font-size:9px;font-weight:600;letter-spacing:.04em;color:#0b1f3f;background:#f7c77e;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.row i{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4a8af0,#1d63d8)}.row i.d1{background:linear-gradient(135deg,#34d399,#0f766e)}.row i.d2{background:rgba(255,255,255,.1)}
+.row b{display:block;font-size:12px;font-weight:600}.row small{font-size:10.5px;color:var(--muted)}
+.sync{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--muted)}.sync .fi{width:12px;height:12px;color:var(--accent);animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ill-code{display:flex;align-items:center}
+.cw{width:100%;border-radius:16px;background:rgba(9,14,25,.96);border:1px solid rgba(141,185,255,.22);box-shadow:0 50px 100px -30px rgba(0,0,0,.9);overflow:hidden;transform:rotateY(-10deg) rotateX(4deg)}
+.cwb{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid rgba(141,185,255,.14);background:rgba(255,255,255,.025)}.cwb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.cwb i:nth-child(2){background:#febc2e}.cwb i:nth-child(3){background:#28c840}
+.cwb span{margin-left:10px;font-family:var(--mono);font-size:11px;color:#e6edf6;background:rgba(141,185,255,.1);border-radius:6px;padding:3px 9px}
+.cw pre{margin:0;padding:18px 20px 22px;font-family:var(--mono);font-size:clamp(11px,1.05vw,13.5px);line-height:1.75;color:#c9d1dd;white-space:pre-wrap;overflow-wrap:anywhere}
+.cw .k{color:#8db9ff}.cw .s{color:#9be7c4}.cw .n{color:#f7c77e}.cw .m{color:#34d399;font-weight:600}.cw .u{color:#e6edf6}
+.cw .ok{padding:0 .5em;border-radius:5px;background:rgba(52,211,153,.14);color:#34d399;font-weight:500}
+/* sections */
+.svc-page section.blk h2{max-width:22ch}
+.pains{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.pains li{position:relative;padding:26px 24px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.pains li:before{counter-increment:p;content:"0" counter(p);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#f7a07e;margin-bottom:18px}
+.pains h3{font-size:26px;line-height:1.05;margin-bottom:10px}.pains p{color:var(--soft);font-size:14.5px}
+.bento{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+.bento li{position:relative;overflow:hidden;padding:28px;min-height:200px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1521,#0a101a);display:flex;flex-direction:column;gap:10px}
+.bento li:nth-child(1),.bento li:nth-child(4){background:linear-gradient(180deg,#0b1f3f,#0a101a);border-color:rgba(29,99,216,.45)}
+.bento li:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:20px 20px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%)}
+.bento .n{font-family:var(--serif);font-size:52px;line-height:.85;color:var(--azure)}
+.bento h3{margin-top:auto;font-size:clamp(26px,2.4vw,32px);line-height:1}.bento p{color:var(--soft);font-size:15px;max-width:440px}
+.toolrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}.toolrow .eyebrow{margin-right:6px}
+.tool{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line2);font-size:13.5px;font-weight:500}
+.tool .ic{width:28px;height:28px;border-radius:99px;font-size:10px}.tool .ic img{width:16px;height:16px}
+.tline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px;position:relative}
+.tline:before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:linear-gradient(90deg,var(--accent),rgba(141,185,255,.15))}
+.tline .dot{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid rgba(141,185,255,.45);font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:20px}
+.tline li:first-child .dot{background:#1d63d8;border-color:#1d63d8;color:#fff}
+.tline h3{font-size:26px;line-height:1.05;margin-bottom:8px}.tline p{color:var(--soft);font-size:14.5px}
+.plead{color:var(--fg);font-family:var(--serif);font-size:clamp(26px,2.8vw,36px);line-height:1.12;letter-spacing:-.015em;max-width:30ch;margin-top:12px}
+.faqgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}.faqgrid .btn{margin-top:10px}
+.qas details{border-top:1px solid var(--line)}.qas details:last-child{border-bottom:1px solid var(--line)}
+.qas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-family:var(--serif);font-size:clamp(20px,1.8vw,24px);line-height:1.2}
+.qas summary::-webkit-details-marker{display:none}
+.pm{flex:none;position:relative;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);transition:transform .4s,background .3s,border-color .3s}
+.pm:before,.pm:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:#fff;transform:translate(-50%,-50%)}.pm:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+details[open] .pm{background:#1d63d8;border-color:#1d63d8;transform:rotate(180deg)}details[open] .pm:after{transform:translate(-50%,-50%) rotate(0)}
+.qas details p{padding:0 48px 22px 0;color:var(--soft);font-size:16px}
+@media(max-width:900px){.shero .wrap{grid-template-columns:1fr;gap:40px}.ill{justify-self:center;max-width:460px}.pains{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.bento li{min-height:0}.tline{grid-template-columns:1fr 1fr;row-gap:34px}.tline:before{display:none}.faqgrid{grid-template-columns:1fr;gap:16px}.qas details p{padding-right:0}}
+@media(max-width:560px){.tline{grid-template-columns:1fr}.shero{padding:40px 0 64px}.ill-phone,.ill-web{aspect-ratio:1/1}.wcol b{font-size:18px}.wbody{grid-template-columns:.8fr 1.2fr}.toast{bottom:-3%;padding:10px 14px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.ill *,.ill>*{animation:none!important}}
 [data-l]{display:none}html[lang=fr] [data-l=fr],html[lang=en] [data-l=en]{display:contents}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
 </head>
@@ -91,41 +170,62 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
   <nav aria-label="Navigation principale"><a href="/#services">Services</a><a href="/#work-head">Réalisations</a><a href="/#process">Méthode</a><a href="/#tarifs">Tarifs</a><a href="/#journey">À propos</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
   <div class="hd-r"><button class="lang" type="button" data-toggle-lang aria-label="EN — Switch to English">EN</button><a class="btn btn-light" href="/#contact">Démarrer un projet</a></div>
 </header>
-<main>
-<section class="hero"><div class="wrap hgrid">
+<main class="svc-page">
+<section class="shero"><div class="wrap">
   <div>
     <a class="back" href="/#services"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tous les services</a>
-    <span class="eyebrow">Service 04</span>
-    <h1>Backend &amp; API</h1>
-    <p class="lead">Des API REST sécurisées et documentées qui relient vos outils entre eux, servent vos applications et vos modèles d’IA, et tiennent la charge en production.</p>
+    <span class="tag"><b>Service 04</b><span class="eyebrow">Backend &amp; API</span></span>
+    <h1>Le moteur invisible qui relie vos outils.</h1>
+    <p class="lead">Une API bien conçue fait circuler les données entre vos applications, vos partenaires et vos modèles d’IA, sans ressaisie et sans surprise en production.</p>
     <div class="acts"><a class="btn btn-light" href="/#contact">Démarrer un projet<svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Bonjour%20Anthony%2C%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>WhatsApp</a></div>
   </div>
-  <div class="glass tools"><span class="eyebrow">Les outils</span><ul><li><span class="ic"><img src="/assets/stack/fastapi-original.svg" alt="" width="22" height="22" loading="lazy"></span>FastAPI</li><li><span class="ic"><img src="/assets/stack/flask-original.svg" alt="" width="22" height="22" loading="lazy"></span>Flask</li><li><span class="ic"><img src="/assets/stack/nestjs-plain.svg" alt="" width="22" height="22" loading="lazy"></span>NestJS</li><li><span class="ic"><img src="/assets/stack/spring-original.svg" alt="" width="22" height="22" loading="lazy"></span>Spring Boot</li><li><span class="ic"><img src="/assets/stack/docker-original.svg" alt="" width="22" height="22" loading="lazy"></span>Docker</li><li><span class="ic"><img src="/assets/stack/linux-original.svg" alt="" width="22" height="22" loading="lazy"></span>Linux</li></ul></div>
+  <div class="ill ill-code" aria-hidden="true"><div class="cw">
+  <div class="cwb"><i></i><i></i><i></i><span>commandes.http</span></div>
+  <pre><span class="m">GET</span> <span class="u">/v1/commandes?statut=payee</span>
+
+<span class="u">HTTP/1.1</span> <span class="ok">200 OK</span>
+[
+  { <span class="k">"id"</span>: <span class="n">1042</span>,
+    <span class="k">"client"</span>: <span class="s">&quot;Awa D.&quot;</span>,
+    <span class="k">"montant"</span>: <span class="n">25000</span>,
+    <span class="k">"statut"</span>: <span class="s">&quot;payée&quot;</span> }
+]</pre>
+</div></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">Ce que je construis</span><h2>Concrètement, je construis :</h2>
-  <ul class="cards"><li class="card"><span class="n">01</span><h3>API REST documentées</h3><p>Chaque route décrite (Swagger), pour que vos équipes et vos partenaires s’y branchent facilement.</p></li><li class="card"><span class="n">02</span><h3>Intégrations</h3><p>Vos outils reliés entre eux : paiement, e-mail, tableurs, logiciels métier.</p></li><li class="card"><span class="n">03</span><h3>Service de modèles d’IA</h3><p>Vos modèles exposés derrière une API simple, prête pour vos applications.</p></li><li class="card"><span class="n">04</span><h3>Mise en production</h3><p>Déploiement en conteneurs, accès sécurisés, et une solution qui tient la charge.</p></li></ul>
+  <span class="eyebrow">Pour qui</span><h2>Quand vos données tournent en rond entre vos outils.</h2>
+  <ol class="pains"><li><h3>Vos logiciels ne se parlent pas</h3><p>Les mêmes informations sont saisies dans trois outils, et elles finissent par ne plus correspondre.</p></li><li><h3>Un modèle d’IA qui ne sort pas du notebook</h3><p>Il fonctionne sur la machine de son auteur, mais aucune application ne peut s’en servir.</p></li><li><h3>Un système existant difficile à faire évoluer</h3><p>Il soutient l’activité, mais chaque évolution devient risquée faute de documentation.</p></li></ol>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">Réalisé pour de vrai</span><h2>Des projets réels, en production ou livrés.</h2>
-  <article class="case glass"><img src="/assets/agent-cultures.webp" alt="Agent IA de diagnostic des cultures" width="960" height="600" loading="lazy"><div><span class="who">Réalisé chez SOTILMA · 2026</span><h3>Agent IA de diagnostic des cultures</h3><span class="res">API d’IA, la maladie reconnue sur une photo</span><p>On envoie la photo d’une feuille à l’API : l’agent IA détecte la maladie et renvoie des conseils de traitement et d’irrigation, prêts à être affichés par n’importe quelle application.</p></div></article>
+  <span class="eyebrow">Ce que je construis</span><h2>Des fondations sur lesquelles vos applications s’appuient.</h2>
+  <ul class="bento"><li><span class="n">01</span><h3>API REST documentées</h3><p>Chaque route décrite avec Swagger, pour que vos équipes et vos partenaires s’y branchent sans vous appeler.</p></li><li><span class="n">02</span><h3>Intégrations</h3><p>Paiement, e-mail, tableurs, logiciels métier : vos outils échangent leurs données automatiquement.</p></li><li><span class="n">03</span><h3>L’IA en service</h3><p>Vos modèles exposés derrière une API simple, prête à être appelée par n’importe quelle application.</p></li><li><span class="n">04</span><h3>Une production solide</h3><p>Accès authentifiés, journaux et sauvegardes : une API qui tient la charge et que l’on peut suivre.</p></li></ul>
+  <div class="toolrow"><span class="eyebrow">Avec</span><span class="tool"><span class="ic"><img src="/assets/stack/fastapi-original.svg" alt="" width="18" height="18" loading="lazy"></span>FastAPI</span><span class="tool"><span class="ic"><img src="/assets/stack/flask-original.svg" alt="" width="18" height="18" loading="lazy"></span>Flask</span><span class="tool"><span class="ic"><img src="/assets/stack/nestjs-plain.svg" alt="" width="18" height="18" loading="lazy"></span>NestJS</span><span class="tool"><span class="ic"><img src="/assets/stack/spring-original.svg" alt="" width="18" height="18" loading="lazy"></span>Spring Boot</span><span class="tool"><span class="ic"><img src="/assets/stack/docker-original.svg" alt="" width="18" height="18" loading="lazy"></span>Docker</span><span class="tool"><span class="ic"><img src="/assets/stack/linux-original.svg" alt="" width="18" height="18" loading="lazy"></span>Linux</span></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">Tarifs 2026</span><h2>Des packs clairs, tout compris</h2><p class="plead">Maquette, développement, tests, mise en ligne, 1<sup>er</sup> mois d’hébergement et nom de domaine la 1<sup>re</sup> année. Prix ferme après un appel gratuit.</p>
+  <span class="eyebrow">Déroulé</span><h2>De la carte de vos systèmes à l’API en production.</h2>
+  <ol class="tline"><li><span class="dot">01</span><h3>Cartographie</h3><p>Quels systèmes, quelles données, qui appelle quoi : tout est posé par écrit.</p></li><li><span class="dot">02</span><h3>Contrat d’API</h3><p>Routes et formats définis avant d’être codés, pour que chaque équipe puisse s’y préparer.</p></li><li><span class="dot">03</span><h3>Développement et tests</h3><p>Chaque route est testée, sur un environnement que vos équipes peuvent appeler.</p></li><li><span class="dot">04</span><h3>Mise en production</h3><p>Déploiement, puis remise de la documentation et des accès.</p></li></ol>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <span class="eyebrow">Réalisations</span>
+  <div class="cases one"><article class="case glass"><img src="/assets/agent-cultures.webp" alt="Agent IA de diagnostic des cultures" width="960" height="600" loading="lazy"><div><span class="who">Réalisé chez SOTILMA · 2026</span><h3>Agent IA de diagnostic des cultures</h3><span class="res">API d’IA : détection de maladie sur photo</span><p>On envoie la photo d’une feuille à l’API : l’agent IA détecte la maladie et renvoie des conseils de traitement et d’irrigation, prêts à être affichés par n’importe quelle application.</p></div></article></div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <span class="eyebrow">Tarifs 2026</span><p class="plead">Chaque API est chiffrée sur devis, après un appel gratuit pour cartographier vos systèmes.</p>
   <div class="packs"><article class="pack"><div class="top"><span>06</span><span>Sur devis</span></div><h3>Sur mesure</h3><div class="for">Modèles d’IA, plateformes complexes, renfort d’équipe</div><div class="price">Sur devis<small>Parlons-en</small></div><ul><li>Vision, prédiction, IA générative</li><li>Intégration à votre système</li><li>Renfort backend ou IA</li><li>Support selon contrat</li></ul></article></div>
 </div></section>
 
-<section class="blk"><div class="wrap">
-  <span class="eyebrow">Comment ça se passe</span><h2>Un processus simple et transparent.</h2><p class="plead">Vous savez à chaque étape ce qui est fait et ce qui vient ensuite.</p>
-  <ol class="steps"><li class="glass"><span class="num">01</span><span class="eyebrow" style="display:block;margin-top:10px">Étape 1 · Écoute</span><h3>Premier échange</h3><p>Vous décrivez par message ou sur WhatsApp ce qui vous fait perdre du temps. Je vous dis franchement si je peux aider, et comment.</p></li><li class="glass"><span class="num">02</span><span class="eyebrow" style="display:block;margin-top:10px">Étape 2 · 48 h</span><h3>Un plan écrit</h3><p>Périmètre, étapes et planning par écrit, pour que nous sachions tous les deux ce qui sera livré, et quand.</p></li><li class="glass"><span class="num">03</span><span class="eyebrow" style="display:block;margin-top:10px">Étape 3 · chaque semaine</span><h3>Livraison suivie</h3><p>Un point chaque semaine et un lien de test. À la mise en ligne, je mesure avec vous le temps gagné.</p></li></ol>
-  <ul class="promise"><li><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Le code, les contenus et le nom de domaine à votre nom à la livraison.</li><li><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>La maintenance si vous le souhaitez, ou une solution que vous gérez vous-même.</li></ul>
+<section class="blk"><div class="wrap faqgrid">
+  <div><span class="eyebrow">Questions</span><h2>Avant de relier vos systèmes.</h2><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Bonjour%20Anthony%2C%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>Poser une question</a></div>
+  <div class="qas"><details><summary>Pouvez-vous reprendre une API existante ?<span class="pm" aria-hidden="true"></span></summary><p>Oui : je la documente d’abord, puis je la fais évoluer sans casser les applications qui l’utilisent.</p></details><details><summary>Est-ce utile pour une petite structure ?<span class="pm" aria-hidden="true"></span></summary><p>Oui. Relier deux outils peut suffire à supprimer une double saisie quotidienne.</p></details><details><summary>Où l’API est-elle hébergée ?<span class="pm" aria-hidden="true"></span></summary><p>Sur votre serveur ou chez l’hébergeur de votre choix. Elle est livrée dans un conteneur Docker, donc facile à déplacer.</p></details></div>
 </div></section>
 
 <section class="cta"><div class="wrap">
-  <h2>Parlons de votre projet.</h2><p>Un premier échange suffit pour savoir si je peux vous aider.</p>
+  <h2>Vos outils peuvent enfin travailler ensemble.</h2><p>Indiquez-moi ceux que vous utilisez : je vous propose une architecture pour les relier.</p>
   <div class="acts"><a class="btn btn-light" href="/#contact">Démarrer un projet<svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Bonjour%20Anthony%2C%20j%E2%80%99aimerais%20discuter%20d%E2%80%99un%20projet." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>WhatsApp</a></div>
   <a class="next glass" href="/services/sites-web"><span><small>Service suivant</small><b>Sites &amp; applications web</b></span><svg class="fi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></section>
@@ -133,7 +233,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="/" aria-label="Commit AI"><img src="/assets/logo.svg" alt="">Commit <b>AI</b></a><p>Commit AI, l’entreprise d’Anthony Mboumba Ikapi, ingénieur IA et développeur à Dakar. Automatisation, web, mobile, API et IA.</p></div>
+      <div><a class="logo" href="/" aria-label="Commit AI"><img src="/assets/logo.svg" alt="">Commit <b>AI</b></a><p>Commit AI, dirigé par Anthony Mboumba Ikapi, ingénieur IA et développeur basé à Dakar. Automatisation, web, mobile, API et IA.</p></div>
       <div><h5>Services</h5><ul><li><a href="/services/sites-web">Sites &amp; applications web</a></li><li><a href="/services/automatisation-ia">Automatisation &amp; IA</a></li><li><a href="/services/applications-mobiles">Applications mobiles</a></li><li><a href="/services/backend-api">Backend &amp; API</a></li></ul></div>
       <div><h5>Contact</h5><ul class="fico">
         <li><a href="mailto:commit.ai@outlook.com"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>commit.ai@outlook.com</span></a></li>
@@ -158,41 +258,62 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
   <nav aria-label="Main navigation"><a href="/#services">Services</a><a href="/#work-head">Work</a><a href="/#process">Process</a><a href="/#tarifs">Pricing</a><a href="/#journey">About</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
   <div class="hd-r"><button class="lang" type="button" data-toggle-lang aria-label="FR — Passer en français">FR</button><a class="btn btn-light" href="/#contact">Start a project</a></div>
 </header>
-<main>
-<section class="hero"><div class="wrap hgrid">
+<main class="svc-page">
+<section class="shero"><div class="wrap">
   <div>
     <a class="back" href="/#services"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All services</a>
-    <span class="eyebrow">Service 04</span>
-    <h1>Backend &amp; APIs</h1>
-    <p class="lead">Secure, documented REST APIs that connect your tools, serve your apps and your AI models, and hold up in production.</p>
+    <span class="tag"><b>Service 04</b><span class="eyebrow">Backend &amp; APIs</span></span>
+    <h1>The invisible engine that connects your tools.</h1>
+    <p class="lead">A well-designed API moves data between your apps, your partners and your AI models, with no retyping and no surprises in production.</p>
     <div class="acts"><a class="btn btn-light" href="/#contact">Start a project<svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Hello%20Anthony%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>WhatsApp</a></div>
   </div>
-  <div class="glass tools"><span class="eyebrow">The tools</span><ul><li><span class="ic"><img src="/assets/stack/fastapi-original.svg" alt="" width="22" height="22" loading="lazy"></span>FastAPI</li><li><span class="ic"><img src="/assets/stack/flask-original.svg" alt="" width="22" height="22" loading="lazy"></span>Flask</li><li><span class="ic"><img src="/assets/stack/nestjs-plain.svg" alt="" width="22" height="22" loading="lazy"></span>NestJS</li><li><span class="ic"><img src="/assets/stack/spring-original.svg" alt="" width="22" height="22" loading="lazy"></span>Spring Boot</li><li><span class="ic"><img src="/assets/stack/docker-original.svg" alt="" width="22" height="22" loading="lazy"></span>Docker</li><li><span class="ic"><img src="/assets/stack/linux-original.svg" alt="" width="22" height="22" loading="lazy"></span>Linux</li></ul></div>
+  <div class="ill ill-code" aria-hidden="true"><div class="cw">
+  <div class="cwb"><i></i><i></i><i></i><span>orders.http</span></div>
+  <pre><span class="m">GET</span> <span class="u">/v1/orders?status=paid</span>
+
+<span class="u">HTTP/1.1</span> <span class="ok">200 OK</span>
+[
+  { <span class="k">"id"</span>: <span class="n">1042</span>,
+    <span class="k">"customer"</span>: <span class="s">&quot;Awa D.&quot;</span>,
+    <span class="k">"amount"</span>: <span class="n">25000</span>,
+    <span class="k">"status"</span>: <span class="s">&quot;paid&quot;</span> }
+]</pre>
+</div></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">What I build</span><h2>In practice, I build:</h2>
-  <ul class="cards"><li class="card"><span class="n">01</span><h3>Documented REST APIs</h3><p>Every route described (Swagger), so your teams and partners can plug in easily.</p></li><li class="card"><span class="n">02</span><h3>Integrations</h3><p>Your tools connected: payment, email, spreadsheets, business software.</p></li><li class="card"><span class="n">03</span><h3>Serving AI models</h3><p>Your models behind a simple API, ready for your apps.</p></li><li class="card"><span class="n">04</span><h3>Going to production</h3><p>Container deployment, secured access, and a solution that holds the load.</p></li></ul>
+  <span class="eyebrow">Who it is for</span><h2>When your data goes round in circles between your tools.</h2>
+  <ol class="pains"><li><h3>Your software does not communicate</h3><p>The same information is typed into three tools, and it ends up not matching.</p></li><li><h3>An AI model stuck in a notebook</h3><p>It works on its author’s machine, but no app can use it.</p></li><li><h3>A legacy system that is hard to change</h3><p>It supports the business, but every change becomes risky because nothing is documented.</p></li></ol>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">Built for real</span><h2>Real projects, live or delivered.</h2>
-  <article class="case glass"><img src="/assets/agent-cultures.webp" alt="AI agent for crop diagnosis" width="960" height="600" loading="lazy"><div><span class="who">Built at SOTILMA · 2026</span><h3>AI agent for crop diagnosis</h3><span class="res">AI API, the disease recognised from a photo</span><p>The photo of a leaf is sent to the API: the AI agent detects the disease and returns treatment and irrigation advice, ready to be shown by any app.</p></div></article>
+  <span class="eyebrow">What I build</span><h2>Foundations your apps can rely on.</h2>
+  <ul class="bento"><li><span class="n">01</span><h3>Documented REST APIs</h3><p>Every route described with Swagger, so your teams and partners can plug in without calling you.</p></li><li><span class="n">02</span><h3>Integrations</h3><p>Payment, email, spreadsheets, business software: your tools exchange their data automatically.</p></li><li><span class="n">03</span><h3>AI as a service</h3><p>Your models behind a simple API, ready to be called by any app.</p></li><li><span class="n">04</span><h3>A solid production setup</h3><p>Authenticated access, logs and backups: an API that holds the load and can be monitored.</p></li></ul>
+  <div class="toolrow"><span class="eyebrow">With</span><span class="tool"><span class="ic"><img src="/assets/stack/fastapi-original.svg" alt="" width="18" height="18" loading="lazy"></span>FastAPI</span><span class="tool"><span class="ic"><img src="/assets/stack/flask-original.svg" alt="" width="18" height="18" loading="lazy"></span>Flask</span><span class="tool"><span class="ic"><img src="/assets/stack/nestjs-plain.svg" alt="" width="18" height="18" loading="lazy"></span>NestJS</span><span class="tool"><span class="ic"><img src="/assets/stack/spring-original.svg" alt="" width="18" height="18" loading="lazy"></span>Spring Boot</span><span class="tool"><span class="ic"><img src="/assets/stack/docker-original.svg" alt="" width="18" height="18" loading="lazy"></span>Docker</span><span class="tool"><span class="ic"><img src="/assets/stack/linux-original.svg" alt="" width="18" height="18" loading="lazy"></span>Linux</span></div>
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <span class="eyebrow">Pricing 2026</span><h2>Clear, all-inclusive packages</h2><p class="plead">Design, development, testing, go-live, the 1<sup>st</sup> month of hosting and the domain name for the 1<sup>st</sup> year. Fixed price after a free call.</p>
+  <span class="eyebrow">How it runs</span><h2>From a map of your systems to an API in production.</h2>
+  <ol class="tline"><li><span class="dot">01</span><h3>Mapping</h3><p>Which systems, which data, who calls what: everything is set down in writing.</p></li><li><span class="dot">02</span><h3>API contract</h3><p>Routes and formats are defined before they are coded, so every team can get ready.</p></li><li><span class="dot">03</span><h3>Build and test</h3><p>Every route is tested, on an environment your teams can call.</p></li><li><span class="dot">04</span><h3>Production</h3><p>Deployment, then hand-over of the documentation and access.</p></li></ol>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <span class="eyebrow">Case studies</span>
+  <div class="cases one"><article class="case glass"><img src="/assets/agent-cultures.webp" alt="AI agent for crop diagnosis" width="960" height="600" loading="lazy"><div><span class="who">Built at SOTILMA · 2026</span><h3>AI agent for crop diagnosis</h3><span class="res">AI API: disease detection from a photo</span><p>The photo of a leaf is sent to the API: the AI agent detects the disease and returns treatment and irrigation advice, ready to be shown by any app.</p></div></article></div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <span class="eyebrow">Pricing 2026</span><p class="plead">Every API is quoted individually, after a free call to map your systems.</p>
   <div class="packs"><article class="pack"><div class="top"><span>06</span><span>On quote</span></div><h3>Custom</h3><div class="for">AI models, complex platforms, team reinforcement</div><div class="price">On quote<small>Let’s discuss</small></div><ul><li>Vision, prediction, generative AI</li><li>Integration with your system</li><li>Backend or AI reinforcement</li><li>Support as per contract</li></ul></article></div>
 </div></section>
 
-<section class="blk"><div class="wrap">
-  <span class="eyebrow">How it works</span><h2>A simple, transparent process.</h2><p class="plead">At every step you know what is done and what comes next.</p>
-  <ol class="steps"><li class="glass"><span class="num">01</span><span class="eyebrow" style="display:block;margin-top:10px">Step 1 · Listen</span><h3>First conversation</h3><p>You describe, by message or on WhatsApp, what costs you time. I tell you honestly whether I can help, and how.</p></li><li class="glass"><span class="num">02</span><span class="eyebrow" style="display:block;margin-top:10px">Step 2 · 48 h</span><h3>A written plan</h3><p>Scope, milestones and schedule in writing, so we both know what will be delivered, and when.</p></li><li class="glass"><span class="num">03</span><span class="eyebrow" style="display:block;margin-top:10px">Step 3 · every week</span><h3>Tracked delivery</h3><p>A weekly check-in and a test link. At go-live, I measure the time saved with you.</p></li></ol>
-  <ul class="promise"><li><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>The code, content and domain name in your name at delivery.</li><li><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Maintenance if you want it, or a solution you run yourself.</li></ul>
+<section class="blk"><div class="wrap faqgrid">
+  <div><span class="eyebrow">Questions</span><h2>Before you connect your systems.</h2><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Hello%20Anthony%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>Ask a question</a></div>
+  <div class="qas"><details><summary>Can you take over an existing API?<span class="pm" aria-hidden="true"></span></summary><p>Yes: I document it first, then evolve it without breaking the apps that use it.</p></details><details><summary>Is this worth it for a small organisation?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Connecting two tools can be enough to remove a daily double entry.</p></details><details><summary>Where is the API hosted?<span class="pm" aria-hidden="true"></span></summary><p>On your server or with the host of your choice. It ships in a Docker container, so it is easy to move.</p></details></div>
 </div></section>
 
 <section class="cta"><div class="wrap">
-  <h2>Let’s talk about your project.</h2><p>A first conversation is enough to know whether I can help.</p>
+  <h2>Your tools can finally work together.</h2><p>Tell me which ones you use, and I will propose an architecture to connect them.</p>
   <div class="acts"><a class="btn btn-light" href="/#contact">Start a project<svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://wa.me/221789592097?text=Hello%20Anthony%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.82 9.82 0 0 1 15.21-12.13 9.75 9.75 0 0 1 2.88 6.94c0 5.42-4.41 9.8-9.76 9.8zm8.36-18.16A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46c6.55 0 11.89-5.34 11.9-11.9 0-3.18-1.24-6.17-3.54-8.27z"/></svg>WhatsApp</a></div>
   <a class="next glass" href="/services/websites"><span><small>Next service</small><b>Websites &amp; web apps</b></span><svg class="fi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></section>
@@ -200,7 +321,7 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="/" aria-label="Commit AI"><img src="/assets/logo.svg" alt="">Commit <b>AI</b></a><p>Commit AI, the business of Anthony Mboumba Ikapi, AI and software engineer in Dakar. Automation, web, mobile, APIs and AI.</p></div>
+      <div><a class="logo" href="/" aria-label="Commit AI"><img src="/assets/logo.svg" alt="">Commit <b>AI</b></a><p>Commit AI, led by Anthony Mboumba Ikapi, AI and software engineer based in Dakar. Automation, web, mobile, APIs and AI.</p></div>
       <div><h5>Services</h5><ul><li><a href="/services/websites">Websites &amp; web apps</a></li><li><a href="/services/automation-ai">Automation &amp; AI</a></li><li><a href="/services/mobile-apps">Mobile apps</a></li><li><a href="/services/backend-api">Backend &amp; APIs</a></li></ul></div>
       <div><h5>Contact</h5><ul class="fico">
         <li><a href="mailto:commit.ai@outlook.com"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>commit.ai@outlook.com</span></a></li>

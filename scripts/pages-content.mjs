@@ -182,101 +182,267 @@ export const SERVICE_TOOLS = {
   api: ['FastAPI', 'Flask', 'NestJS', 'Spring Boot', 'Docker', 'Linux'],
 };
 
+/**
+ * The four service pages, French and English. Each page says each thing once: the hero gives the outcome, the
+ * situations say who it is for, the cards say what gets built, the steps how this kind of project runs, the
+ * questions what the pack cards do not already answer. Facts only from the rest of the site (content.js): no new
+ * clients, numbers or results. `mock` holds the words shown inside the hero illustration.
+ */
 export const SERVICES = {
   fr: {
-    automation: {
-      intro: 'Je supprime les tâches répétitives : collecter des données, les trier, les résumer, les envoyer à la bonne personne. Et je construis des assistants IA qui répondent à partir de vos propres documents, en citant la source pour que chaque réponse puisse être vérifiée.',
-      builds: [
-        { t: 'Collecte et tri de données', d: 'Portails publics, sites, fichiers et boîtes mail lus automatiquement, dédoublonnés et classés.' },
-        { t: 'Workflows planifiés', d: 'Des tâches qui tournent seules chaque matin ou à chaque événement, et vous préviennent par e-mail.' },
-        { t: 'Résumés et tri par l’IA', d: 'Les documents longs résumés, les demandes classées par priorité, les informations clés extraites.' },
-        { t: 'Chatbots sur vos documents', d: 'Vos équipes posent leurs questions en langage naturel ; l’assistant répond en citant la page source.' },
-        { t: 'Service de ticketing', d: 'Les demandes de vos clients arrivent par e-mail ou formulaire, sont classées par l’IA selon le sujet et la priorité, assignées à la bonne équipe et suivies jusqu’à la réponse.' },
-      ],
-    },
     web: {
-      intro: 'Des sites rapides, bien référencés et simples à utiliser, et des applications web qui font gagner du temps : réservation et paiement en ligne, espaces clients, back-offices pour gérer votre activité.',
-      builds: [
-        { t: 'Sites vitrines', d: 'Rapides sur téléphone, bien référencés sur Google, en français et en anglais si besoin.' },
-        { t: 'Réservation et paiement', d: 'Vos clients choisissent une date, réservent et paient en ligne, y compris par Wave.' },
-        { t: 'Espaces clients', d: 'Un accès réservé où vos clients suivent leurs commandes, documents ou rendez-vous.' },
-        { t: 'Back-offices', d: 'Une interface pour gérer contenus, réservations et données sans toucher au code.' },
+      headline: 'Un site que l’on trouve, et qui travaille à votre place.',
+      intro: 'Je construis des sites qui vous rendent visible et des applications web qui prennent en charge le travail répétitif, pour que vous passiez votre temps sur votre métier.',
+      mock: { url: 'votre-entreprise.com', title: 'Sortie en mer', pick: 'Choisir une date', book: 'Réserver', paid: 'Paiement reçu · Wave' },
+      pains: [
+        { t: 'Vos clients ne vous trouvent pas en ligne', d: 'Vos clients vous cherchent sur leur téléphone et tombent sur un concurrent, ou sur une page Facebook incomplète.' },
+        { t: 'Chaque réservation passe par WhatsApp', d: 'Une demande, une confirmation, un rappel de paiement : le temps file et des clients abandonnent en route.' },
+        { t: 'Votre activité vit dans des tableurs', d: 'Commandes, clients et rendez-vous sont éparpillés, et personne n’a la même version.' },
       ],
+      builds: [
+        { t: 'Site vitrine', d: 'Quelques pages claires à vos couleurs, rapides sur mobile, pensées pour Google, en français et en anglais si besoin.' },
+        { t: 'Réservation et paiement', d: 'Le client choisit une date, réserve sa place et paie par Wave ou Orange Money. Vous recevez la confirmation.' },
+        { t: 'Espace client', d: 'Un accès personnel où chacun retrouve ses commandes, ses documents ou ses rendez-vous.' },
+        { t: 'Back-office', d: 'Votre interface d’administration : vous changez les contenus et suivez l’activité sans toucher au code.' },
+      ],
+      steps: [
+        { t: 'Contenus et structure', d: 'On liste vos pages, vos textes et ce que le visiteur doit pouvoir faire.' },
+        { t: 'Maquette', d: 'Vous voyez le site à vos couleurs avant la première ligne de code, et vous le validez.' },
+        { t: 'Développement', d: 'Le site prend forme sur un lien de test que vous ouvrez sur votre téléphone.' },
+        { t: 'Mise en ligne', d: 'Nom de domaine, HTTPS et référencement : le site est en ligne, et vous savez le faire vivre.' },
+      ],
+      faq: [
+        ['Pourrai-je modifier le site moi-même ?', 'Oui avec le back-office : textes, photos, offres et réservations se gèrent depuis votre espace admin. Pour un site vitrine, je fais les changements pour vous.'],
+        ['Mon site actuel peut-il être refait ?', 'Oui. On garde ce qui fonctionne, on reprend vos contenus, et l’ancienne adresse continue de mener au nouveau site.'],
+        ['Que se passe-t-il après la première année ?', 'Vous choisissez : je continue de m’occuper de l’hébergement et du domaine, ou je vous transmets tout pour que vous repreniez la main.'],
+      ],
+      cta: { t: 'Votre site, en ligne dans quelques semaines.', d: 'Dites-moi ce que vos clients doivent pouvoir faire, je vous réponds avec un plan.' },
+    },
+    automation: {
+      headline: 'Les tâches répétitives tournent seules. Vous gardez les décisions.',
+      intro: 'Je relie vos sources de données, je confie le tri et les résumés à l’IA, et je mets en place des assistants qui répondent à votre équipe. Ce qu’une machine fait mieux, vous ne le faites plus à la main.',
+      mock: { when: 'Chaque matin · 7 h', n1: 'E-mails et fichiers', n1s: '48 nouveaux éléments', n2: 'Tri et résumé par l’IA', n2s: 'Classés par priorité', n3: 'Tableau de bord', n3s: 'Envoyé à l’équipe' },
+      pains: [
+        { t: 'Une saisie manuelle chaque semaine', d: 'Une personne rassemble des chiffres issus de plusieurs sources pour produire, à chaque fois, le même rapport.' },
+        { t: 'L’information est introuvable', d: 'Elle existe dans des PDF, des procédures ou des e-mails, mais la retrouver prend une demi-journée.' },
+        { t: 'Des demandes qui se perdent', d: 'Les messages arrivent de partout, sans priorité ni responsable, et certains restent sans réponse.' },
+      ],
+      builds: [
+        { t: 'Collecte automatique', d: 'Portails publics, sites, fichiers et boîtes mail lus sans intervention, dédoublonnés et classés.' },
+        { t: 'Workflows planifiés', d: 'Des traitements qui se lancent à heure fixe ou à chaque événement, et vous préviennent par e-mail.' },
+        { t: 'Chatbot sur vos documents', d: 'Votre équipe pose sa question en langage naturel ; l’assistant répond en citant la page source, pour que chaque réponse se vérifie.' },
+        { t: 'Ticketing avec l’IA', d: 'Chaque demande est classée par sujet et par priorité, assignée à la bonne personne et suivie jusqu’à la réponse.' },
+      ],
+      steps: [
+        { t: 'Analyse de la tâche', d: 'Vous me montrez comment le travail se fait aujourd’hui : sources, étapes, personnes concernées.' },
+        { t: 'Essai sur vos données', d: 'Une première version tourne sur de vrais exemples, pour juger le résultat avant d’aller plus loin.' },
+        { t: 'Mise en service', d: 'Le workflow est planifié, sécurisé et documenté. Les alertes arrivent là où vous travaillez.' },
+        { t: 'Mesure', d: 'On compare avec l’avant, puis on ajuste ce qui peut l’être.' },
+      ],
+      faq: [
+        ['Faut-il changer nos outils actuels ?', 'Non. L’automatisation se branche sur ce que vous utilisez déjà : e-mail, tableurs, portails, logiciels métier.'],
+        ['Que se passe-t-il si une étape échoue ?', 'Vous êtes alerté, avec l’étape en cause, pour une correction rapide. Aucune interruption ne passe inaperçue.'],
+        ['Peut-on commencer par un périmètre réduit ?', 'Oui, c’est souvent l’approche la plus efficace : une première tâche est automatisée et mesurée, puis les suivantes.'],
+      ],
+      cta: { t: 'Quelle tâche souhaitez-vous automatiser en premier ?', d: 'Décrivez-la en quelques lignes : je vous propose une approche concrète.' },
     },
     mobile: {
-      intro: 'Des applications iOS et Android pensées pour le terrain : elles restent utiles avec une connexion limitée, peuvent embarquer de l’IA, et sont publiées sur les stores.',
-      builds: [
-        { t: 'Applications iOS et Android', d: 'Des applications pour iPhone et Android, publiées sur l’App Store et Google Play.' },
-        { t: 'Usage hors connexion', d: 'Les fonctions essentielles continuent de marcher sans réseau, puis se synchronisent.' },
-        { t: 'IA dans l’application', d: 'Vision par ordinateur, par exemple pour reconnaître une maladie sur la photo d’une feuille.' },
-        { t: 'Lien avec vos outils', d: 'L’application parle à votre back-office et à vos API existantes.' },
+      headline: 'Une application dans la poche de vos équipes et de vos clients.',
+      intro: 'Je conçois des applications iOS et Android simples à prendre en main, construites pour les conditions réelles d’utilisation, et je m’occupe de leur arrivée sur les stores.',
+      mock: { title: 'Inspections', badge: 'Hors connexion', sync: 'Synchronisation au retour du réseau', items: [['Parcelle 12', 'Photo ajoutée'], ['Parcelle 7', 'Rapport prêt'], ['Parcelle 3', 'À visiter']] },
+      pains: [
+        { t: 'Le terrain travaille sur papier', d: 'Les relevés sont saisis deux fois, sur une feuille puis au bureau, avec une erreur possible à chaque recopie.' },
+        { t: 'Une connexion instable', d: 'Une application qui se bloque dès que la connexion tombe n’est pas utilisée longtemps.' },
+        { t: 'Vos clients attendent une application', d: 'Commander, réserver ou suivre une demande doit pouvoir se faire en quelques gestes, sans chercher un site.' },
       ],
+      builds: [
+        { t: 'Mode hors connexion', d: 'Les fonctions essentielles marchent sans réseau ; les données se synchronisent dès que la connexion revient.' },
+        { t: 'L’appareil photo et l’IA', d: 'Photographier, joindre, et laisser la vision par ordinateur reconnaître ce qu’il y a sur l’image quand votre métier le demande.' },
+        { t: 'Relié à vos systèmes', d: 'L’application échange avec votre back-office et vos API existantes, sans double saisie.' },
+        { t: 'Publication', d: 'Fiches, captures et validation par Apple et Google : je gère la mise en ligne sur l’App Store et Google Play.' },
+      ],
+      steps: [
+        { t: 'Parcours', d: 'On part de ce que l’utilisateur doit accomplir, écran par écran, et on retire le reste.' },
+        { t: 'Maquettes', d: 'Vous validez chaque écran clé avant le développement.' },
+        { t: 'Versions de test', d: 'Chaque semaine, une version installable que vous essayez en conditions réelles.' },
+        { t: 'Sortie', d: 'Soumission aux stores, puis corrections à partir des premiers retours.' },
+      ],
+      faq: [
+        ['Qui paie les comptes développeur des stores ?', 'Vous : Apple demande un abonnement annuel, Google un paiement unique. Les comptes sont à votre nom, puisque l’application vous appartient.'],
+        ['J’ai déjà un site ou un back-office. On repart de zéro ?', 'Non. L’application se branche sur ce qui existe ; s’il manque une API, je la construis avec.'],
+        ['Qui publie les mises à jour ?', 'Je peux m’en charger après la livraison, ou vous transmettre tout le nécessaire pour les publier vous-même.'],
+      ],
+      cta: { t: 'Votre application, sur le téléphone de vos utilisateurs.', d: 'Présentez-moi vos utilisateurs et leur contexte d’usage : nous partirons de là.' },
     },
     api: {
-      intro: 'Des API REST sécurisées et documentées qui relient vos outils entre eux, servent vos applications et vos modèles d’IA, et tiennent la charge en production.',
-      builds: [
-        { t: 'API REST documentées', d: 'Chaque route décrite (Swagger), pour que vos équipes et vos partenaires s’y branchent facilement.' },
-        { t: 'Intégrations', d: 'Vos outils reliés entre eux : paiement, e-mail, tableurs, logiciels métier.' },
-        { t: 'Service de modèles d’IA', d: 'Vos modèles exposés derrière une API simple, prête pour vos applications.' },
-        { t: 'Mise en production', d: 'Déploiement en conteneurs, accès sécurisés, et une solution qui tient la charge.' },
+      headline: 'Le moteur invisible qui relie vos outils.',
+      intro: 'Une API bien conçue fait circuler les données entre vos applications, vos partenaires et vos modèles d’IA, sans ressaisie et sans surprise en production.',
+      mock: { file: 'commandes.http', req: '/v1/commandes?statut=payee', keys: ['id', 'client', 'montant', 'statut'], vals: ['"Awa D."', '"payée"'] },
+      pains: [
+        { t: 'Vos logiciels ne se parlent pas', d: 'Les mêmes informations sont saisies dans trois outils, et elles finissent par ne plus correspondre.' },
+        { t: 'Un modèle d’IA qui ne sort pas du notebook', d: 'Il fonctionne sur la machine de son auteur, mais aucune application ne peut s’en servir.' },
+        { t: 'Un système existant difficile à faire évoluer', d: 'Il soutient l’activité, mais chaque évolution devient risquée faute de documentation.' },
       ],
+      builds: [
+        { t: 'API REST documentées', d: 'Chaque route décrite avec Swagger, pour que vos équipes et vos partenaires s’y branchent sans vous appeler.' },
+        { t: 'Intégrations', d: 'Paiement, e-mail, tableurs, logiciels métier : vos outils échangent leurs données automatiquement.' },
+        { t: 'L’IA en service', d: 'Vos modèles exposés derrière une API simple, prête à être appelée par n’importe quelle application.' },
+        { t: 'Une production solide', d: 'Accès authentifiés, journaux et sauvegardes : une API qui tient la charge et que l’on peut suivre.' },
+      ],
+      steps: [
+        { t: 'Cartographie', d: 'Quels systèmes, quelles données, qui appelle quoi : tout est posé par écrit.' },
+        { t: 'Contrat d’API', d: 'Routes et formats définis avant d’être codés, pour que chaque équipe puisse s’y préparer.' },
+        { t: 'Développement et tests', d: 'Chaque route est testée, sur un environnement que vos équipes peuvent appeler.' },
+        { t: 'Mise en production', d: 'Déploiement, puis remise de la documentation et des accès.' },
+      ],
+      faq: [
+        ['Pouvez-vous reprendre une API existante ?', 'Oui : je la documente d’abord, puis je la fais évoluer sans casser les applications qui l’utilisent.'],
+        ['Est-ce utile pour une petite structure ?', 'Oui. Relier deux outils peut suffire à supprimer une double saisie quotidienne.'],
+        ['Où l’API est-elle hébergée ?', 'Sur votre serveur ou chez l’hébergeur de votre choix. Elle est livrée dans un conteneur Docker, donc facile à déplacer.'],
+      ],
+      cta: { t: 'Vos outils peuvent enfin travailler ensemble.', d: 'Indiquez-moi ceux que vous utilisez : je vous propose une architecture pour les relier.' },
     },
   },
   en: {
-    automation: {
-      intro: 'I remove repetitive tasks: collecting data, sorting it, summarising it, sending it to the right person. And I build AI assistants that answer from your own documents, citing the source so every answer can be checked.',
-      builds: [
-        { t: 'Data collection and sorting', d: 'Public portals, websites, files and mailboxes read automatically, de-duplicated and classified.' },
-        { t: 'Scheduled workflows', d: 'Tasks that run on their own every morning or on every event, and notify you by email.' },
-        { t: 'AI summaries and triage', d: 'Long documents summarised, requests ranked by priority, key information extracted.' },
-        { t: 'Chatbots on your documents', d: 'Your teams ask questions in plain language; the assistant answers and cites the source page.' },
-        { t: 'Ticketing service', d: 'Customer requests come in by email or form, are classified by AI by topic and priority, assigned to the right team and tracked until they are answered.' },
-      ],
-    },
     web: {
-      intro: 'Fast, well-ranked, easy-to-use websites, and web apps that save time: online booking and payment, customer areas, back offices to run your business.',
-      builds: [
-        { t: 'Showcase websites', d: 'Fast on phones, well ranked on Google, in French and English if needed.' },
-        { t: 'Booking and payment', d: 'Your customers pick a date, book and pay online, including with Wave.' },
-        { t: 'Customer areas', d: 'A private space where your customers follow their orders, documents or appointments.' },
-        { t: 'Back offices', d: 'An interface to manage content, bookings and data without touching the code.' },
+      headline: 'A website people find, that does the work for you.',
+      intro: 'I build sites that make you visible and web apps that take over the repetitive work, so you can spend your time on your actual business.',
+      mock: { url: 'your-business.com', title: 'Boat trip', pick: 'Pick a date', book: 'Book', paid: 'Payment received · Wave' },
+      pains: [
+        { t: 'Customers can’t find you online', d: 'They search for you on their phone and land on a competitor, or on an incomplete Facebook page.' },
+        { t: 'Every booking goes through WhatsApp', d: 'A request, a confirmation, a payment reminder: time slips away and customers drop out along the way.' },
+        { t: 'Your business lives in spreadsheets', d: 'Orders, customers and appointments are scattered, and nobody has the same version.' },
       ],
+      builds: [
+        { t: 'Showcase website', d: 'A few clear pages in your colours, fast on phones, built for Google, in French and English if needed.' },
+        { t: 'Booking and payment', d: 'Customers pick a date, book their place and pay with Wave or Orange Money. You get the confirmation.' },
+        { t: 'Customer area', d: 'A personal space where each customer finds their orders, documents or appointments.' },
+        { t: 'Back office', d: 'Your admin interface: change the content and follow your activity without touching the code.' },
+      ],
+      steps: [
+        { t: 'Content and structure', d: 'We list your pages, your texts and what a visitor must be able to do.' },
+        { t: 'Design', d: 'You see the site in your colours before the first line of code, and you approve it.' },
+        { t: 'Build', d: 'The site takes shape on a test link you open on your phone.' },
+        { t: 'Go-live', d: 'Domain name, HTTPS and search ranking: the site is live, and you know how to keep it up to date.' },
+      ],
+      faq: [
+        ['Can I edit the site myself?', 'Yes, with the back office: texts, photos, offers and bookings are managed from your admin area. For a showcase site, I make the changes for you.'],
+        ['Can my current site be rebuilt?', 'Yes. We keep what works, carry over your content, and the old address keeps leading to the new site.'],
+        ['What happens after the first year?', 'You choose: I keep looking after the hosting and the domain, or I hand everything over so you take control.'],
+      ],
+      cta: { t: 'Your site, live within a few weeks.', d: 'Tell me what your customers need to be able to do, and I will reply with a plan.' },
+    },
+    automation: {
+      headline: 'Repetitive tasks run themselves. You keep the decisions.',
+      intro: 'I connect your data sources, hand the sorting and summarising to AI, and set up assistants that answer your team. What a machine does better, you stop doing by hand.',
+      mock: { when: 'Every morning · 7 am', n1: 'Emails and files', n1s: '48 new items', n2: 'Sorted and summarised by AI', n2s: 'Ranked by priority', n3: 'Dashboard', n3s: 'Sent to the team' },
+      pains: [
+        { t: 'Manual data entry every week', d: 'Someone gathers figures from several sources to produce the same report, every time.' },
+        { t: 'Information you can’t find', d: 'It exists in PDFs, procedures or emails, but finding it takes half a day.' },
+        { t: 'Requests that get lost', d: 'Messages arrive from everywhere, with no priority and no owner, and some never get an answer.' },
+      ],
+      builds: [
+        { t: 'Automatic collection', d: 'Public portals, websites, files and mailboxes read without anyone stepping in, de-duplicated and classified.' },
+        { t: 'Scheduled workflows', d: 'Jobs that start at a set time or on every event, and let you know by email.' },
+        { t: 'Chatbot on your documents', d: 'Your team asks in plain language; the assistant answers and cites the source page, so every answer can be checked.' },
+        { t: 'AI ticketing', d: 'Each request is classified by topic and priority, assigned to the right person and tracked until it is answered.' },
+      ],
+      steps: [
+        { t: 'Task analysis', d: 'You show me how the work is done today: sources, steps, the people involved.' },
+        { t: 'Trial on your data', d: 'A first version runs on real examples, so you can judge the result before going further.' },
+        { t: 'Deployment', d: 'The workflow is scheduled, secured and documented. Alerts arrive where you already work.' },
+        { t: 'Measure', d: 'We compare with before, then fine-tune what can be improved.' },
+      ],
+      faq: [
+        ['Do we have to change our current tools?', 'No. The automation plugs into what you already use: email, spreadsheets, portals, business software.'],
+        ['What happens if a step fails?', 'You are alerted with the step concerned, so it can be fixed quickly. No interruption goes unnoticed.'],
+        ['Can we start with a limited scope?', 'Yes, it is often the most effective approach: a first task is automated and measured, then the next ones follow.'],
+      ],
+      cta: { t: 'Which task would you like to automate first?', d: 'Describe it in a few lines, and I will propose a concrete approach.' },
     },
     mobile: {
-      intro: 'iOS and Android apps built for the field: they stay useful on a weak connection, can carry AI on board, and are published on the stores.',
-      builds: [
-        { t: 'iOS and Android apps', d: 'Apps for iPhone and Android, published on the App Store and Google Play.' },
-        { t: 'Works offline', d: 'The essential features keep working without a network, then sync.' },
-        { t: 'AI in the app', d: 'Computer vision, for example to spot a disease in a photo of a leaf.' },
-        { t: 'Connected to your tools', d: 'The app talks to your back office and your existing APIs.' },
+      headline: 'An app in the pocket of your teams and your customers.',
+      intro: 'I design iOS and Android apps that are easy to pick up, built for real-world conditions, and I take care of getting them onto the stores.',
+      mock: { title: 'Inspections', badge: 'Offline', sync: 'Syncs when the network is back', items: [['Plot 12', 'Photo added'], ['Plot 7', 'Report ready'], ['Plot 3', 'To visit']] },
+      pains: [
+        { t: 'The field works on paper', d: 'Readings are typed in twice, first on a sheet then at the office, with a chance of error at every copy.' },
+        { t: 'An unreliable connection', d: 'An app that freezes as soon as the connection drops doesn’t get used for long.' },
+        { t: 'Your customers expect an app', d: 'Ordering, booking or following a request should take a few taps, without searching for a website.' },
       ],
+      builds: [
+        { t: 'Offline mode', d: 'The essential features work without a network; data syncs as soon as the connection is back.' },
+        { t: 'The camera and AI', d: 'Take a photo, attach it, and let computer vision recognise what is in the picture when your work calls for it.' },
+        { t: 'Connected to your systems', d: 'The app talks to your back office and existing APIs, with no double entry.' },
+        { t: 'Store release', d: 'Listings, screenshots and Apple and Google review: I handle the release on the App Store and Google Play.' },
+      ],
+      steps: [
+        { t: 'User journey', d: 'We start from what the user must get done, screen by screen, and cut the rest.' },
+        { t: 'Screen designs', d: 'You approve each key screen before development starts.' },
+        { t: 'Test builds', d: 'Every week, an installable version you try in real conditions.' },
+        { t: 'Release', d: 'Submission to the stores, then fixes based on the first feedback.' },
+      ],
+      faq: [
+        ['Who pays for the store developer accounts?', 'You do: Apple charges a yearly subscription, Google a one-off fee. The accounts are in your name, since the app belongs to you.'],
+        ['I already have a website or a back office. Do we start from scratch?', 'No. The app plugs into what exists; if an API is missing, I build it along the way.'],
+        ['Who publishes the updates?', 'I can take care of them after delivery, or hand you everything you need to publish them yourself.'],
+      ],
+      cta: { t: 'Your app, on your users’ phones.', d: 'Tell me about your users and where they will use it: that is where we start.' },
     },
     api: {
-      intro: 'Secure, documented REST APIs that connect your tools, serve your apps and your AI models, and hold up in production.',
-      builds: [
-        { t: 'Documented REST APIs', d: 'Every route described (Swagger), so your teams and partners can plug in easily.' },
-        { t: 'Integrations', d: 'Your tools connected: payment, email, spreadsheets, business software.' },
-        { t: 'Serving AI models', d: 'Your models behind a simple API, ready for your apps.' },
-        { t: 'Going to production', d: 'Container deployment, secured access, and a solution that holds the load.' },
+      headline: 'The invisible engine that connects your tools.',
+      intro: 'A well-designed API moves data between your apps, your partners and your AI models, with no retyping and no surprises in production.',
+      mock: { file: 'orders.http', req: '/v1/orders?status=paid', keys: ['id', 'customer', 'amount', 'status'], vals: ['"Awa D."', '"paid"'] },
+      pains: [
+        { t: 'Your software does not communicate', d: 'The same information is typed into three tools, and it ends up not matching.' },
+        { t: 'An AI model stuck in a notebook', d: 'It works on its author’s machine, but no app can use it.' },
+        { t: 'A legacy system that is hard to change', d: 'It supports the business, but every change becomes risky because nothing is documented.' },
       ],
+      builds: [
+        { t: 'Documented REST APIs', d: 'Every route described with Swagger, so your teams and partners can plug in without calling you.' },
+        { t: 'Integrations', d: 'Payment, email, spreadsheets, business software: your tools exchange their data automatically.' },
+        { t: 'AI as a service', d: 'Your models behind a simple API, ready to be called by any app.' },
+        { t: 'A solid production setup', d: 'Authenticated access, logs and backups: an API that holds the load and can be monitored.' },
+      ],
+      steps: [
+        { t: 'Mapping', d: 'Which systems, which data, who calls what: everything is set down in writing.' },
+        { t: 'API contract', d: 'Routes and formats are defined before they are coded, so every team can get ready.' },
+        { t: 'Build and test', d: 'Every route is tested, on an environment your teams can call.' },
+        { t: 'Production', d: 'Deployment, then hand-over of the documentation and access.' },
+      ],
+      faq: [
+        ['Can you take over an existing API?', 'Yes: I document it first, then evolve it without breaking the apps that use it.'],
+        ['Is this worth it for a small organisation?', 'Yes. Connecting two tools can be enough to remove a daily double entry.'],
+        ['Where is the API hosted?', 'On your server or with the host of your choice. It ships in a Docker container, so it is easy to move.'],
+      ],
+      cta: { t: 'Your tools can finally work together.', d: 'Tell me which ones you use, and I will propose an architecture to connect them.' },
     },
   },
 };
 
-/** Labels of these pages (main's serviceUi, legal and the service page's own labels). */
+/** Labels of these pages (the service pages' own labels, the legal pages and the 404). */
 export const UI = {
   fr: {
-    back: 'Tous les services', kicker: 'Service', builds: 'Ce que je construis', buildsTitle: 'Concrètement, je construis :',
-    examples: 'Réalisé pour de vrai', examplesTitle: 'Des projets réels, en production ou livrés.', how: 'Comment ça se passe',
-    tools: 'Les outils', next: 'Service suivant', visit: 'Voir le site en ligne',
-    getItems: ['Un premier échange pour comprendre votre besoin.', 'Un plan écrit sous 48 h : périmètre, étapes et planning.', 'Un point chaque semaine et un lien de test.', 'Le code, les contenus et le nom de domaine à votre nom à la livraison.', 'La maintenance si vous le souhaitez, ou une solution que vous gérez vous-même.'],
+    back: 'Tous les services', kicker: 'Service', painsK: 'Pour qui', builds: 'Ce que je construis', with: 'Avec', stepsK: 'Déroulé', examples: 'Réalisations', examplesTitle: 'En production, ou en cours.', faqK: 'Questions', next: 'Service suivant', visit: 'Voir le site en ligne', ask: 'Poser une question',
     home: 'Retour au site', updated: 'Dernière mise à jour', notFound: 'Page introuvable', notFoundLead: 'Cette adresse ne mène à aucune page du site.',
   },
   en: {
-    back: 'All services', kicker: 'Service', builds: 'What I build', buildsTitle: 'In practice, I build:',
-    examples: 'Built for real', examplesTitle: 'Real projects, live or delivered.', how: 'How it works',
-    tools: 'The tools', next: 'Next service', visit: 'Visit the live site',
-    getItems: ['A first conversation to understand your need.', 'A written plan within 48 hours: scope, milestones and schedule.', 'A check-in every week and a test link.', 'The code, content and domain name in your name at delivery.', 'Maintenance if you want it, or a solution you run yourself.'],
+    back: 'All services', kicker: 'Service', painsK: 'Who it is for', builds: 'What I build', with: 'With', stepsK: 'How it runs', examples: 'Case studies', examplesTitle: 'Live, or on the way.', faqK: 'Questions', next: 'Next service', visit: 'Visit the live site', ask: 'Ask a question',
     home: 'Back to the site', updated: 'Last updated', notFound: 'Page not found', notFoundLead: 'This address leads to no page of the site.',
+  },
+};
+
+/** Per page: the section titles and the line above the pack cards, so no two service pages read the same. */
+export const SERVICE_TITLES = {
+  fr: {
+    web: { pains: 'Votre site devrait vous faire gagner des clients, pas du temps perdu.', builds: 'Du site vitrine à l’outil de gestion.', steps: 'De vos contenus au site en ligne.', faq: 'Avant de lancer votre site.', price: 'Maquette, développement, mise en ligne, premier mois d’hébergement et nom de domaine la première année : tout est compris, à prix ferme après un appel gratuit.' },
+    automation: { pains: 'Si votre équipe passe ses journées à recopier, trier ou chercher.', builds: 'Quatre façons de rendre ces heures à votre équipe.', steps: 'D’une tâche manuelle à un workflow qui tourne seul.', faq: 'Avant d’automatiser.', price: 'Le prix est fixé après un appel gratuit, une fois la tâche observée avec vous.' },
+    mobile: { pains: 'Quand le travail se fait loin d’un ordinateur.', builds: 'Conçue pour un usage mobile, là où le travail se fait.', steps: 'Du premier écran aux stores.', faq: 'Avant de publier une application.', price: 'Maquettes, développement, tests et publication compris, à prix ferme après un appel gratuit.' },
+    api: { pains: 'Quand vos données tournent en rond entre vos outils.', builds: 'Des fondations sur lesquelles vos applications s’appuient.', steps: 'De la carte de vos systèmes à l’API en production.', faq: 'Avant de relier vos systèmes.', price: 'Chaque API est chiffrée sur devis, après un appel gratuit pour cartographier vos systèmes.' },
+  },
+  en: {
+    web: { pains: 'Your website should win you customers, not cost you time.', builds: 'From showcase site to management tool.', steps: 'From your content to a live site.', faq: 'Before you launch your site.', price: 'Design, build, go-live, the first month of hosting and the domain name for the first year: all included, at a fixed price after a free call.' },
+    automation: { pains: 'If your team spends its days copying, sorting or searching.', builds: 'Four ways to give those hours back to your team.', steps: 'From a manual task to a workflow that runs itself.', faq: 'Before you automate.', price: 'The price is set after a free call, once we have looked at the task together.' },
+    mobile: { pains: 'When the work happens away from a desk.', builds: 'Designed for mobile use, wherever the work happens.', steps: 'From the first screen to the stores.', faq: 'Before you publish an app.', price: 'Screen designs, build, testing and store release included, at a fixed price after a free call.' },
+    api: { pains: 'When your data goes round in circles between your tools.', builds: 'Foundations your apps can rely on.', steps: 'From a map of your systems to an API in production.', faq: 'Before you connect your systems.', price: 'Every API is quoted individually, after a free call to map your systems.' },
   },
 };

@@ -24,6 +24,8 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-400-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-1024.webp" media="(max-width: 760px), (pointer: coarse)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-2048.webp" media="(min-width: 761px) and (pointer: fine)" fetchpriority="high">
 <script>
   // pick the language before first paint: saved choice, else the browser's language
   // a reload always opens at the top (with the dive animation), on every browser
@@ -39,7 +41,11 @@
   --metal:linear-gradient(100deg,#6f7a8c 0%,#e9eef6 28%,#9aa6b8 52%,#f4f7fc 74%,#7d889a 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+html{background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+/* smooth scrolling is done by Lenis (assets/vendor/lenis.min.js), not by CSS: a CSS scroll-behavior would fight it */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 body{font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -181,7 +187,7 @@ section.block{padding:110px 0}
 /* work (sticky 3D showcase) */
 #work-head{padding-bottom:0}
 #work{height:440vh;position:relative}
-#work .sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:190px minmax(0,1fr) 300px;align-items:center;gap:32px;padding:0 40px}
+#work .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:190px minmax(0,1fr) 300px;align-items:center;gap:32px;padding:0 40px}
 #work .lbl{position:absolute;left:40px;top:96px}
 .list{position:relative;display:flex;flex-direction:column;gap:46px;padding-left:28px}
 .list:before{content:"";position:absolute;left:0;top:-20px;bottom:-20px;width:14px;background:repeating-linear-gradient(180deg,var(--line2) 0 1px,transparent 1px 9px)}
@@ -189,11 +195,16 @@ section.block{padding:110px 0}
 .list button:before{content:"";position:absolute;left:-28px;top:50%;width:18px;height:1px;background:var(--muted);transition:width .3s,background .3s}
 .list button.on{color:var(--accent)}.list button.on:before{width:26px;background:var(--accent)}
 .list .fill{position:absolute;left:0;top:-20px;width:2px;background:var(--accent);height:0;transition:height .3s}
-.viewer{perspective:1400px;display:flex;justify-content:center}
-.device{width:min(540px,100%);aspect-ratio:16/10.4;border-radius:22px;background:#111824;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);transform:rotateY(-16deg) rotateX(7deg) rotateZ(-2deg);transition:transform 1s cubic-bezier(.2,.7,.2,1);overflow:hidden;position:relative}
-.device.flip{transform:rotateY(-70deg) rotateX(7deg) rotateZ(-2deg) translateX(-60px)}
-.mock{position:absolute;inset:0}
+/* the reel: every project is a card on a curved path. The current one sits in the middle, tilted toward the mouse;
+   the one before leaves through the top, the next one already peeks in at the bottom */
+.reel{position:relative;align-self:stretch;min-height:0}
+.wcard{position:absolute;left:50%;top:50%;width:min(540px,100%);aspect-ratio:16/10.4;margin:0;border-radius:22px;background:#111824;box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;will-change:transform,opacity;transform-origin:50% 50%;cursor:pointer;backface-visibility:hidden}
+.wcard.on{cursor:default}
+.wcard:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,var(--glare,0)) 0%,rgba(255,255,255,0) 45%)}
+.mock{position:absolute;inset:-6%;will-change:transform}
 .mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.meta .swap{transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.meta.out .swap{opacity:0;transform:translateY(10px)}
 /* crop-diagnosis agent: the farmer's photo on the left, the API call in a code-editor window on the right */
 .agent{background:radial-gradient(circle at 80% 30%,rgba(29,99,216,.25),transparent 60%),#0a101a}
 .agent .ph{right:auto;width:47%;object-position:46% 42%}
@@ -212,6 +223,7 @@ section.block{padding:110px 0}
 .ok{display:inline-block;text-indent:0;padding:0 .55em;margin-left:.6em;border-radius:5px;background:rgba(52,211,153,.14);color:#34d399;font-weight:500}
 @media(max-width:760px){.agent .ph{width:100%;height:58%;object-position:42% 28%}.agent:after{top:44%;bottom:auto;left:0;width:100%;height:14%;background:linear-gradient(180deg,rgba(10,16,26,0),#0a101a)}
   .cw{top:auto;left:4%;right:4%;bottom:4%;width:auto;font-size:8.2px;line-height:1.5}.cw-code{padding:.5em 0}.cw-code .opt{display:none}.cw-bar{padding:.55em .8em}}
+.meta{position:relative;z-index:20}
 .meta .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:.98;letter-spacing:-.03em;margin:12px 0 14px;min-height:1.9em}
 .meta .res{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint);border:1px solid rgba(52,211,153,.35);border-radius:99px;padding:4px 12px;margin-bottom:14px}
@@ -219,7 +231,7 @@ section.block{padding:110px 0}
 .meta .tags{margin-bottom:24px}
 .meta .acts{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:1180px){#work .sticky{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:0 32px}.list{display:none}}
-@media(max-width:760px){#work .sticky{grid-template-columns:1fr;gap:18px;padding:80px 16px 16px;align-content:center}.meta h3{min-height:0;font-size:36px}.meta p{font-size:14px;margin-bottom:12px}.meta .tags{margin-bottom:16px}#work .lbl{left:16px;top:64px}.device{transform:none}.device.flip{transform:rotateY(-50deg)}}
+@media(max-width:760px){#work .sticky{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:96px 16px 24px;align-content:stretch}.reel{min-height:230px}.wcard{width:min(440px,92%)}.meta h3{min-height:0;font-size:36px}.meta p{font-size:14px;margin-bottom:12px}.meta .tags{margin-bottom:16px}#work .lbl{left:16px;top:64px}}
 
 /* process (sticky step list) */
 #process{height:330vh;position:relative}
@@ -375,6 +387,13 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
   #L0{transform:translate(-50%,-52%)!important}
   .band .band-track{flex-wrap:wrap;width:auto}
 }
+/* touch screens: small links get a finger-sized tap area (about 44 px tall); the negative margin keeps the layout as is */
+@media (pointer:coarse){
+  .fgrid a,.fbot a,.more{padding-block:12px;margin-block:-12px}
+  .logo{min-height:44px}
+  .chips button,.steps button{min-height:40px}
+  .lang,.burger{height:40px}
+}
 </style>
 </head>
 <body id="top">
@@ -412,8 +431,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
       <span class="badge"><span class="dot" aria-hidden="true"></span><span data-t="hero.availability"></span></span>
       <span class="eyebrow dive" data-t="hero.dive"></span>
     </div>
-    <div class="layer cap cap-1" id="L1"><b data-t="hero.rotate.0"></b><span data-t="hero.cap1"></span></div>
-    <div class="layer cap cap-2" id="L2"><b data-t="hero.rotate.1"></b><span data-t="hero.cap2"></span></div>
+    <div class="layer cap cap-1" id="L1"><b><span class="sweep" data-t="hero.rotate.0"></span></b><span data-t="hero.cap1"></span></div>
+    <div class="layer cap cap-2" id="L2"><b><span class="sweep" data-t="hero.rotate.1"></span></b><span data-t="hero.cap2"></span></div>
     <div class="layer hint" id="L3" data-t="hero.hint"></div>
     <div class="progress"><i id="prog"></i></div>
   </div>
@@ -465,14 +484,14 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
   <div class="sticky">
     <span class="eyebrow lbl" data-t="work.kicker"></span>
     <div class="list" id="wlist"><i class="fill" id="wfill"></i></div>
-    <div class="viewer"><div class="device" id="device"><div class="mock" id="mock"></div></div></div>
-    <div class="meta">
+    <div class="reel" id="reel"></div>
+    <div class="meta" id="wmeta">
       <div class="count" id="wcount">01 / 04</div>
       <h3 id="wname">—</h3>
-      <span class="res" id="wres"></span>
-      <p id="wdesc"></p>
-      <div class="tags" id="wtags"></div>
-      <div class="acts" id="wacts"></div>
+      <span class="res swap" id="wres"></span>
+      <p class="swap" id="wdesc"></p>
+      <div class="tags swap" id="wtags"></div>
+      <div class="acts swap" id="wacts"></div>
     </div>
   </div>
 </section>
@@ -620,6 +639,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
 
 <div class="drag-badge" id="dragBadge" aria-hidden="true"></div>
 
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/content.js"></script>
 <script>
@@ -631,8 +651,22 @@ const DPR = Math.min(devicePixelRatio || 1, 2);
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const ss = (a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const lerp=(a,b,t)=>a+(b-a)*t;
+// easing per frame is written for 60 frames a second; F60 rescales it to the real frame time, so the motion has
+// the same speed on a 120 Hz phone, a 60 Hz laptop or a slow frame
+let F60=1;const ease=k=>1-Math.pow(1-k,F60);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- défilement fluide ---------------- */
+// Lenis smooths the mouse wheel and trackpad (on phones the finger keeps the native scroll). Nothing else listens to
+// 'scroll': frame() below moves Lenis on, reads the scroll position once and drives every scroll animation from it,
+// so the tunnel, the project reel and the steps can never lag a frame behind the page.
+const lenis=(!reduce&&window.Lenis)?new Lenis({autoRaf:false,lerp:.1,anchors:true,stopInertiaOnNavigate:true}):null;
+const go=y=>lenis?lenis.scrollTo(y,{lerp:.08}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+// where each pinned section starts and how tall it is, measured once (and again when the layout changes),
+// never during a scroll
+const geo={dive:{top:0,h:1},work:{top:0,h:1},proc:{top:0,h:1}};
+const secProg=g=>clamp((scrollY-g.top)/Math.max(1,g.h-VH),0,1);
 
 /* ---------------- langue ---------------- */
 let lang=document.documentElement.lang==='en'?'en':'fr';
@@ -643,143 +677,318 @@ const live=p=>S.paths[p][lang]; // the site's own pages, same origin
 const fmt=(n)=>lang==='fr'?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const langHooks=[];
 
-/* ---------------- tile textures ---------------- */
+/* ---------------- tunnel ---------------- */
 // photos Unsplash (licence libre), tech only: phones, laptops, dashboards, code and app screens
 const SKIP=[33,37,38,39,40,43];
 const IMGS=Array.from({length:51},(_,i)=>i+1).filter(n=>!SKIP.includes(n)).map(n=>`assets/tunnel/a${String(n).padStart(2,'0')}.jpg`);
-const TW=460,TH=225,VIEW=360; // each picture is pre-cut a bit wider than its frame, and the frame drifts across it
-// the tunnel stays hidden until every picture is ready, then fades in as a whole (6 s at most)
-let tilesLeft=IMGS.length,tunnelReady=false,tunnelIn=0;
-const tileDone=()=>{if(--tilesLeft<=0)tunnelReady=true};setTimeout(()=>tunnelReady=true,6000);
-const TILES=IMGS.map(src=>{
-  const c=document.createElement('canvas');c.width=TW;c.height=TH;const g=c.getContext('2d');
-  g.fillStyle='#0B1F3F';g.fillRect(0,0,TW,TH);
-  c.flat=document.createElement('canvas');c.flat.width=360;c.flat.height=TH;{const fg=c.flat.getContext('2d');fg.fillStyle='#0B1F3F';fg.beginPath();fg.roundRect(0,0,360,TH,12);fg.fill()}
-  const im=new Image();im.onload=()=>{
-    const iw=im.width||180,ih=im.height||180,r=Math.max(TW/iw,TH/ih),w=iw*r,h=ih*r;
-    g.drawImage(im,(TW-w)/2,ih>iw?-(h-TH)*.12:-(h-TH)/2,w,h);g.fillStyle='rgba(11,31,63,.14)';g.fillRect(0,0,TW,TH);
-    // the framed card used by the flat tunnel (the original look): rounded corners and a thin blue border
-    const fg=c.flat.getContext('2d'),FW=360,r2=Math.max(FW/iw,TH/ih),w2=iw*r2,h2=ih*r2,frame=()=>{fg.strokeStyle='rgba(141,185,255,.35)';fg.lineWidth=2;fg.beginPath();fg.roundRect(1,1,FW-2,TH-2,12);fg.stroke()};
-    fg.save();fg.beginPath();fg.roundRect(0,0,FW,TH,12);fg.clip();fg.drawImage(im,(FW-w2)/2,ih>iw?-(h2-TH)*.12:-(h2-TH)/2,w2,h2);fg.fillStyle='rgba(11,31,63,.12)';fg.fillRect(0,0,FW,TH);fg.restore();frame();
-    tileDone();
-  };im.onerror=tileDone;im.src=src;return c;
-});
-
-/* ---------------- tunnel ---------------- */
-const tcv=$('#tunnel'),tg=tcv.getContext('2d');
-const lcv=$('#logoCv'),lg=lcv.getContext('2d');
+const tcv=$('#tunnel');
+const lcv=$('#logoCv'),lgl=lcv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false}),lg=lgl?null:lcv.getContext('2d');
 let VW=0,VH=0;
 // phones: the two hero canvases render at a lower pixel ratio (the picture stays sharp enough, the frame rate doubles)
 const PHONE=matchMedia('(max-width: 760px), (pointer: coarse)').matches, TD=PHONE?1:DPR, LD=PHONE?Math.min(devicePixelRatio||1,1.75):Math.min(devicePixelRatio||1,2);
+// Every picture is one flat card lying on the tunnel wall, drawn in real 3D with WebGL: straight edges, rounded
+// corners, no bending and no seams, at any distance. Browsers without WebGL get the 2D version instead (framed
+// cards facing the screen).
+const gl=tcv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});
+const tg=gl?null:tcv.getContext('2d');
+let glLost=false;
+tcv.addEventListener('webglcontextlost',e=>{e.preventDefault();glLost=true});
+
+// the tunnel stays hidden until its pictures are ready, then fades in as a whole (6 s at most)
+let tilesLeft=IMGS.length,tunnelReady=false,tunnelIn=0;
+const tileDone=()=>{if(--tilesLeft<=0)tunnelReady=true};setTimeout(()=>tunnelReady=true,6000);
+// WebGL: all the pictures share one texture (an atlas), 8 cells across, each cell 16:10 with a thin margin. The atlas
+// comes ready-made in one file (assets/tunnel/atlas-*.webp, built by `npm run atlas`, preloaded in <head>): one
+// download instead of 45, so the tunnel shows up fast. If that file fails, the pictures are loaded one by one instead.
+const AC=8, CW=PHONE?128:256, CH=CW*.625, PAD=2, ATL=document.createElement('canvas');
+ATL.width=AC*CW;ATL.height=AC*CW/2;
+let ag=null,atlasDirty=false,atlasSrc=ATL;
+const FLAT=[]; // 2D version: one framed card per picture
+if(gl){
+  const im=new Image();
+  im.onload=()=>{atlasSrc=im;atlasDirty=true;tunnelReady=true};
+  im.onerror=loadPictures;
+  im.src=PHONE?'assets/tunnel/atlas-1024.webp':'assets/tunnel/atlas-2048.webp';
+}else loadPictures();
+function loadPictures(){
+if(gl){ag=ATL.getContext('2d');ag.fillStyle='#0B1F3F';ag.fillRect(0,0,ATL.width,ATL.height);atlasSrc=ATL}
+IMGS.forEach((src,k)=>{
+  let fc=null;
+  if(!gl){fc=document.createElement('canvas');fc.width=360;fc.height=225;const fg=fc.getContext('2d');fg.fillStyle='#0B1F3F';fg.beginPath();fg.roundRect(0,0,360,225,12);fg.fill();FLAT[k]=fc}
+  const im=new Image();
+  im.onload=()=>{
+    const iw=im.width||180,ih=im.height||180;
+    // cover the cell; portrait pictures keep their upper part
+    const cover=(g,x,y,w0,h0)=>{const r=Math.max(w0/iw,h0/ih),w=iw*r,h=ih*r;g.drawImage(im,x+(w0-w)/2,y+(ih>iw?-(h-h0)*.12:-(h-h0)/2),w,h)};
+    if(gl){
+      const x=(k%AC)*CW+PAD,y=Math.floor(k/AC)*CH+PAD,w0=CW-2*PAD,h0=CH-2*PAD;
+      ag.save();ag.beginPath();ag.rect(x,y,w0,h0);ag.clip();cover(ag,x,y,w0,h0);ag.fillStyle='rgba(11,31,63,.12)';ag.fillRect(x,y,w0,h0);ag.restore();
+      atlasDirty=true;
+    }else{
+      const fg=fc.getContext('2d');
+      fg.save();fg.beginPath();fg.roundRect(0,0,360,225,12);fg.clip();cover(fg,0,0,360,225);fg.fillStyle='rgba(11,31,63,.12)';fg.fillRect(0,0,360,225);fg.restore();
+      fg.strokeStyle='rgba(141,185,255,.35)';fg.lineWidth=2;fg.beginPath();fg.roundRect(1,1,358,223,12);fg.stroke();
+    }
+    tileDone();
+  };
+  im.onerror=tileDone;im.src=src;
+});
+}
+
 function resize(){const nw=innerWidth,nh=$('.stage').clientHeight||innerHeight;if(nw===VW&&nh===VH&&tcv.width)return; // phone toolbars firing resize while scrolling: nothing to redo
-  VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;tg.setTransform(TD,0,0,TD,0,0);lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
-// 'flat': framed cards laid around each ring, as first built. 'curved': panels bent along the wall.
-const TUNNEL_STYLE='flat';
-const NR=innerWidth<620?16:20,GAP=.42,LEN=NR*GAP,PER=TUNNEL_STYLE==='flat'?13:(innerWidth<620?7:9),STRIPS=innerWidth<620?3:6;
-const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:TUNNEL_STYLE==='flat'?Math.random()*6.28:i*.35,spd:.03,dir:1, /* the whole tunnel turns as one piece: no picture ever moves against another */tiles:Array.from({length:PER},(_,j)=>({k:(i*PER+j)%TILES.length,ph:Math.random()*6.28}))}));
+  VW=nw;VH=nh;tcv.width=VW*TD;tcv.height=VH*TD;lcv.width=VW*LD;lcv.height=VH*LD;if(tg)tg.setTransform(TD,0,0,TD,0,0);if(lg)lg.setTransform(LD,0,0,LD,0,0);sizeCards()}
+
+// The wall: rings of PER cards. Each card spans 90% of its slot around the ring (a flat chord across the curve) and
+// is 16:10, its long side across the wall, so a ring is CLEN deep and the next ring starts just behind it.
+const NARROW=innerWidth<620;
+const PER=NARROW?10:14, SLOT=Math.PI*2/PER, HALF=SLOT/2*.9, CWID=2*Math.sin(HALF), CLEN=CWID/1.6, GAP=CLEN*1.16;
+const NR=Math.ceil((NARROW?6.7:8.4)/GAP), LEN=NR*GAP;
+// the whole tunnel turns as one piece: no picture ever moves against another
+const rings=Array.from({length:NR},(_,i)=>({z:i*GAP,rot:Math.random()*6.28,tiles:Array.from({length:PER},(_,j)=>(i*PER+j)%IMGS.length)}));
 const dive=$('#dive');
-let prog=0,cam=0,camT=0,spin=0,lean=0,lastProg=0,VIG=null;const t0=performance.now();
-// each picture is a panel on the tunnel wall: cut into vertical strips laid along the curve, from the near (outer)
-// edge to the far (inner) edge, so it bends with the tunnel. Scrolling spins the rings (back the other way when
-// you scroll up), all together as one piece.
-function drawTunnel(t,dim){
-  tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
-  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,F=.6,DEP=GAP*.62,aw=Math.PI*2/PER*.74,sw=VIEW/STRIPS;
+let prog=0,cam=0,camT=0,spin=0,lastProg=0;const t0=performance.now();
+// look around: the mouse steers the far end of the tunnel the other way, the deeper a ring the further it moves
+// (on touch screens the tunnel sways a little on its own instead)
+let stx=0,sty=0,stxT=0,styT=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;stxT=(e.clientX/VW-.5)*2;styT=(e.clientY/VH-.5)*2},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{stxT=styT=0});
+const steerX=d=>-stx*VW*.15*Math.pow(clamp(d/LEN,0,1),.75), steerY=d=>-sty*VH*.13*Math.pow(clamp(d/LEN,0,1),.75);
+const fade=(d,dim)=>ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim;
+// water: the mouse pushes the cards near it aside (they follow it with a little lag, like the service particles) and
+// leaves ripples behind it that run across the wall and fade. On touch screens a tap sends a ripple.
+// Each card is a small grid (NU × NV), so it bends gently with the water instead of moving as a stiff block.
+const NU=3,NV=2,NGV=(NU+1)*(NV+1),NQ=NU*NV;
+const RIP=[];let hmX=0,hmY=0,hmTX=-1e4,hmTY=-1e4,lrX=-1e4,lrY=-1e4,pushK=0,tNow=0;
+const addRipple=(x,y,s)=>{RIP.push({x,y,t:performance.now()/1000,s});if(RIP.length>12)RIP.shift()};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(hmTX<-1e3){hmX=e.clientX;hmY=e.clientY}hmTX=e.clientX;hmTY=e.clientY;
+  const d=Math.hypot(e.clientX-lrX,e.clientY-lrY);if(d>36){if(lrX>-1e3)addRipple(e.clientX,e.clientY,Math.min(1,d/90));lrX=e.clientX;lrY=e.clientY}},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{hmTX=hmTY=-1e4;lrX=lrY=-1e4});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')addRipple(e.clientX,e.clientY,1)},{passive:true});
+function stepWater(){tNow=performance.now()/1000;const on=hmTX>-1e3;pushK+=((on?1:0)-pushK)*ease(.08);
+  if(on){hmX+=(hmTX-hmX)*ease(.18);hmY+=(hmTY-hmY)*ease(.18)}while(RIP.length&&tNow-RIP[0].t>2.4)RIP.shift()}
+const WV=[0,0];
+function water(px,py,wk){let dx=0,dy=0;
+  if(pushK>.01){const ex=px-hmX,ey=py-hmY,e2=ex*ex+ey*ey;if(e2<32400){const d=Math.sqrt(e2)||1,f=1-d/180,m=f*f*26*pushK;dx+=ex/d*m;dy+=ey/d*m}}
+  for(const r of RIP){const age=tNow-r.t,ux=px-r.x,uy=py-r.y,d=Math.sqrt(ux*ux+uy*uy)||1,front=age*480;
+    if(d>front+80)continue; // the ring has not reached this point yet
+    const w=Math.sin(d*.05-age*10)*r.s*16*Math.exp(-age*1.7)*Math.exp(-d/380)*ss(front+80,front-60,d);
+    dx+=ux/d*w;dy+=uy/d*w}
+  WV[0]=dx*wk;WV[1]=dy*wk;return WV}
+
+/* WebGL set-up: one program for the cards, one for the veil and the dark core over them */
+let GLR=null;
+if(gl){
+  const deriv=!!gl.getExtension('OES_standard_derivatives'), aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+  const prog_=(vs,fs)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p};
+  // cards: the position comes already projected (x·w, y·w, w), so the picture is mapped in true perspective
+  const cardP=prog_(`attribute vec3 aP;attribute vec2 aUv;attribute vec2 aAt;attribute float aA;varying vec2 vUv;varying vec2 vAt;varying float vA;
+void main(){gl_Position=vec4(aP.xy,0.,aP.z);vUv=aUv;vAt=aAt;vA=aA;}`,
+  (deriv?'#extension GL_OES_standard_derivatives : enable\n#define DERIV\n':'')+`precision mediump float;
+uniform sampler2D uT;uniform vec2 uS;varying vec2 vUv;varying vec2 vAt;varying float vA;
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){
+  vec2 p=(vUv-.5)*uS; float d=box(p,uS*.5,min(uS.x,uS.y)*.08);
+#ifdef DERIV
+  float aa=max(fwidth(d),1e-4);
+#else
+  float aa=.003;
+#endif
+  float m=1.-smoothstep(-aa,aa,d);                       // rounded corners, edges smoothed per pixel
+  vec3 c=texture2D(uT,vAt).rgb;
+  float rim=1.-smoothstep(aa*.5,aa*2.,abs(d+aa*1.5));    // a thin light rim along the edge, like the 2D frame
+  c=mix(c,vec3(.553,.725,1.),rim*.4);
+  float a=m*vA; gl_FragColor=vec4(c*a,a);
+}`);
+  // veil and dark core: a gradient over the whole canvas, centred where the tunnel ends
+  const overP=prog_(`attribute vec2 aQ;varying vec2 vQ;void main(){gl_Position=vec4(aQ,0.,1.);vQ=aQ*.5+.5;}`,
+  `precision mediump float;uniform vec2 uRes;uniform vec2 uC;uniform float uR;uniform float uVeil;varying vec2 vQ;
+void main(){vec2 p=vec2(vQ.x,1.-vQ.y)*uRes;float g=.9*(1.-clamp(length(p-uC)/uR,0.,1.));float a=1.-(1.-g)*(1.-uVeil);gl_FragColor=vec4(vec3(.0275,.043,.07)*a,a);}`);
+  const buf=gl.createBuffer(), qbuf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,qbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  // cards seen at a steep angle stay sharp instead of blurring
+  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const ib=gl.createBuffer(),IX=new Uint16Array(NR*PER*NQ*6);
+  for(let c=0,o=0;c<NR*PER;c++)for(let gv=0;gv<NV;gv++)for(let gu=0;gu<NU;gu++){const b0=c*NGV+gv*(NU+1)+gu,b1=b0+NU+1;IX[o++]=b0;IX[o++]=b0+1;IX[o++]=b1+1;IX[o++]=b0;IX[o++]=b1+1;IX[o++]=b1}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,IX,gl.STATIC_DRAW);
+  GLR={cardP,overP,buf,qbuf,tex,ib,V:new Float32Array(NR*PER*NGV*8),
+    c:{aP:gl.getAttribLocation(cardP,'aP'),aUv:gl.getAttribLocation(cardP,'aUv'),aAt:gl.getAttribLocation(cardP,'aAt'),aA:gl.getAttribLocation(cardP,'aA'),uS:gl.getUniformLocation(cardP,'uS'),uT:gl.getUniformLocation(cardP,'uT')},
+    o:{aQ:gl.getAttribLocation(overP,'aQ'),uRes:gl.getUniformLocation(overP,'uRes'),uC:gl.getUniformLocation(overP,'uC'),uR:gl.getUniformLocation(overP,'uR'),uVeil:gl.getUniformLocation(overP,'uVeil')}};
+}
+function clearTunnel(){if(gl){if(!glLost){gl.viewport(0,0,tcv.width,tcv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}}else{tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH)}}
+
+// Scrolling spins the rings (back the other way when you scroll up) and flies the camera down the tunnel.
+function drawTunnel(t,dim,veil){
+  const cx=VW/2,cy=VH/2,R=Math.hypot(VW,VH)*.33,FP=R*.6, rot0=.08*t+spin; // about one turn every 80 s, plus the scroll
   const list=[];
-  for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.06)continue;list.push([d,rg])}
-  list.sort((a,b)=>b[0]-a[0]);
-  if(TUNNEL_STYLE==='flat'){
+  for(const rg of rings){const d=((rg.z-cam)%LEN+LEN)%LEN;if(d<.05)continue;list.push([d,rg])}
+  list.sort((a,b)=>b[0]-a[0]); // far to near
+  const vx=cx+steerX(LEN*.8),vy=cy+steerY(LEN*.8);
+  if(gl){
+    if(glLost)return;
+    const G=GLR,V=G.V;
+    if(atlasDirty&&tunnelReady){atlasDirty=false;gl.bindTexture(gl.TEXTURE_2D,G.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlasSrc);gl.generateMipmap(gl.TEXTURE_2D)}
+    stepWater();
+    const wet=!reduce&&(pushK>.01||RIP.length>0), aw=ATL.width,ah=ATL.height;
+    let n=0,nc=0;
     for(const [d,rg] of list){
-      const r=R*F/d, a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r<(PHONE?10:4))continue;
-      const tw=r*2*Math.PI/PER*.9, th=tw*.63, rot=rg.rot+rg.spd*t+spin*rg.dir;
-      tg.globalAlpha=a;
+      const zN=d,zF=d+CLEN;if(fade(zN,dim)<.01&&fade(zF,dim)<.01)continue;
+      const rot=rg.rot+rot0;
       for(let j=0;j<PER;j++){
-        const th0=j/PER*Math.PI*2+rot, x=cx+Math.cos(th0)*r, y=cy+Math.sin(th0)*r;
-        if(x<-tw||x>VW+tw||y<-tw||y>VH+tw)continue;
-        const q=th0+Math.PI/2, c=Math.cos(q), sn=Math.sin(q);
-        tg.setTransform(TD*c,TD*sn,-TD*sn,TD*c,TD*x,TD*y);
-        tg.drawImage(TILES[rg.tiles[j].k].flat,-tw/2,-th,tw,th);
+        // left/right edges across the wall (left is the larger angle, so the picture reads the right way round
+        // from inside the tunnel); the card is the flat plane between them, from the far edge (top of the picture)
+        // to the near edge
+        const th=j*SLOT+rot, xL=Math.cos(th+HALF),yL=Math.sin(th+HALF),xR=Math.cos(th-HALF),yR=Math.sin(th-HALF), k=rg.tiles[j];
+        const u0=((k%AC)*CW+PAD)/aw,v0=(Math.floor(k/AC)*CH+PAD)/ah,du=(CW-2*PAD)/aw,dv=(CH-2*PAD)/ah;
+        for(let gv=0;gv<=NV;gv++){
+          const v=gv/NV,z=zF+(zN-zF)*v,al=fade(z,dim),iz=FP/z,sx=cx+steerX(z),sy=cy+steerY(z),wk=clamp(.9/z,.25,1.2);
+          for(let gu=0;gu<=NU;gu++){
+            const u=gu/NU;let px=sx+(xL+(xR-xL)*u)*iz,py=sy+(yL+(yR-yL)*u)*iz;
+            if(wet){const w=water(px,py,wk);px+=w[0];py+=w[1]}
+            // already projected (x·w, y·w, w), so the picture is mapped in true perspective
+            V[n++]=(px/VW*2-1)*z;V[n++]=(1-py/VH*2)*z;V[n++]=z;V[n++]=u;V[n++]=v;V[n++]=u0+du*u;V[n++]=v0+dv*v;V[n++]=al;
+          }
+        }
+        nc++;
       }
     }
-    list.length=0;
+    gl.viewport(0,0,tcv.width,tcv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    if(n){
+      gl.useProgram(G.cardP);gl.bindBuffer(gl.ARRAY_BUFFER,G.buf);gl.bufferData(gl.ARRAY_BUFFER,V.subarray(0,n),gl.DYNAMIC_DRAW);
+      const c=G.c,S=32;
+      gl.enableVertexAttribArray(c.aP);gl.vertexAttribPointer(c.aP,3,gl.FLOAT,false,S,0);
+      gl.enableVertexAttribArray(c.aUv);gl.vertexAttribPointer(c.aUv,2,gl.FLOAT,false,S,12);
+      gl.enableVertexAttribArray(c.aAt);gl.vertexAttribPointer(c.aAt,2,gl.FLOAT,false,S,20);
+      gl.enableVertexAttribArray(c.aA);gl.vertexAttribPointer(c.aA,1,gl.FLOAT,false,S,28);
+      gl.uniform2f(c.uS,CWID,CLEN);gl.uniform1i(c.uT,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.tex);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,nc*NQ*6,gl.UNSIGNED_SHORT,0);
+      for(const a of [c.aP,c.aUv,c.aAt,c.aA])gl.disableVertexAttribArray(a);
+    }
+    // the dark core where the tunnel ends (it follows the steering) and, at the start, the veil behind the title
+    const o=G.o;gl.useProgram(G.overP);gl.bindBuffer(gl.ARRAY_BUFFER,G.qbuf);gl.enableVertexAttribArray(o.aQ);gl.vertexAttribPointer(o.aQ,2,gl.FLOAT,false,0,0);
+    gl.uniform2f(o.uRes,VW,VH);gl.uniform2f(o.uC,vx,vy);gl.uniform1f(o.uR,R*.7);gl.uniform1f(o.uVeil,veil>.01?veil:0);
+    gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(o.aQ);
+    return;
   }
+  // 2D version: framed cards around each ring, facing the screen
+  tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);
   for(const [d,rg] of list){
-    const r1=R*F/d, r0=R*F/(d+DEP), a=ss(LEN,LEN*.45,d)*ss(.06,.5,d)*dim; if(a<.01||r1<(PHONE?42:6))continue;
-    const rot=rg.rot+rg.spd*t+spin*rg.dir, h=r1-r0, sk=lean*rg.dir;
-    // strips are drawn opaque (overlaps would show as stripes if they were see-through); the panel is then
-    // faded with a dark veil over its own curved shape
-    const veilA=1-a;
+    const r=R*.6/d, a=fade(d,dim); if(a<.01||r<(PHONE?10:4))continue;
+    const tw=r*CWID, th=tw*.63, rot=rg.rot+rot0, rcx=cx+steerX(d), rcy=cy+steerY(d);
+    tg.globalAlpha=a;
     for(let j=0;j<PER;j++){
-      const tile=rg.tiles[j], a0=j/PER*Math.PI*2+rot, mid=a0+aw/2;
-      const mx=cx+Math.cos(mid)*r1, my=cy+Math.sin(mid)*r1; if(mx<-r1*.5||mx>VW+r1*.5||my<-r1*.5||my>VH+r1*.5)continue;
-      const src=TILES[tile.k], off=(TW-VIEW)/2*(1+Math.sin(t*.25+tile.ph));
-      // curved panels: the same number of strips at every distance (no jump as a panel comes closer), sized for the
-      // outer edge so they overlap, and clipped to the panel's own slot so nothing spills into the neighbours
-      const ns=STRIPS, ssw=VIEW/ns, w=r1*aw/ns*1.08;
-      const clip=true; // every panel trimmed to its own slot
-      if(clip){tg.setTransform(TD,0,0,TD,0,0);tg.save();tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.clip()}
-      for(let s2=0;s2<ns;s2++){
-        const ang=a0+(s2+.5)/ns*aw, c=Math.cos(ang), sn=Math.sin(ang);
-        // local axes: x along the curve, y pointing out from the centre
-        const lx=Math.cos(ang+Math.PI/2+sk), ly=Math.sin(ang+Math.PI/2+sk);
-        tg.setTransform(TD*lx,TD*ly,TD*c,TD*sn,TD*(cx+c*r0),TD*(cy+sn*r0));
-        tg.drawImage(src,off+s2*ssw,0,ssw+.6,TH,-w/2,0,w,h);
-      }
-      if(clip)tg.restore();
-      tg.setTransform(TD,0,0,TD,0,0);
-      if(veilA>.01){tg.fillStyle=`rgba(8,14,26,${veilA.toFixed(3)})`;tg.beginPath();tg.arc(cx,cy,r1+1,a0,a0+aw);tg.arc(cx,cy,Math.max(0,r0-1),a0+aw,a0,true);tg.closePath();tg.fill()}
-      if(PHONE||r1<70)continue;
-      tg.strokeStyle='rgba(141,185,255,.32)';tg.lineWidth=Math.max(.6,r1/320);
-      tg.beginPath();tg.arc(cx,cy,r1,a0,a0+aw);tg.arc(cx,cy,r0,a0+aw,a0,true);tg.closePath();tg.stroke();
+      const th0=j*SLOT+rot, x=rcx+Math.cos(th0)*r, y=rcy+Math.sin(th0)*r;
+      if(x<-tw||x>VW+tw||y<-tw||y>VH+tw)continue;
+      const q=th0+Math.PI/2, c=Math.cos(q), sn=Math.sin(q);
+      tg.setTransform(TD*c,TD*sn,-TD*sn,TD*c,TD*x,TD*y);
+      tg.drawImage(FLAT[rg.tiles[j]],-tw/2,-th,tw,th);
     }
   }
   tg.globalAlpha=1;tg.setTransform(TD,0,0,TD,0,0);
-  if(!VIG||VIG.k!==VW+'x'+VH){VIG=tg.createRadialGradient(cx,cy,0,cx,cy,R*.7);VIG.addColorStop(0,'rgba(7,11,18,.9)');VIG.addColorStop(1,'rgba(7,11,18,0)');VIG.k=VW+'x'+VH}
+  const VIG=tg.createRadialGradient(vx,vy,0,vx,vy,R*.7);VIG.addColorStop(0,'rgba(7,11,18,.9)');VIG.addColorStop(1,'rgba(7,11,18,0)');
   tg.fillStyle=VIG;tg.fillRect(0,0,VW,VH);
+  if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
 }
 
 /* ---------------- particle logo ---------------- */
+// The Commit AI "C" at the end of the tunnel, like the template's logo: a thick 3D letter made of thousands of small
+// lit beads packed at random. Its outline comes from the logo's squares (assets/logo.svg) merged into one shape; each
+// bead keeps the colour of the square it sits in. Before it forms, the beads float as a ball in the middle of the tunnel.
 const RECTS=[[121.6,16.8,15.1,0],[92.3,15.0,23.3,0],[50.7,36.7,14.0,0],[117.5,35.3,19.2,0],[69.4,39.1,22.9,0],[97.5,44.3,14.2,0],[47.6,63.1,21.1,0],[45.0,88.6,22.8,0],[47.6,115.8,21.1,0],[97.5,141.6,14.2,0],[69.4,138.0,22.9,0],[117.5,145.5,19.2,0],[50.7,149.2,14.0,0],[92.3,161.7,23.3,0],[121.6,168.1,15.1,0],[143.9,22.9,9.4,1],[72.8,21.6,12.9,1],[142.2,36.1,13.8,1],[161.0,37.9,12.0,1],[141.1,53.9,9.3,1],[31.2,75.6,12.2,1],[27.0,93.1,13.8,1],[31.2,112.2,12.2,1],[141.1,136.8,9.3,1],[161.0,150.1,12.0,1],[142.2,150.1,13.8,1],[72.8,165.5,12.9,1],[143.9,167.8,9.4,1],[64.0,28.9,5.3,2],[40.6,50.7,6.9,2],[158.0,53.8,6.7,2],[55.3,53.8,6.9,2],[35.1,62.2,8.8,2],[73.2,67.0,9.1,2],[70.7,84.2,4.6,2],[70.7,111.2,4.6,2],[73.2,123.9,9.1,2],[35.1,129.1,8.8,2],[55.3,139.3,6.9,2],[158.0,139.5,6.7,2],[40.6,142.3,6.9,2],[64.0,165.8,5.3,2],[100.0,86.3,27.4,3]];
 const COLS=[[61,121,221],[99,154,242],[157,195,255],[245,249,255]];
-// each particle is a small lit ball, like the template's logo: one pre-rendered sphere sprite per colour
-const SPR=COLS.map(c=>{const n=innerWidth<620?28:56, /* about the size a ball is drawn at, so no costly shrinking per draw */cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
-  const m=(f,w)=>`rgb(${Math.min(255,c[0]*f+255*w)|0},${Math.min(255,c[1]*f+255*w)|0},${Math.min(255,c[2]*f+255*w)|0})`;
-  const gr=g.createRadialGradient(n*.36,n*.32,n*.03,n*.5,n*.5,n*.5);
-  gr.addColorStop(0,m(1,.75));gr.addColorStop(.18,m(1,.25));gr.addColorStop(.5,m(.95,0));gr.addColorStop(.82,m(.45,0));gr.addColorStop(.95,m(.2,0));gr.addColorStop(1,'rgba(0,0,0,0)');
-  g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n/2,0,7);g.fill();return cv});
-const P=[];
-const SMALL=innerWidth<620, STEP=SMALL?3.3:1.9, LAYERS=SMALL?[-.09,.09]:[-.12,-.04,.04,.12];
-for(const [x,y,s,k] of RECTS){for(let a=STEP/2;a<s;a+=STEP)for(let b=STEP/2;b<s;b+=STEP)for(const lz of LAYERS){
-  const tx=(x+a-104)/88,ty=(y+b-100)/88,tz=lz+(Math.random()-.5)*.02;
-  const u=Math.random()*6.28,w=Math.acos(2*Math.random()-1),rr=1.2+Math.random()*2.4;
-  P.push({tx,ty,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,k,j:.9+Math.random()*.25})
-}}
-let sortTick=0;const NP=P.length, PX=new Float32Array(NP), PY=new Float32Array(NP), PZ=new Float32Array(NP), ORD=Array.from({length:NP},(_,i)=>i);
+const SMALL=innerWidth<620;
+// the shape: every square drawn a little larger with rounded corners, so neighbours merge into one smooth letter
+const MASK=(()=>{const S=200,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle='#fff';for(const [x,y,s,k] of RECTS){const e=k===3?1:3.2;g.beginPath();g.roundRect(x-e,y-e,s+2*e,s+2*e,e+2);g.fill()}
+  return g.getImageData(0,0,S,S).data})();
+const inMask=(x,y)=>x>=0&&y>=0&&x<200&&y<200&&MASK[((y|0)*200+(x|0))*4+3]>127;
+// the colour of a bead: the square it is in, else the nearest one
+const colourAt=(x,y)=>{let best=0,bd=1e9;for(const [rx,ry,s,k] of RECTS){const dx=Math.max(rx-x,0,x-rx-s),dy=Math.max(ry-y,0,y-ry-s),d=dx*dx+dy*dy;if(d<bd){bd=d;best=k;if(!d)break}}return best};
+const P=[], NB=reduce?(SMALL?2200:4500):(SMALL?3800:9000), DEPTH=.17;
+while(P.length<NB){
+  const x=Math.random()*200,y=Math.random()*200;if(!inMask(x,y))continue;
+  const k=colourAt(x,y);
+  // most beads sit near the front and back faces, where they are seen; the rest fill the thickness
+  const r=Math.random(),tz=(r<.7?(Math.random()<.5?-1:1)*(.78+Math.random()*.22):(Math.random()*2-1))*DEPTH*(k===3?.7:1);
+  // the starting ball, filled evenly
+  const u=Math.random()*6.283,w=Math.acos(2*Math.random()-1),rr=1.05*Math.cbrt(Math.random());
+  const sh=.86+Math.random()*.24;
+  P.push({tx:(x-104)/88,ty:(y-100)/88,tz,sx:Math.sin(w)*Math.cos(u)*rr,sy:Math.sin(w)*Math.sin(u)*rr,sz:Math.cos(w)*rr,ox:0,oy:0,vx:0,vy:0,k,j:.8+Math.random()*.45,
+    c:COLS[k].map(v=>Math.min(1,v/255*sh))});
+}
+const NP=P.length, PX=new Float32Array(NP), PY=new Float32Array(NP), PZ=new Float32Array(NP);
 let rotY=0,userRot=0,dragging=false,lastX=0,mx=-9999,my=-9999;
 lcv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;mx=e.clientX;my=e.clientY;lcv.setPointerCapture(e.pointerId)});
 lcv.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(dragging){userRot+=(e.clientX-lastX)*.01;lastX=e.clientX}});
 const lup=()=>{dragging=false;if(touch){mx=my=-9999}};
 lcv.addEventListener('pointerup',lup);lcv.addEventListener('pointercancel',lup);
 lcv.addEventListener('pointerleave',()=>{mx=my=-9999});
+
+// WebGL: each bead is a point drawn as a lit sphere; the depth buffer hides the beads behind, no sorting needed
+let LGR=null;
+if(lgl){
+  const sh=(type,src)=>{const s=lgl.createShader(type);lgl.shaderSource(s,src);lgl.compileShader(s);return s};
+  const pr=lgl.createProgram();
+  lgl.attachShader(pr,sh(lgl.VERTEX_SHADER,`attribute vec4 aP;attribute vec3 aC;uniform float uD;varying vec3 vC;varying float vA;
+void main(){gl_Position=vec4(aP.xy,aP.z,1.);gl_PointSize=aP.w*uD;vC=aC;}`));
+  lgl.attachShader(pr,sh(lgl.FRAGMENT_SHADER,`precision mediump float;uniform float uA;varying vec3 vC;
+void main(){vec2 q=gl_PointCoord*2.-1.;float r2=dot(q,q);if(r2>1.)discard;
+  vec3 n=vec3(q.x,-q.y,sqrt(1.-r2)),L=normalize(vec3(-.45,.6,.68));
+  float dif=max(dot(n,L),0.),spe=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),22.);
+  vec3 c=vC*(.2+.9*dif)+vec3(.85,.92,1.)*spe*.55;
+  float a=uA*(1.-smoothstep(.82,1.,r2)*.6);gl_FragColor=vec4(c*a,a);}`));
+  lgl.linkProgram(pr);
+  const cb=lgl.createBuffer();lgl.bindBuffer(lgl.ARRAY_BUFFER,cb);lgl.bufferData(lgl.ARRAY_BUFFER,new Float32Array(P.flatMap(p=>p.c)),lgl.STATIC_DRAW);
+  LGR={pr,cb,pb:lgl.createBuffer(),V:new Float32Array(NP*4),aP:lgl.getAttribLocation(pr,'aP'),aC:lgl.getAttribLocation(pr,'aC'),uD:lgl.getUniformLocation(pr,'uD'),uA:lgl.getUniformLocation(pr,'uA')};
+  lgl.enable(lgl.DEPTH_TEST);lgl.depthFunc(lgl.LEQUAL);lgl.enable(lgl.BLEND);lgl.blendFunc(lgl.ONE,lgl.ONE_MINUS_SRC_ALPHA);
+}
+// 2D version (no WebGL): one pre-rendered ball per colour, drawn far to near
+const SPR=lgl?null:COLS.map(c=>{const n=SMALL?28:56,cv=document.createElement('canvas');cv.width=cv.height=n;const g=cv.getContext('2d');
+  const m=(f,w)=>`rgb(${Math.min(255,c[0]*f+255*w)|0},${Math.min(255,c[1]*f+255*w)|0},${Math.min(255,c[2]*f+255*w)|0})`;
+  const gr=g.createRadialGradient(n*.36,n*.32,n*.03,n*.5,n*.5,n*.5);
+  gr.addColorStop(0,m(1,.75));gr.addColorStop(.18,m(1,.25));gr.addColorStop(.5,m(.95,0));gr.addColorStop(.82,m(.45,0));gr.addColorStop(.95,m(.2,0));gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=gr;g.beginPath();g.arc(n/2,n/2,n/2,0,7);g.fill();return cv});
+let sortTick=0;const ORD=Array.from({length:NP},(_,i)=>i);
+let logoClear=false;
 function drawLogo(form,alpha,zoom=1){
-  lg.clearRect(0,0,VW,VH); if(alpha<.01)return;
+  if(alpha<.01){if(!logoClear){logoClear=true;if(lgl){lgl.viewport(0,0,lcv.width,lcv.height);lgl.clearColor(0,0,0,0);lgl.clear(lgl.COLOR_BUFFER_BIT|lgl.DEPTH_BUFFER_BIT)}else lg.clearRect(0,0,VW,VH)}return}
+  logoClear=false;
   const now=performance.now()/1000;
-  if(!dragging)userRot*=.97; rotY=(reduce?0:Math.sin(now*.6)*.55)+userRot;
+  if(!dragging)userRot*=Math.pow(.97,F60); rotY=(reduce?0:Math.sin(now*.6)*.55)+userRot;
   const rotX=reduce?.12:.18+Math.sin(now*.45)*.1;
   const cx=VW/2,cy=VH/2,Sz=Math.min(VW,VH)*.3*zoom,cs=Math.cos(rotY),sn=Math.sin(rotY),cX=Math.cos(rotX),sX=Math.sin(rotX);
-  const ball=STEP/88*Sz*1.45;
+  // bead size: about the spacing between beads once the letter is formed, a little smaller while they float as a ball
+  const ball=(SMALL?.046:.03)*Sz;
   for(let i=0;i<NP;i++){const p=P[i];
     const x=lerp(p.sx,p.tx,form),y=lerp(p.sy,p.ty,form),z=lerp(p.sz,p.tz,form);
     const X=x*cs+z*sn, Z1=-x*sn+z*cs, Yr=y*cX-Z1*sX, Z=y*sX+Z1*cX+2.6, k=2.6/Z;
-    let px=cx+X*Sz*k, py=cy+Yr*Sz*k;
+    const px=cx+X*Sz*k, py=cy+Yr*Sz*k;
+    // the pointer pushes the beads aside; they spring back
     const dx=px+p.ox-mx, dy=py+p.oy-my, d2=dx*dx+dy*dy;
     if(d2<9000){const f=(9000-d2)/9000*2.4, d=Math.sqrt(d2)||1; p.vx+=dx/d*f; p.vy+=dy/d*f}
     p.vx+=-p.ox*.05;p.vy+=-p.oy*.05;p.vx*=.86;p.vy*=.86;p.ox+=p.vx;p.oy+=p.vy;
     PX[i]=px+p.ox;PY[i]=py+p.oy;PZ[i]=Z;
   }
+  if(lgl){
+    const G=LGR,V=G.V;
+    for(let i=0;i<NP;i++){const Z=PZ[i],o=i*4;
+      V[o]=PX[i]/VW*2-1;V[o+1]=1-PY[i]/VH*2;V[o+2]=clamp((Z-2.6)/2.6,-.99,.99);V[o+3]=lerp(ball*.6,ball,form)*(2.6/Z)*P[i].j}
+    lgl.viewport(0,0,lcv.width,lcv.height);lgl.clearColor(0,0,0,0);lgl.clear(lgl.COLOR_BUFFER_BIT|lgl.DEPTH_BUFFER_BIT);
+    lgl.useProgram(G.pr);
+    lgl.bindBuffer(lgl.ARRAY_BUFFER,G.pb);lgl.bufferData(lgl.ARRAY_BUFFER,V,lgl.DYNAMIC_DRAW);lgl.enableVertexAttribArray(G.aP);lgl.vertexAttribPointer(G.aP,4,lgl.FLOAT,false,0,0);
+    lgl.bindBuffer(lgl.ARRAY_BUFFER,G.cb);lgl.enableVertexAttribArray(G.aC);lgl.vertexAttribPointer(G.aC,3,lgl.FLOAT,false,0,0);
+    lgl.uniform1f(G.uD,LD);lgl.uniform1f(G.uA,alpha);
+    lgl.drawArrays(lgl.POINTS,0,NP);
+    return;
+  }
+  lg.clearRect(0,0,VW,VH);
   if((sortTick++%(SMALL?4:2))===0)ORD.sort((a,b)=>PZ[b]-PZ[a]); // far to near, so near balls cover the ones behind
   for(const i of ORD){const p=P[i],Z=PZ[i],k=2.6/Z;
-    const sz=lerp(1.6,ball,form)*k*p.j;
+    const sz=lerp(ball*.8,ball*1.3,form)*k*p.j;
     lg.globalAlpha=alpha*clamp(1.9-Z*.42,.28,1);
     lg.drawImage(SPR[p.k],PX[i]-sz/2,PY[i]-sz/2,sz,sz);
   }
@@ -788,32 +997,44 @@ function drawLogo(form,alpha,zoom=1){
 
 /* ---------------- hero loop ---------------- */
 const L=[0,1,2,3].map(i=>$('#L'+i)), ring=$('#ring'), pb=$('#prog');
-function heroProgress(){if(reduce)return 0;const r=dive.getBoundingClientRect();return clamp(-r.top/(r.height-VH),0,1)}
+function heroProgress(){return reduce?0:secProg(geo.dive)}
 let heroVisible=true;
 new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(dive);
+let lastSY=-1;
+let lastNow=0;
 function frame(now){
+  F60=lastNow?clamp((now-lastNow)/16.667,.25,6):1;lastNow=now;
+  if(lenis)lenis.raf(now);
+  // scroll-driven parts are recomputed only when the page has actually moved
+  if(scrollY!==lastSY){lastSY=scrollY;onScroll()}
   if(heroVisible){
     prog=heroProgress();
     const dp=prog-lastProg;lastProg=prog;
     if(!reduce){spin+=dp*3.5}
-    camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+= (camT-cam)*.12;
+    camT=prog*LEN*1.5+(reduce?0:(now-t0)/1000*.12); cam+=(camT-cam)*ease(.12);
     const t=reduce?0:(now-t0)/1000;
-    if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04));
+    if(touch&&!reduce){stxT=Math.sin(t*.23)*.35;styT=Math.cos(t*.19)*.25}
+    if(!reduce){stx+=(stxT-stx)*ease(.05);sty+=(styT-sty)*ease(.05)}
+    if(tunnelReady)tunnelIn=Math.min(1,tunnelIn+(reduce?1:.04*F60));
     const tdim=1-ss(.62,.88,prog)*.9;
     const tin=(tunnelIn*tunnelIn).toFixed(3);if(tcv._in!==tin){tcv._in=tin;tcv.style.opacity=tin} // fade the whole tunnel in once its pictures are loaded
-    if(!PHONE||tdim>.15)drawTunnel(t,tdim);else if(!tcv._cleared){tg.setTransform(TD,0,0,TD,0,0);tg.clearRect(0,0,VW,VH);tcv._cleared=1}
-    if(tdim>.15)tcv._cleared=0;
-    const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42); if(veil>.01){tg.fillStyle=`rgba(7,11,18,${veil})`;tg.fillRect(0,0,VW,VH)}
+    const veil=(1-ss(.02,.14,prog))*(VW<760?.6:.42);
+    if(!PHONE||tdim>.15){drawTunnel(t,tdim,veil);tcv._cleared=0}else if(!tcv._cleared){clearTunnel();tcv._cleared=1}
     const form=ss(.7,.93,prog), la=ss(.55,.7,prog);
     drawLogo(form,la,1+ss(.93,1,prog)*.25);
-    lcv.style.pointerEvents=prog>.8?'auto':'none';
+    const pe=prog>.8?'auto':'none';if(lcv._pe!==pe){lcv._pe=pe;lcv.style.pointerEvents=pe}
     const o=[1-ss(.04,.14,prog), ss(.18,.26,prog)*(1-ss(.38,.46,prog)), ss(.42,.5,prog)*(1-ss(.62,.7,prog)), ss(.88,.95,prog)];
     L.forEach((el,i)=>{const v=o[i].toFixed(3);if(el._o!==v){el._o=v;el.style.opacity=v;el.style.visibility=o[i]<.02?'hidden':'visible'}});
     if(!reduce&&o[0]>.01){const tr=`translate(-50%,-52%) scale(${(1+prog*2.2).toFixed(3)})`;if(L[0]._t!==tr){L[0]._t=tr;L[0].style.transform=tr}}
     const ro=(reduce?0:(1-ss(.1,.2,prog)*.7)*(1-ss(.58,.76,prog))*(prog<.02?0:1)).toFixed(3);if(ring._o!==ro){ring._o=ro;ring.style.opacity=ro}
+    if(+ro>0){const rt=`translate(calc(-50% + ${steerX(LEN*.8).toFixed(1)}px),calc(-50% + ${steerY(LEN*.8).toFixed(1)}px))`;if(ring._t!==rt){ring._t=rt;ring.style.transform=rt}}
+    // the two captions draw in with the same metallic sweep as the section titles, each time they appear
+    for(const i of [1,2]){const on=o[i]>.5,b=L[i].firstElementChild.firstElementChild;if(b._on!==on){b._on=on;b.classList.toggle('in',on)}}
     const pt=`scaleY(${prog.toFixed(4)})`;if(pb._t!==pt){pb._t=pt;pb.style.transform=pt}
   }
+  drawWork();
   drawCards(now/1000);
+  moveCarousels();
   requestAnimationFrame(frame);
 }
 function heroTitle(){
@@ -873,7 +1094,7 @@ function drawCards(t){
   for(const c of cards){ if(!c.vis||!c.w)continue;
     const r=c.el.getBoundingClientRect(), mid=(r.top+r.height/2)/innerHeight;
     const target=reduce?1:ss(.95,.62,mid);
-    c.m+=(target-c.m)*.06;
+    c.m+=(target-c.m)*ease(.06);
     const g=c.g,W=c.w,H=c.h;g.clearRect(0,0,W,H);
     const wideNow=W/H>1.6;
     const cx=W/2,cy=H*.52, iS=Math.min(W*(wideNow?.38:.62),H*.8), bW=W*(wideNow?.62:.9), bH=H*.95, tt=reduce?0:t;
@@ -917,37 +1138,76 @@ const MOCKS=[
   ()=>`<div class="agent" style="position:absolute;inset:0"><img class="ph" src="assets/agent-cultures.webp" alt=""></div>`+API_MOCK(),
   ()=>`<img src="assets/lumen-chat.webp" alt="">`,
 ];
-const wlist=$('#wlist'),device=$('#device'),mock=$('#mock'),workSec=$('#work'),NW=MOCKS.length;
+const wlist=$('#wlist'),reel=$('#reel'),wmeta=$('#wmeta'),workSec=$('#work'),NW=MOCKS.length;
+reel.innerHTML=MOCKS.map((_,i)=>`<figure class="wcard" data-i="${i}"><div class="mock"></div></figure>`).join('');
+const wcards=$$('.wcard'),wmocks=wcards.map(c=>c.firstElementChild);
+const fillMocks=()=>wmocks.forEach((m,i)=>m.innerHTML=MOCKS[i]());
+// the middle of project i's stretch of the pinned section
+const goWork=i=>go(geo.work.top+(i+.5)/NW*(geo.work.h-VH));
+wcards.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==cur)goWork(i)}));
 function buildWorkList(){
-  wlist.querySelectorAll('button').forEach(b=>b.remove());
-  T().work.items.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w.name;b.onclick=()=>{const r=workSec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(i+.5)/NW*(r.height-innerHeight),behavior:reduce?'auto':'smooth'})};wlist.appendChild(b)});
+  wlist.querySelectorAll('button').forEach(b=>b.parentNode.removeChild(b));
+  T().work.items.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w.name;b.onclick=()=>goWork(i);wlist.appendChild(b)});
 }
-let cur=-1,flipT=0;
+let cur=-1,swapT=0;
 function setWork(i,force){if(i===cur&&!force)return;cur=i;
   const W=T().work, w=W.items[i];
   [...wlist.querySelectorAll('button')].forEach((b,k)=>b.classList.toggle('on',k===i));
-  $('#wfill').style.height=`calc(${(i+1)/NW*100}% + 20px)`;
+  wcards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.setAttribute('aria-hidden',k===i?'false':'true')});
   const apply=()=>{
-    mock.innerHTML=MOCKS[i]();
-    $('#wcount').textContent=`0${i+1} / 0${NW}`;$('#wname').textContent=w.title;$('#wres').textContent=w.result;
+    $('#wcount').textContent=`0${i+1} / 0${NW}`;
+    // the title draws in with the metallic sweep, like the section titles
+    $('#wname').innerHTML=`<span class="sweep in">${esc(w.title)}</span>`;$('#wres').textContent=w.result;
     $('#wdesc').textContent=`${w.client} · ${w.desc}`;
     $('#wtags').innerHTML=[T().services.items[w.service].title,w.year].map(t=>`<span>${esc(t)}</span>`).join('');
     $('#wacts').innerHTML=(w.url?`<a class="btn btn-light" href="${w.url}" target="_blank" rel="noopener noreferrer"><svg class="fi" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>${esc(W.visit)}</a><a class="btn btn-ghost" href="#contact">${esc(W.similar)}</a>`:`<a class="btn btn-light" href="#contact">${esc(W.similar)}</a>`);
-    device.classList.remove('flip');
+    wmeta.classList.remove('out');
   };
   if(force||reduce){apply();return}
-  device.classList.add('flip');clearTimeout(flipT);flipT=setTimeout(apply,320);
+  wmeta.classList.add('out');clearTimeout(swapT);swapT=setTimeout(apply,220);
 }
-function onWorkScroll(){const r=workSec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight),0,.999);setWork(Math.floor(p*NW))}
-langHooks.push(()=>{buildWorkList();setWork(Math.max(cur,0),true)});
+// wpf: where the reel stands, in projects (1.5 = halfway from the 2nd to the 3rd). Each project holds still for
+// the middle of its stretch, then the reel glides to the next one.
+let wp=0,wpf=0,workVis=false,tmx=0,tmy=0,tmxT=0,tmyT=0;
+new IntersectionObserver(es=>workVis=es[0].isIntersecting).observe(workSec);
+workSec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmxT=(e.clientX/innerWidth-.5)*2;tmyT=(e.clientY/innerHeight-.5)*2},{passive:true});
+workSec.addEventListener('pointerleave',()=>{tmxT=tmyT=0});
+function onWorkScroll(){
+  wp=secProg(geo.work);
+  const x=clamp(wp*NW-.5,0,NW-1),f=Math.floor(x);wpf=reduce?Math.min(NW-1,Math.floor(wp*.999*NW)):f+ss(.2,.8,x-f);
+  setWork(Math.min(NW-1,Math.floor(wp*.999*NW)));
+  const fh=`calc(${(wp*100).toFixed(2)}% + 20px)`;if(wlist._h!==fh){wlist._h=fh;$('#wfill').style.height=fh}
+}
+function drawWork(){
+  if(!workVis)return;
+  tmx+=(tmxT-tmx)*ease(.08);tmy+=(tmyT-tmy)*ease(.08);
+  const m=VW<=760, H=geo.reelH, W=geo.reelW;
+  wcards.forEach((c,i)=>{
+    const d=i-wpf, a=Math.abs(d), b=1-ss(0,1,a); // b: 1 for the current card, 0 once it has left the middle
+    // the path: up and to the left for the ones already seen, down and to the left for the next ones
+    // (to the right on phones, where the text sits under the reel)
+    const x=(m?1:-1)*Math.min(a,2)*W*(m?.3:.4), y=d*H*(m?.5:.5);
+    const s=1-Math.min(a,1.6)*.44, rz=-d*(m?10:13)+(m?0:-2)*b;
+    const ry=((m?0:-16)+tmx*10)*b, rx=((m?0:7)-tmy*8)*b;
+    const op=(1-ss(1.15,1.7,a))*(m&&a>.5?.6:1);
+    const tf=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1400px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+    if(c._t!==tf){c._t=tf;c.style.transform=tf}
+    const ov=op.toFixed(3);if(c._o!==ov){c._o=ov;c.style.opacity=ov;c.style.visibility=op<.01?'hidden':'visible';c.style.zIndex=10-Math.round(a*3)}
+    // inside the card the picture drifts against the card's own movement, and a soft light follows the mouse
+    const mt=`translate3d(${(-tmx*1.5*b).toFixed(2)}%,${(-d*5).toFixed(2)}%,0)`;if(wmocks[i]._t!==mt){wmocks[i]._t=mt;wmocks[i].style.transform=mt}
+    const gl=(b*clamp(.08-tmx*.06+tmy*.03,0,.16)).toFixed(3);if(c._g!==gl){c._g=gl;c.style.setProperty('--glare',gl)}
+  });
+}
+langHooks.push(()=>{buildWorkList();fillMocks();setWork(Math.max(cur,0),true)});
 
 /* ---------------- méthode ---------------- */
 const NS=COPY.fr.how.steps.length, procSec=$('#process');
 $('#stepview').innerHTML=COPY.fr.how.steps.map((_,i)=>`<article><span class="num">0${i+1}</span><span class="eyebrow" data-t="how.steps.${i}.tag"></span><h3 data-t="how.steps.${i}.t"></h3><p data-t="how.steps.${i}.d"></p></article>`).join('');
-COPY.fr.how.steps.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.dataset.t=`how.steps.${i}.tag`;b.onclick=()=>{const r=procSec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(i+.5)/NS*(r.height-innerHeight),behavior:reduce?'auto':'smooth'})};$('#steps').appendChild(b)});
+COPY.fr.how.steps.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.dataset.t=`how.steps.${i}.tag`;b.onclick=()=>go(geo.proc.top+(i+.5)/NS*(geo.proc.h-VH));$('#steps').appendChild(b)});
 let curStep=-1;
-function onProcScroll(){const r=procSec.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight),0,.999);const i=Math.floor(p*NS);
-  $('#sfill').style.height=`calc(${p*100}% + 24px)`;
+const sfill=$('#sfill');
+function onProcScroll(){const p=Math.min(secProg(geo.proc),.999);const i=Math.floor(p*NS);
+  const fh=`calc(${(p*100).toFixed(2)}% + 24px)`;if(sfill._h!==fh){sfill._h=fh;sfill.style.height=fh}
   if(i===curStep)return;curStep=i;
   $$('#stepview article').forEach((a,k)=>a.classList.toggle('on',k===i));
   $$('#steps button').forEach((b,k)=>b.classList.toggle('on',k===i));
@@ -964,21 +1224,25 @@ langHooks.push(renderPacks);
 /* ---------------- carrousels glissables ---------------- */
 const badge=$('#dragBadge');
 const carousels=$$('[data-carousel]').map(car=>{
-  const track=car.querySelector('.track');const o={x:0,tx:0};let down=false,sx=0,sy=0,ox=0,moved=false;
+  const track=car.querySelector('.track');const o={x:0,tx:0};let down=false,sx=0,sy=0,ox=0,moved=false,pt='mouse',lx=0,lt=0,vel=0;
   const maxX=()=>Math.min(0,car.clientWidth-track.scrollWidth);
   // every press resets the drag state, so a tap on a link or button inside a card is always a click
-  car.addEventListener('pointerdown',e=>{moved=false;if(e.button)return;down=true;sx=e.clientX;sy=e.clientY;ox=o.tx});
+  car.addEventListener('pointerdown',e=>{moved=false;if(e.button)return;down=true;sx=lx=e.clientX;sy=e.clientY;ox=o.tx;pt=e.pointerType;lt=performance.now();vel=0});
   car.addEventListener('pointermove',e=>{badge.style.left=e.clientX+'px';badge.style.top=e.clientY+'px';if(!down)return;const dx=e.clientX-sx;
     if(!moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(e.clientY-sy)){moved=true;car.classList.add('drag');try{car.setPointerCapture(e.pointerId)}catch(_){}}
-    if(moved)o.tx=clamp(ox+dx*1.2,maxX()-80,80)});
-  const up=()=>{down=false;car.classList.remove('drag');o.tx=clamp(o.tx,maxX(),0)};
+    // a finger moves the cards a bit further than a mouse; the swipe speed is kept for the throw on release
+    if(moved){o.tx=clamp(ox+dx*(pt==='mouse'?1.2:1.6),maxX()-80,80);const now=performance.now(),dt=Math.max(1,now-lt);vel=vel*.6+((e.clientX-lx)/dt)*.4;lx=e.clientX;lt=now}});
+  // momentum: a quick swipe keeps the cards going in its direction (about one card per flick on a phone)
+  const up=()=>{if(down&&moved&&performance.now()-lt<120){const k=pt==='mouse'?220:360,lim=car.clientWidth*1.1;o.tx+=clamp(vel*k,-lim,lim)}
+    down=false;car.classList.remove('drag');o.tx=clamp(o.tx,maxX(),0)};
   car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
   car.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
   car.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')badge.classList.add('on')});car.addEventListener('pointerleave',()=>badge.classList.remove('on'));
   car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();o.tx=clamp(o.tx-e.deltaX,maxX(),0)}},{passive:false});
   o.track=track;o.fit=()=>{o.tx=clamp(o.tx,maxX(),0)};return o;
 });
-(function loop(){for(const o of carousels){o.x+=(o.tx-o.x)*(reduce?1:.12);o.track.style.transform=`translate3d(${o.x.toFixed(2)}px,0,0)`}requestAnimationFrame(loop)})();
+// eased toward where the drag left them, from frame(); a carousel at rest is left alone
+function moveCarousels(){for(const o of carousels){if(Math.abs(o.tx-o.x)<.05&&o._done)continue;o._done=Math.abs(o.tx-o.x)<.05;o.x=o._done?o.tx:o.x+(o.tx-o.x)*(reduce?1:ease(.12));o.track.style.transform=`translate3d(${o.x.toFixed(2)}px,0,0)`}}
 langHooks.push(()=>{badge.textContent=T().drag});
 
 /* ---------------- à propos ---------------- */
@@ -1068,13 +1332,21 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 
 const hdr=$('#hdr');
-function onScroll(){onWorkScroll();onProcScroll();hdr.classList.toggle('solid',scrollY>dive.offsetHeight-innerHeight*.5)}
-addEventListener('scroll',onScroll,{passive:true});
+// called by frame() when the page has moved
+function onScroll(){onWorkScroll();onProcScroll();const so=scrollY>geo.dive.h-innerHeight*.5;if(hdr._s!==so){hdr._s=so;hdr.classList.toggle('solid',so)}}
+function measure(){
+  for(const [k,el] of [['dive',dive],['work',workSec],['proc',procSec]]){const r=el.getBoundingClientRect();geo[k]={top:r.top+scrollY,h:r.height}}
+  geo.reelW=reel.clientWidth;geo.reelH=reel.clientHeight;lastSY=-1;
+}
+// fonts, pictures and the FAQ change the page height: measure again whenever it does
+new ResizeObserver(()=>measure()).observe(document.body);
 let rw=innerWidth;
-addEventListener('resize',()=>{resize();carousels.forEach(o=>o.fit());if(Math.abs(innerWidth-rw)>80){rw=innerWidth;renderBand()}});
+addEventListener('resize',()=>{resize();measure();carousels.forEach(o=>o.fit());if(Math.abs(innerWidth-rw)>80){rw=innerWidth;renderBand()}});
 // the logo and Back to top always go to the very top of the page
-$$('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setMenu(false);scrollTo({top:0,behavior:reduce?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)}));
-applyLang();resize();onScroll();setRole(0);requestAnimationFrame(frame);
+$$('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setMenu(false);go(0);history.replaceState(null,'',location.pathname+location.search)}));
+// touch screens cannot hover: the hint under the logo says so
+if(touch)$('#L3').dataset.t='hero.hintTouch';
+applyLang();resize();measure();onScroll();setRole(0);requestAnimationFrame(frame);
 addEventListener('load',()=>{if(!location.hash)scrollTo(0,0)});
 })();
 </script>
