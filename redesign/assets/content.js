@@ -17,7 +17,7 @@ window.SITE = {
   // SITE.stats
   stats: [
     { id: 'prod', to: 10, prefix: '', suffix: '+' },
-    { id: 'frameworks', to: 4, prefix: '', suffix: '' },
+    { id: 'frameworks', to: 6, prefix: '', suffix: '' },
     { id: 'countries', to: 3, prefix: '', suffix: '' },
     { id: 'efficiency', to: 20, prefix: '+', suffix: ' %' },
   ],
@@ -29,8 +29,10 @@ window.SITE = {
     web: { fr: '/services/sites-web', en: '/services/websites' },
     mobile: { fr: '/services/applications-mobiles', en: '/services/mobile-apps' },
     api: { fr: '/services/backend-api', en: '/services/backend-api' },
+    iot: { fr: '/services/objets-connectes', en: '/services/iot' },
+    game: { fr: '/services/jeux-video', en: '/services/game-development' },
   },
-  serviceOrder: ['web', 'automation', 'mobile', 'api'],
+  serviceOrder: ['web', 'automation', 'mobile', 'api', 'iot', 'game'],
   // src/data/stack.ts
   stack: [
     { name: 'Python', group: 'ai', icon: 'python-original', level: 5, use: { fr: 'Modèles, pipelines de données et API.', en: 'Models, data pipelines and APIs.' } },
@@ -58,7 +60,7 @@ window.COPY = {
   fr: {
     meta: {
       title: 'Commit AI · Anthony Mboumba Ikapi, ingénieur IA & développeur à Dakar',
-      description: 'Anthony Mboumba Ikapi (Commit AI), ingénieur IA et développeur à Dakar : automatisation, sites et applications web, applications mobiles, API et chatbots IA. Un seul interlocuteur, du premier message à la mise en production.',
+      description: 'Anthony Mboumba Ikapi (Commit AI), ingénieur IA et développeur à Dakar : automatisation, sites et applications web, applications mobiles, API, chatbots IA, objets connectés (IoT) et jeux vidéo. Un seul interlocuteur, du premier message à la mise en production.',
     },
     a11y: { switchLang: 'EN — Switch to English', menu: 'Navigation principale', openMenu: 'Ouvrir le menu', close: 'Fermer' },
     nav: { services: 'Services', work: 'Réalisations', process: 'Méthode', pricing: 'Tarifs', journey: 'À propos', faq: 'FAQ', contact: 'Contact', cta: 'Démarrer un projet' },
@@ -67,7 +69,7 @@ window.COPY = {
       availability: 'Disponible pour de nouveaux projets',
       titleA: 'Je conçois et livre vos logiciels sur mesure.',
       highlight: 'sur mesure',
-      titleB: 'Automatisation, web, mobile, API et IA.',
+      titleB: 'Automatisation, web, mobile, API, IA, IoT et jeux.',
       lead: 'Je conçois, développe et déploie vos solutions, et je reste disponible après la livraison.',
       primary: 'Démarrer un projet',
       secondary: 'Voir mes réalisations',
@@ -93,7 +95,7 @@ window.COPY = {
     },
     services: {
       kicker: 'Services',
-      title: 'Quatre domaines d’expertise, un seul ingénieur.',
+      title: 'Six domaines d’expertise, un seul ingénieur.',
       titleB: 'Des logiciels conçus autour de votre activité, de l’automatisation aux applications du quotidien.',
       more: 'En savoir plus',
       items: {
@@ -101,6 +103,8 @@ window.COPY = {
         web: { title: 'Sites & applications web', desc: 'Sites rapides et bien référencés, réservation et paiement en ligne, espaces clients et back-offices.', tags: ['React', 'TypeScript', 'SEO'] },
         mobile: { title: 'Applications mobiles', desc: 'Applications iOS et Android utiles sur le terrain, même avec une connexion limitée, publiées sur les stores.', tags: ['iOS', 'Android'] },
         api: { title: 'Backend & API', desc: 'API REST sécurisées et documentées qui relient vos outils entre eux et tiennent la charge en production.', tags: ['FastAPI', 'NestJS', 'Spring Boot'] },
+        iot: { title: 'Objets connectés (IoT)', desc: 'Capteurs et équipements reliés à un tableau de bord : mesures suivies à distance, historique et alertes quand un seuil est dépassé.', tags: ['Capteurs', 'Temps réel', 'Alertes'] },
+        game: { title: 'Jeux vidéo', desc: 'Jeux pour mobile et navigateur, du prototype jouable à la publication : divertissement, formation ou animation de marque.', tags: ['Mobile', 'Web'] },
       },
     },
     work: {
@@ -134,7 +138,7 @@ window.COPY = {
         { dur: '8–12 semaines', t: 'Application mobile', for: 'Projets qui doivent être sur Android et iPhone', price: '1 500 000', eur: '≈ 2 285 €', li: ['Android, iPhone et web, un seul code', '5 à 8 écrans sur mesure', 'Connexion, profils, notifications', '2 mois de support offerts'] },
         { dur: '3–6 semaines', t: 'Chatbot IA', for: 'Équipes qui perdent du temps à chercher l’information', price: '900 000', eur: '≈ 1 370 €', li: ['Jusqu’à 100 documents', 'Réponses avec la source', 'Accès sécurisé pour votre équipe', '1 mois de support offert'] },
         { dur: '2–4 semaines', t: 'Automatisation & dashboards', for: 'Structures qui compilent des données à la main', price: '400 000', eur: '≈ 610 €', li: ['Collecte automatique', 'Nettoyage et structuration', 'Tâches planifiées', '1 mois de support offert'] },
-        { dur: 'Sur devis', t: 'Sur mesure', for: 'Modèles d’IA, plateformes complexes, renfort d’équipe', price: null, li: ['Vision, prédiction, IA générative', 'Intégration à votre système', 'Renfort backend ou IA', 'Support selon contrat'] },
+        { dur: 'Sur devis', t: 'Sur mesure', for: 'Modèles d’IA, IoT, jeux, plateformes complexes, renfort d’équipe', price: null, li: ['Vision, prédiction, IA générative', 'Intégration à votre système', 'Renfort backend ou IA', 'Support selon contrat'] },
       ],
       next: { kicker: 'Et ensuite ?', t: 'Votre projet peut être le prochain.', d: 'Présentez-moi votre projet : je vous propose un plan clair.' },
     },
@@ -193,13 +197,13 @@ window.COPY = {
     },
     drag: 'GLISSER',
     legal: { notice: 'Mentions légales', privacy: 'Confidentialité', privacyLink: 'politique de confidentialité' },
-    footer: { tagline: 'Commit AI, dirigé par Anthony Mboumba Ikapi, ingénieur IA et développeur basé à Dakar. Automatisation, web, mobile, API et IA.', location: 'Dakar, Sénégal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. Tous droits réservés.', photos: 'Photos : Unsplash', top: 'Haut de page' },
+    footer: { tagline: 'Commit AI, dirigé par Anthony Mboumba Ikapi, ingénieur IA et développeur basé à Dakar. Automatisation, web, mobile, API, IA, IoT et jeux.', location: 'Dakar, Sénégal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. Tous droits réservés.', photos: 'Photos : Unsplash', top: 'Haut de page' },
   },
 
   en: {
     meta: {
       title: 'Commit AI · Anthony Mboumba Ikapi, AI & software engineer in Dakar',
-      description: 'Anthony Mboumba Ikapi (Commit AI), AI and software engineer in Dakar: automation, websites and web apps, mobile apps, APIs and AI chatbots. One point of contact, from the first message to production.',
+      description: 'Anthony Mboumba Ikapi (Commit AI), AI and software engineer in Dakar: automation, websites and web apps, mobile apps, APIs, AI chatbots, connected devices (IoT) and games. One point of contact, from the first message to production.',
     },
     a11y: { switchLang: 'FR — Passer en français', menu: 'Main navigation', openMenu: 'Open the menu', close: 'Close' },
     nav: { services: 'Services', work: 'Work', process: 'Process', pricing: 'Pricing', journey: 'About', faq: 'FAQ', contact: 'Contact', cta: 'Start a project' },
@@ -208,7 +212,7 @@ window.COPY = {
       availability: 'Taking on new projects',
       titleA: 'I design and deliver your custom software.',
       highlight: 'custom software',
-      titleB: 'Automation, web, mobile, APIs and AI.',
+      titleB: 'Automation, web, mobile, APIs, AI, IoT and games.',
       lead: 'I design, build and deploy your solutions, and remain available after delivery.',
       primary: 'Start a project',
       secondary: 'See my work',
@@ -234,7 +238,7 @@ window.COPY = {
     },
     services: {
       kicker: 'Services',
-      title: 'Four areas of expertise, one engineer.',
+      title: 'Six areas of expertise, one engineer.',
       titleB: 'Software designed around your operations, from automation to everyday applications.',
       more: 'Learn more',
       items: {
@@ -242,6 +246,8 @@ window.COPY = {
         web: { title: 'Websites & web apps', desc: 'Fast, well-ranked sites, online booking and payment, customer areas and back offices.', tags: ['React', 'TypeScript', 'SEO'] },
         mobile: { title: 'Mobile apps', desc: 'iOS and Android apps that work in the field, even with a weak connection, published on the stores.', tags: ['iOS', 'Android'] },
         api: { title: 'Backend & APIs', desc: 'Secure, documented REST APIs that connect your tools and hold up in production.', tags: ['FastAPI', 'NestJS', 'Spring Boot'] },
+        iot: { title: 'Connected devices (IoT)', desc: 'Sensors and equipment linked to a dashboard: readings followed remotely, a full history, and alerts when a threshold is crossed.', tags: ['Sensors', 'Real time', 'Alerts'] },
+        game: { title: 'Game development', desc: 'Games for phones and browsers, from a playable prototype to release: entertainment, training or brand campaigns.', tags: ['Mobile', 'Web'] },
       },
     },
     work: {
@@ -275,7 +281,7 @@ window.COPY = {
         { dur: '8–12 weeks', t: 'Mobile app', for: 'Projects that need to be on Android and iPhone', price: '1 500 000', eur: '≈ €2,285', li: ['Android, iPhone and web, one codebase', '5 to 8 custom screens', 'Sign-in, profiles, notifications', '2 months of support included'] },
         { dur: '3–6 weeks', t: 'AI chatbot', for: 'Teams that lose time looking for information', price: '900 000', eur: '≈ €1,370', li: ['Up to 100 documents', 'Answers with the source', 'Secure access for your team', '1 month of support included'] },
         { dur: '2–4 weeks', t: 'Automation & dashboards', for: 'Organisations that compile data by hand', price: '400 000', eur: '≈ €610', li: ['Automatic collection', 'Cleaning and structuring', 'Scheduled tasks', '1 month of support included'] },
-        { dur: 'On quote', t: 'Custom', for: 'AI models, complex platforms, team reinforcement', price: null, li: ['Vision, prediction, generative AI', 'Integration with your system', 'Backend or AI reinforcement', 'Support as per contract'] },
+        { dur: 'On quote', t: 'Custom', for: 'AI models, IoT, games, complex platforms, team reinforcement', price: null, li: ['Vision, prediction, generative AI', 'Integration with your system', 'Backend or AI reinforcement', 'Support as per contract'] },
       ],
       next: { kicker: 'What next?', t: 'Your project could be next.', d: 'Tell me about your project, and I will propose a clear plan.' },
     },
@@ -334,6 +340,6 @@ window.COPY = {
     },
     drag: 'DRAG',
     legal: { notice: 'Legal notice', privacy: 'Privacy', privacyLink: 'privacy policy' },
-    footer: { tagline: 'Commit AI, led by Anthony Mboumba Ikapi, AI and software engineer based in Dakar. Automation, web, mobile, APIs and AI.', location: 'Dakar, Senegal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. All rights reserved.', photos: 'Photos: Unsplash', top: 'Back to top' },
+    footer: { tagline: 'Commit AI, led by Anthony Mboumba Ikapi, AI and software engineer based in Dakar. Automation, web, mobile, APIs, AI, IoT and games.', location: 'Dakar, Senegal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. All rights reserved.', photos: 'Photos: Unsplash', top: 'Back to top' },
   },
 };

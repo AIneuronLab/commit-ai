@@ -1,6 +1,6 @@
 /**
  * Writes the site's pages besides the home page into redesign/, in the home page's style:
- *   /mentions-legales, /legal-notice, /confidentialite, /privacy, the four service pages (French and English
+ *   /mentions-legales, /legal-notice, /confidentialite, /privacy, the six service pages (French and English
  *   addresses, /services/backend-api is shared and carries both languages) and 404.html.
  * Text comes from redesign/assets/content.js (shared with the home page) and scripts/pages-content.mjs.
  * Run with `npm run pages`; `npm run build` runs it too. Cloudflare serves /x from x.html.
@@ -23,7 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const path = (p, lang) => SITE.paths[p][lang];
 const wa = (lang) => `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(COPY[lang].contact.waText)}`;
 const IMG = ['activityconnect-site.webp', 'sikabillet-site.webp', 'agent-cultures.webp', 'lumen-chat.webp']; // same order as work.items
-const PACKS = { web: [0, 1], automation: [4, 3], mobile: [2], api: [5] }; // pricing.packs shown on each service page
+const PACKS = { web: [0, 1], automation: [4, 3], mobile: [2], api: [5], iot: [5], game: [5] }; // pricing.packs shown on each service page
 
 const ICON = {
   mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
@@ -157,6 +157,13 @@ footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area
 .cw pre{margin:0;padding:18px 20px 22px;font-family:var(--mono);font-size:clamp(11px,1.05vw,13.5px);line-height:1.75;color:#c9d1dd;white-space:pre-wrap;overflow-wrap:anywhere}
 .cw .k{color:#8db9ff}.cw .s{color:#9be7c4}.cw .n{color:#f7c77e}.cw .m{color:#34d399;font-weight:600}.cw .u{color:#e6edf6}
 .cw .ok{padding:0 .5em;border-radius:5px;background:rgba(52,211,153,.14);color:#34d399;font-weight:500}
+/* IoT: readings and their curve; games: a small platform scene */
+.mon{display:flex;flex-direction:column;gap:12px;padding:18px;height:calc(100% - 38px)}.mon>b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1}
+.mvals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mvals span{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:20px;font-weight:600;line-height:1.25}.mvals small,.mon>small{display:block;font-size:10.5px;font-weight:400;color:var(--muted)}.mvals span:first-child{color:#f7c77e}
+.mon svg{flex:1;min-height:0;width:100%}
+.gscene{position:relative;height:calc(100% - 38px);background:linear-gradient(180deg,#0b1f3f,#1d63d8)}.gscene svg{position:absolute;inset:0;width:100%;height:100%}
+.ghud{position:absolute;z-index:1;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#fff}
+.hero-p{animation:hop 2.4s ease-in-out infinite}@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-34px)}}
 /* sections */
 .svc-page section.blk h2{max-width:22ch}
 .pains{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
@@ -323,6 +330,21 @@ function illustration(id, m) {
   ${m.items.map(([a, b], k) => `<div class="row"><i class="d${k}"></i><span><b>${esc(a)}</b><small>${esc(b)}</small></span></div>`).join('')}
   <small class="sync">${svg('sync')}${esc(m.sync)}</small>
 </div></div></div>`;
+  }
+  if (id === 'iot') {
+    return `<div class="ill ill-web" aria-hidden="true"><div class="win">
+  <div class="wbar"><i></i><i></i><i></i><span>${esc(m.url)}</span></div>
+  <div class="mon"><b>${esc(m.title)}</b><div class="mvals">${m.vals.map((v, k) => `<span><small>${esc(m.labels[k])}</small>${esc(v)}</span>`).join('')}</div><small>${esc(m.chart)}</small>
+  <svg viewBox="0 0 300 90" preserveAspectRatio="none" fill="none"><path d="M0 34H300" stroke="#f7c77e" stroke-dasharray="4 5" opacity=".7" vector-effect="non-scaling-stroke"/><path d="M0 66C20 60 34 72 54 66S90 58 108 64s36 8 56 0 34-4 50-2 30-12 46-28 24-18 40-20V90H0z" fill="#1d63d8" opacity=".28"/><path d="M0 66C20 60 34 72 54 66S90 58 108 64s36 8 56 0 34-4 50-2 30-12 46-28 24-18 40-20" stroke="#8db9ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+</div><div class="toast">${svg('check')}${esc(m.alert)}</div></div>`;
+  }
+  if (id === 'game') {
+    const coin = (x, y) => `<circle cx="${x}" cy="${y}" r="7" fill="#f7c77e"/><circle cx="${x}" cy="${y}" r="3.5" fill="#0b1f3f" opacity=".35"/>`;
+    return `<div class="ill ill-web" aria-hidden="true"><div class="win">
+  <div class="wbar"><i></i><i></i><i></i><span>${esc(m.url)}</span></div>
+  <div class="gscene"><div class="ghud"><span>${esc(m.level)}</span><span>${esc(m.score)}</span></div>
+  <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMax slice"><path d="M0 220 70 140l60 60 80-100 90 110 50-50 50 50v70H0z" fill="#0b1f3f" opacity=".45"/><path d="M0 240h170v40H0zM220 240h180v40H220z" fill="#070b12"/><path d="M0 240h170v7H0zM220 240h180v7H220z" fill="#34d399"/><path d="M190 168h84v12h-84zM300 122h70v12h-70z" fill="#8db9ff"/>${coin(212, 148)}${coin(232, 148)}${coin(252, 148)}${coin(335, 100)}<g class="hero-p"><rect x="96" y="204" width="30" height="36" rx="9" fill="#fff"/><circle cx="108" cy="218" r="3" fill="#0b1f3f"/><circle cx="118" cy="218" r="3" fill="#0b1f3f"/></g><path d="m330 240 10-18 10 18zM350 240l10-18 10 18z" fill="#f7a07e"/></svg></div>
+</div><div class="toast">${svg('check')}${esc(m.toast)}</div></div>`;
   }
   const [k1, k2, k3, k4] = m.keys.map((k) => `<span class="k">"${esc(k)}"</span>`);
   return `<div class="ill ill-code" aria-hidden="true"><div class="cw">
