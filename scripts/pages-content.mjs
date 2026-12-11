@@ -1,5 +1,5 @@
 /**
- * Text of the pages besides the home page (legal notice, privacy policy, the four service pages), French and
+ * Text of the pages besides the home page (legal notice, privacy policy, the six service pages), French and
  * English. Originally copied from the v1 React app (legal, services and i18n texts), with
  * "Commit·AI" written "Commit AI" and the legal notice's third-party list and the privacy policy's storage
  * paragraph matched to what this site actually uses. The home page's text is in redesign/assets/content.js.
@@ -180,10 +180,12 @@ export const SERVICE_TOOLS = {
   web: ['React', 'TypeScript', 'Cloudflare', 'Docker'],
   mobile: ['CNN', 'Python', 'FastAPI', 'Docker'],
   api: ['FastAPI', 'Flask', 'NestJS', 'Spring Boot', 'Docker', 'Linux'],
+  iot: ['Python', 'FastAPI', 'n8n', 'Docker', 'Linux'],
+  game: ['TypeScript', 'React', 'FastAPI', 'Docker', 'Cloudflare'],
 };
 
 /**
- * The four service pages, French and English. Each page says each thing once: the hero gives the outcome, the
+ * The six service pages, French and English. Each page says each thing once: the hero gives the outcome, the
  * situations say who it is for, the cards say what gets built, the steps how this kind of project runs, the
  * questions what the pack cards do not already answer. Facts only from the rest of the site (content.js): no new
  * clients, numbers or results. `mock` holds the words shown inside the hero illustration.
@@ -302,6 +304,62 @@ export const SERVICES = {
       ],
       cta: { t: 'Vos outils peuvent enfin travailler ensemble.', d: 'Indiquez-moi ceux que vous utilisez : je vous propose une architecture pour les relier.' },
     },
+    iot: {
+      headline: 'Vos équipements vous parlent, même à distance.',
+      intro: 'Je relie vos capteurs et vos machines à un tableau de bord clair : vous suivez ce qui se passe sur place sans vous déplacer, et vous êtes prévenu quand il faut agir.',
+      mock: { url: 'suivi.votre-entreprise.com', title: 'Chambre froide', labels: ['Température', 'Humidité'], vals: ['8,2 °C', '61 %'], chart: 'Dernières 24 h', alert: 'Alerte envoyée · seuil dépassé' },
+      pains: [
+        { t: 'Vous apprenez la panne trop tard', d: 'Une chambre froide qui se réchauffe ou une pompe qui s’arrête ne se remarque qu’au passage suivant.' },
+        { t: 'Les relevés se font à pied', d: 'Quelqu’un se déplace pour lire un compteur ou un thermomètre, puis recopie les chiffres dans un tableau.' },
+        { t: 'Des capteurs, mais pas de vue d’ensemble', d: 'Chaque appareil a sa propre application, et personne ne voit tous les sites au même endroit.' },
+      ],
+      builds: [
+        { t: 'Collecte des mesures', d: 'Température, humidité, niveau, consommation : les données de vos capteurs arrivent seules et sont conservées.' },
+        { t: 'Tableau de bord', d: 'Tous vos sites sur un même écran, avec l’état du moment et l’historique, sur ordinateur et sur téléphone.' },
+        { t: 'Alertes', d: 'Vous fixez les seuils ; la bonne personne est prévenue dès qu’une mesure en sort.' },
+        { t: 'Analyse et prévision', d: 'Quand l’historique est suffisant, l’IA aide à repérer les anomalies et à anticiper la maintenance.' },
+      ],
+      steps: [
+        { t: 'Visite et besoins', d: 'Ce qu’il faut mesurer, où, à quelle fréquence, et le réseau disponible sur place.' },
+        { t: 'Essai sur un point', d: 'Un premier capteur remonte de vraies mesures, pour valider le matériel et la connexion.' },
+        { t: 'Tableau de bord', d: 'Les écrans et les alertes prennent forme sur un lien de test, avec vos données.' },
+        { t: 'Déploiement', d: 'Les autres points sont ajoutés un à un, puis vos équipes prennent l’outil en main.' },
+      ],
+      faq: [
+        ['Le matériel est-il compris dans le prix ?', 'Les capteurs et les boîtiers sont choisis avec vous et chiffrés à part dans le devis, pour que vous sachiez ce que vous achetez.'],
+        ['Peut-on garder les capteurs déjà en place ?', 'Souvent, oui, s’ils permettent de lire leurs données. Je le vérifie avant de vous proposer un plan.'],
+        ['Que se passe-t-il si la connexion est coupée ?', 'On le prévoit dès le départ : selon le matériel choisi, les mesures sont gardées sur place puis envoyées au retour du réseau.'],
+      ],
+      cta: { t: 'Que voulez-vous surveiller à distance ?', d: 'Décrivez-moi le lieu et ce qu’il faut mesurer : je vous réponds avec une première approche.' },
+    },
+    game: {
+      headline: 'Votre idée de jeu, jouable pour de vrai.',
+      intro: 'Je développe des jeux pour mobile et navigateur, pour divertir, former ou faire connaître une marque. On commence par un prototype à essayer, et on construit à partir de ce qui amuse vraiment.',
+      mock: { url: 'votre-jeu.com', level: 'Niveau 3', score: '2 450', toast: 'Nouveau record' },
+      pains: [
+        { t: 'Une idée qui reste sur le papier', d: 'Vous avez l’univers et les règles en tête, mais rien à faire essayer à un joueur ou à un partenaire.' },
+        { t: 'Une formation que personne ne termine', d: 'Les longs documents sont survolés. Un jeu fait pratiquer, et chacun voit sa progression.' },
+        { t: 'Une campagne vite oubliée', d: 'Une publicité se regarde quelques secondes ; un petit jeu à partager fait revenir vos clients.' },
+      ],
+      builds: [
+        { t: 'Jeu mobile', d: 'Un jeu pensé pour le tactile et les parties courtes, préparé pour l’App Store et Google Play.' },
+        { t: 'Jeu dans le navigateur', d: 'Un lien suffit pour jouer, sans installation, sur téléphone comme sur ordinateur.' },
+        { t: 'Jeu de formation', d: 'Quiz, mises en situation et niveaux construits sur vos contenus, avec le suivi des résultats.' },
+        { t: 'Scores et comptes joueurs', d: 'Classements, sauvegarde de la progression et défis, sur un serveur conçu pour votre jeu.' },
+      ],
+      steps: [
+        { t: 'Concept', d: 'Le public, les règles et le but du jeu tiennent sur une page, validée avec vous.' },
+        { t: 'Prototype jouable', d: 'Une version simple, sans décor final, pour vérifier que le jeu est amusant.' },
+        { t: 'Production', d: 'Niveaux, graphismes et sons s’ajoutent, avec une version à essayer chaque semaine.' },
+        { t: 'Sortie', d: 'Tests sur de vrais appareils, publication, puis réglages d’après les premiers joueurs.' },
+      ],
+      faq: [
+        ['Qui crée les graphismes et les sons ?', 'Vous pouvez fournir les vôtres. Sinon, on choisit ensemble des ressources sous licence ou un illustrateur, et ce poste figure à part dans le devis.'],
+        ['Peut-on commencer petit ?', 'Oui, c’est ce que je conseille : un prototype avec un seul niveau permet de décider de la suite sans tout engager.'],
+        ['Le jeu m’appartient-il ?', 'Oui. Le code et les contenus créés pour vous sont à votre nom à la livraison ; les ressources sous licence gardent leurs propres conditions.'],
+      ],
+      cta: { t: 'À quoi va-t-on jouer ?', d: 'Racontez-moi l’idée et le public visé : je vous propose un premier prototype.' },
+    },
   },
   en: {
     web: {
@@ -416,6 +474,62 @@ export const SERVICES = {
       ],
       cta: { t: 'Your tools can finally work together.', d: 'Tell me which ones you use, and I will propose an architecture to connect them.' },
     },
+    iot: {
+      headline: 'Your equipment keeps you posted, wherever you are.',
+      intro: 'I connect your sensors and machines to a clear dashboard: you follow what is happening on site without travelling there, and you are told when it is time to act.',
+      mock: { url: 'monitor.your-business.com', title: 'Cold room', labels: ['Temperature', 'Humidity'], vals: ['8.2 °C', '61%'], chart: 'Last 24 h', alert: 'Alert sent · threshold crossed' },
+      pains: [
+        { t: 'You hear about faults too late', d: 'A cold room warming up or a pump that stops only gets noticed on the next visit.' },
+        { t: 'Readings are taken on foot', d: 'Someone walks over to read a meter or a thermometer, then copies the figures into a spreadsheet.' },
+        { t: 'Sensors, but no overall view', d: 'Each device has its own app, and nobody sees every site in one place.' },
+      ],
+      builds: [
+        { t: 'Data collection', d: 'Temperature, humidity, level, consumption: readings from your sensors come in on their own and are kept.' },
+        { t: 'Dashboard', d: 'All your sites on one screen, with the current state and the history, on desktop and on your phone.' },
+        { t: 'Alerts', d: 'You set the thresholds; the right person is told as soon as a reading goes past them.' },
+        { t: 'Analysis and forecasting', d: 'Once there is enough history, AI helps spot anomalies and plan maintenance ahead.' },
+      ],
+      steps: [
+        { t: 'Site and needs', d: 'What to measure, where, how often, and which network is available on site.' },
+        { t: 'Trial on one point', d: 'A first sensor sends real readings, to validate the hardware and the connection.' },
+        { t: 'Dashboard', d: 'Screens and alerts take shape on a test link, with your own data.' },
+        { t: 'Roll-out', d: 'The other points are added one by one, then your team takes over the tool.' },
+      ],
+      faq: [
+        ['Is the hardware included in the price?', 'Sensors and devices are chosen with you and listed separately in the quote, so you know what you are buying.'],
+        ['Can we keep the sensors we already have?', 'Often, yes, if their data can be read. I check before proposing a plan.'],
+        ['What happens if the connection drops?', 'We plan for it from the start: depending on the hardware chosen, readings are kept on site and sent when the network is back.'],
+      ],
+      cta: { t: 'What do you want to monitor remotely?', d: 'Describe the place and what needs measuring, and I will reply with a first approach.' },
+    },
+    game: {
+      headline: 'Your game idea, actually playable.',
+      intro: 'I develop games for phones and browsers, to entertain, train or promote a brand. We start with a prototype you can try, and build on what is really fun.',
+      mock: { url: 'your-game.com', level: 'Level 3', score: '2,450', toast: 'New high score' },
+      pains: [
+        { t: 'An idea that stays on paper', d: 'You have the world and the rules in mind, but nothing a player or a partner can try.' },
+        { t: 'Training nobody finishes', d: 'Long documents get skimmed. A game makes people practise, and everyone sees their progress.' },
+        { t: 'A campaign soon forgotten', d: 'An advert is watched for a few seconds; a small game to share brings your customers back.' },
+      ],
+      builds: [
+        { t: 'Mobile game', d: 'A game designed for touch and short sessions, prepared for the App Store and Google Play.' },
+        { t: 'Browser game', d: 'One link is enough to play, with nothing to install, on a phone or a computer.' },
+        { t: 'Training game', d: 'Quizzes, scenarios and levels built on your content, with results you can follow.' },
+        { t: 'Scores and player accounts', d: 'Leaderboards, saved progress and challenges, on a server designed for your game.' },
+      ],
+      steps: [
+        { t: 'Concept', d: 'The audience, the rules and the goal fit on one page, approved with you.' },
+        { t: 'Playable prototype', d: 'A simple version, without the final artwork, to check that the game is fun.' },
+        { t: 'Production', d: 'Levels, graphics and sound are added, with a version to try every week.' },
+        { t: 'Release', d: 'Tests on real devices, publication, then tuning based on the first players.' },
+      ],
+      faq: [
+        ['Who creates the graphics and sound?', 'You can supply your own. Otherwise we choose licensed assets or an illustrator together, listed separately in the quote.'],
+        ['Can we start small?', 'Yes, and I recommend it: a prototype with a single level lets you decide what comes next without committing to everything.'],
+        ['Do I own the game?', 'Yes. The code and content created for you are in your name at delivery; licensed assets keep their own terms.'],
+      ],
+      cta: { t: 'What shall we play?', d: 'Tell me the idea and who it is for, and I will propose a first prototype.' },
+    },
   },
 };
 
@@ -438,11 +552,15 @@ export const SERVICE_TITLES = {
     automation: { pains: 'Si votre équipe passe ses journées à recopier, trier ou chercher.', builds: 'Quatre façons de rendre ces heures à votre équipe.', steps: 'D’une tâche manuelle à un workflow qui tourne seul.', faq: 'Avant d’automatiser.', price: 'Le prix est fixé après un appel gratuit, une fois la tâche observée avec vous.' },
     mobile: { pains: 'Quand le travail se fait loin d’un ordinateur.', builds: 'Conçue pour un usage mobile, là où le travail se fait.', steps: 'Du premier écran aux stores.', faq: 'Avant de publier une application.', price: 'Maquettes, développement, tests et publication compris, à prix ferme après un appel gratuit.' },
     api: { pains: 'Quand vos données tournent en rond entre vos outils.', builds: 'Des fondations sur lesquelles vos applications s’appuient.', steps: 'De la carte de vos systèmes à l’API en production.', faq: 'Avant de relier vos systèmes.', price: 'Chaque API est chiffrée sur devis, après un appel gratuit pour cartographier vos systèmes.' },
+    iot: { pains: 'Quand il faut être sur place pour savoir.', builds: 'Du capteur à la décision.', steps: 'D’un premier capteur à tous vos sites.', faq: 'Avant d’équiper vos sites.', price: 'Chaque projet est chiffré sur devis, après un appel gratuit : le logiciel d’un côté, le matériel de l’autre.' },
+    game: { pains: 'Quand il faut donner envie de participer.', builds: 'Des jeux pour divertir, former ou faire connaître.', steps: 'Du concept aux premiers joueurs.', faq: 'Avant de lancer votre jeu.', price: 'Chaque jeu est chiffré sur devis, après un appel gratuit. On peut commencer par le seul prototype.' },
   },
   en: {
     web: { pains: 'Your website should win you customers, not cost you time.', builds: 'From showcase site to management tool.', steps: 'From your content to a live site.', faq: 'Before you launch your site.', price: 'Design, build, go-live, the first month of hosting and the domain name for the first year: all included, at a fixed price after a free call.' },
     automation: { pains: 'If your team spends its days copying, sorting or searching.', builds: 'Four ways to give those hours back to your team.', steps: 'From a manual task to a workflow that runs itself.', faq: 'Before you automate.', price: 'The price is set after a free call, once we have looked at the task together.' },
     mobile: { pains: 'When the work happens away from a desk.', builds: 'Designed for mobile use, wherever the work happens.', steps: 'From the first screen to the stores.', faq: 'Before you publish an app.', price: 'Screen designs, build, testing and store release included, at a fixed price after a free call.' },
     api: { pains: 'When your data goes round in circles between your tools.', builds: 'Foundations your apps can rely on.', steps: 'From a map of your systems to an API in production.', faq: 'Before you connect your systems.', price: 'Every API is quoted individually, after a free call to map your systems.' },
+    iot: { pains: 'When you have to be on site to know.', builds: 'From the sensor to the decision.', steps: 'From a first sensor to all your sites.', faq: 'Before you equip your sites.', price: 'Every project is quoted individually, after a free call: software on one side, hardware on the other.' },
+    game: { pains: 'When people need a reason to take part.', builds: 'Games to entertain, train or promote.', steps: 'From the concept to the first players.', faq: 'Before you launch your game.', price: 'Every game is quoted individually, after a free call. We can start with the prototype alone.' },
   },
 };
