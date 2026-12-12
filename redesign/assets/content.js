@@ -7,7 +7,7 @@
 window.SITE = {
   url: 'https://commitai.dev',
   owner: 'Anthony Mboumba Ikapi',
-  email: 'commit.ai@outlook.com',
+  email: 'anthony.mboumba@commitai.dev',
   whatsapp: { display: '+221 78 959 20 97', number: '221789592097' },
   linkedin: { handle: 'anthony-mboumba-ikapi', url: 'https://linkedin.com/in/anthony-mboumba-ikapi' },
   github: { user: 'AIneuronLab', url: 'https://github.com/AIneuronLab' },

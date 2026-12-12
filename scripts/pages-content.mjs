@@ -5,7 +5,7 @@
  * paragraph matched to what this site actually uses. The home page's text is in redesign/assets/content.js.
  * After a change, run `npm run pages` (the build runs it too).
  */
-const OWNER = 'Anthony Mboumba Ikapi', BRAND = 'Commit AI', EMAIL = 'commit.ai@outlook.com', WA = '+221 78 959 20 97';
+const OWNER = 'Anthony Mboumba Ikapi', BRAND = 'Commit AI', EMAIL = 'anthony.mboumba@commitai.dev', WA = '+221 78 959 20 97';
 
 export const UPDATED = { fr: '5 décembre 2026', en: '5 December 2026' };
 
