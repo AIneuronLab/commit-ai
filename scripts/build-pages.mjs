@@ -259,7 +259,7 @@ function footer(lang) {
       </ul></div>
     </div>
     <div class="fbot">
-      <span>${esc(f.copy)} · ${esc(f.photos)}</span>
+      <span>${esc(f.copy)}</span>
       <nav><a href="${path('legal', lang)}">${esc(t.legal.notice)}</a><a href="${path('privacy', lang)}">${esc(t.legal.privacy)}</a><a href="#top">${esc(f.top)} ↑</a></nav>
     </div>
   </div>

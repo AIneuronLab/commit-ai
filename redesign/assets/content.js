@@ -197,7 +197,7 @@ window.COPY = {
     },
     drag: 'GLISSER',
     legal: { notice: 'Mentions légales', privacy: 'Confidentialité', privacyLink: 'politique de confidentialité' },
-    footer: { tagline: 'Commit AI, dirigé par Anthony Mboumba Ikapi, ingénieur IA et développeur basé à Dakar. Automatisation, web, mobile, API, IA, IoT et jeux.', location: 'Dakar, Sénégal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. Tous droits réservés.', photos: 'Photos : Unsplash', top: 'Haut de page' },
+    footer: { tagline: 'Commit AI, dirigé par Anthony Mboumba Ikapi, ingénieur IA et développeur basé à Dakar. Automatisation, web, mobile, API, IA, IoT et jeux.', location: 'Dakar, Sénégal', copy: '© 2026 Commit AI', top: 'Haut de page' },
   },
 
   en: {
@@ -340,6 +340,6 @@ window.COPY = {
     },
     drag: 'DRAG',
     legal: { notice: 'Legal notice', privacy: 'Privacy', privacyLink: 'privacy policy' },
-    footer: { tagline: 'Commit AI, led by Anthony Mboumba Ikapi, AI and software engineer based in Dakar. Automation, web, mobile, APIs, AI, IoT and games.', location: 'Dakar, Senegal', copy: '© 2026 Commit AI · Anthony Mboumba Ikapi. All rights reserved.', photos: 'Photos: Unsplash', top: 'Back to top' },
+    footer: { tagline: 'Commit AI, led by Anthony Mboumba Ikapi, AI and software engineer based in Dakar. Automation, web, mobile, APIs, AI, IoT and games.', location: 'Dakar, Senegal', copy: '© 2026 Commit AI', top: 'Back to top' },
   },
 };
