@@ -97,7 +97,7 @@ section.blk{padding:80px 0;border-top:1px solid var(--line)}
 .doc .body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .sections{margin-top:56px}
 footer{border-top:1px solid var(--line);padding:64px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
-.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}.fgrid p{max-width:340px;margin-top:18px;line-height:1.6}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1.35fr .75fr;gap:40px}.fgrid p{max-width:340px;margin-top:18px;line-height:1.6}
 .fgrid h5{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
 .fgrid ul{list-style:none;display:flex;flex-direction:column;gap:10px}.fgrid a{color:var(--soft)}.fgrid a:hover{color:#fff}
 .fico li,.fico a{display:flex;align-items:center;gap:10px}.fico .fi{flex:none;color:var(--accent);opacity:.85}
