@@ -11,7 +11,8 @@ The site Cloudflare publishes since v2: plain HTML/CSS/JS, no build step, no dep
   by hand: change the sources and run `npm run pages`.
 - `assets/config.js`: the Web3Forms access key for local tests (public by design). The production build writes
   the `VITE_WEB3FORMS_KEY` build variable over it. Empty, the form opens the visitor's mail app instead.
-- `_headers`, `robots.txt`, `sitemap.xml`: published as is.
+- `_headers`, `robots.txt`, `sitemap.xml`, `.well-known/security.txt`: published as is. The CSP in `_headers` is report-only for now;
+  switch it to `Content-Security-Policy` once the console shows no violations. security.txt expires 2027-12-31: renew it before then.
 - Fonts are self-hosted in `assets/fonts/` (`assets/fonts.css`), no request to Google.
 - Smooth scrolling: `assets/vendor/lenis.min.js` (Lenis 1.3.30, MIT), self-hosted. To update it: `npm install -D lenis@latest`,
   then copy `node_modules/lenis/dist/lenis.min.js` over it.
