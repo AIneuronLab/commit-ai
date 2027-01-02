@@ -24,8 +24,9 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-400-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-1024.webp" media="(max-width: 760px), (pointer: coarse)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-2048.webp" media="(min-width: 761px) and (pointer: fine)" fetchpriority="high">
+<link rel="preload" as="script" href="assets/content.js">
+<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-1024.webp" media="(max-width: 760px), (pointer: coarse)" fetchpriority="low">
+<link rel="preload" as="image" type="image/webp" href="assets/tunnel/atlas-2048.webp" media="(min-width: 761px) and (pointer: fine)" fetchpriority="low">
 <script>
   // pick the language before first paint: saved choice, else the browser's language
   // a reload always opens at the top (with the dive animation), on every browser
@@ -128,8 +129,8 @@ section.block{padding:110px 0}
 /* highlighted heading: a metallic bar draws across each line, then sweeps off it */
 .sweep{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-reduced-motion:no-preference){
-  .sweep{color:transparent;background-image:var(--metal);background-repeat:no-repeat;background-size:0% 100%;background-position:0 0}
-  .in .sweep,.sweep.in{animation:sweep 1.25s cubic-bezier(.75,0,.2,1) both}
+  .js .sweep{color:transparent;background-image:var(--metal);background-repeat:no-repeat;background-size:0% 100%;background-position:0 0}
+  .js .in .sweep,.js .sweep.in{animation:sweep 1.25s cubic-bezier(.75,0,.2,1) both}
   @keyframes sweep{0%{background-size:0% 100%;background-position:0 0;color:transparent}48%{background-size:100% 100%;background-position:0 0;color:transparent}52%{background-size:100% 100%;background-position:100% 0;color:var(--fg)}100%{background-size:0% 100%;background-position:100% 0;color:var(--fg)}}
 }
 
@@ -378,11 +379,12 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
 @media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr;gap:36px 24px}.fgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:620px){footer{padding-top:56px}.fgrid>div:nth-child(3){grid-column:1/-1;order:5}.fgrid p{margin-top:14px}.fbot{flex-direction:column;align-items:flex-start;gap:14px;margin-top:40px}.fbot nav{gap:16px}}
 
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
+/* hidden only once the script that reveals them runs (html.js): without it, everything stays readable */
+.js .reveal{opacity:0;transform:translateY(30px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
   #dive{height:auto}.stage{position:relative}
   #L0{transform:translate(-50%,-52%)!important}
   .band .band-track{flex-wrap:wrap;width:auto}
@@ -437,6 +439,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
     <div class="progress"><i id="prog"></i></div>
   </div>
 </section>
+<!-- prerender:early-lang -->
 
 <!-- ===== Chiffres ===== -->
 <section id="stats" data-ta="aria-label:metricsKicker">
@@ -645,6 +648,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 calc(28px + env(safe-area
 <script>
 (() => {
 const S=window.SITE, COPY=window.COPY;
+if(!S||!COPY)return; // content.js did not load: keep the text already in the HTML
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 const DPR = Math.min(devicePixelRatio || 1, 2);
@@ -1331,6 +1335,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 /* ---------------- reveal ---------------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.documentElement.classList.add('js');
 $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 
 const hdr=$('#hdr');

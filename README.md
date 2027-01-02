@@ -3,7 +3,7 @@
 Le site publié est le site statique de `redesign/` : HTML, CSS et JavaScript sans framework ni étape de compilation (tunnel d'images, logo en particules 3D, sections de l'accueil, formulaire de contact, FR / EN).
 
 ```bash
-npm run build        # chiffre GitHub, pages légales et services, puis copie redesign/ dans dist/
+npm run build        # chiffre GitHub, pages légales et services, copie redesign/ dans dist/, puis écrit les textes de l’accueil dans le HTML
 npm run pages        # régénère seulement les pages légales, services et 404 dans redesign/
 npm test             # tests (node --test, sans dépendance)
 npm run dev          # aperçu local sur http://localhost:5173 (sert redesign/)
